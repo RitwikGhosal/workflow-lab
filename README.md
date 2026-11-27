@@ -1,1 +1,27 @@
-# Workflow Lab
+# Neural Civilization
+
+Issue #2: a reproducible local neural movement experiment. Organisms move through a continuous wrapping rectangle using fixed-lifetime feedforward controllers. This slice has no food, energy, selection, reproduction or learning.
+
+Requires Node.js 20.19+ and npm. No GPU, backend or remote compute is used. Installation downloads development tools; execution is local.
+
+```sh
+npm ci
+npm run dev
+# Open http://127.0.0.1:5173
+```
+
+Set the seed and optional JSON configuration overrides, then start an experiment. Pause/resume controls the worker. Download a run record to retain the latest observed state, effective configuration, version, browser environment and measurements. Downloads are records, not restorable checkpoints. Snapshots update every 200 ms; pause waits for a worker acknowledgment.
+
+```sh
+npm run headless -- --seed 42 --ticks 6000 --output run.json
+# Optional: --config config.json (a JSON object of overrides)
+npm run typecheck
+npm test
+npx playwright install chromium
+npm run test:browser
+npm run build
+```
+
+`npm run build` produces the static application in `dist/`. `npm run dev -- --host 127.0.0.1` serves locally. Headless output includes final scientific state separately from wall-clock measurements and environment. Without `--output`, it writes JSON to stdout (use `npm run --silent headless` for machine consumption).
+
+The shared public interface is `createExperiment({ seed, config? })`, returning `advance(integerTicks)` and `observe()`. Observations are detached snapshots; reading or modifying them cannot affect the experiment. Browser and headless adapters import this same module. See [experiment details](docs/experiment.md) for parameters, equations, determinism conditions and measurement definitions, and [initial measurements](docs/measurements.md) for the recorded scenario.

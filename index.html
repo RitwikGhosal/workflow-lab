@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Neural Civilization</title></head>
+<body>
+<main>
+  <h1>Neural Civilization</h1>
+  <p>Seeded neural movement · fixed ticks · wrapping world</p>
+  <form id="setup">
+    <label>Seed <input id="seed" type="number" min="0" max="4294967295" step="1" value="42" required></label>
+    <details><summary>Experiment configuration (JSON overrides)</summary><textarea id="config" aria-label="Configuration" rows="5">{}</textarea></details>
+    <button>Start new experiment</button>
+  </form>
+  <p><button id="toggle" disabled>Pause</button> <button id="download" disabled>Download run record</button> <span id="status" role="status">Starting…</span></p>
+  <p id="error" role="alert"></p>
+  <canvas id="world" width="1000" height="700" aria-label="Organisms in a wrapping world"></canvas>
+  <p id="metrics"></p>
+  <details><summary>Effective configuration and provenance</summary><pre id="provenance"></pre></details>
+  <p>Movement only in this experiment: no food, reproduction or selection yet. Performance is an early signal, not evidence of adaptation.</p>
+</main>
+<script type="module" src="/src/browser.ts"></script>
+</body></html>

@@ -1,0 +1,8 @@
+:root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; background: #0b131c; color: #dce8ed; }
+body { margin: 0; } main { max-width: 1080px; padding: 24px; margin: auto; }
+h1 { margin-bottom: 0; } canvas { display: block; width: 100%; height: auto; border: 1px solid #385062; border-radius: 8px; }
+form { display: flex; gap: 16px; flex-wrap: wrap; align-items: start; }
+button, input, textarea { font: inherit; border: 1px solid #597384; border-radius: 5px; padding: 7px 12px; }
+button { cursor: pointer; } button:disabled { opacity: .5; cursor: default; }
+input { width: 140px; } textarea { display: block; max-width: 90%; } pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+#error { color: #ffb4ad; } #metrics { font-variant-numeric: tabular-nums; } summary { cursor: pointer; }
