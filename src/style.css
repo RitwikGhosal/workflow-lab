@@ -6,3 +6,6 @@ button, input, textarea { font: inherit; border: 1px solid #597384; border-radiu
 button { cursor: pointer; } button:disabled { opacity: .5; cursor: default; }
 input { width: 140px; } textarea { display: block; max-width: 90%; } pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 #error { color: #ffb4ad; } #metrics { font-variant-numeric: tabular-nums; } summary { cursor: pointer; }
+#trends { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+#trends figure { margin: 0; min-width: 0; padding: 10px; border: 1px solid #385062; border-radius: 8px; }
+#trends figcaption { font-size: 14px; } #trends svg { display: block; width: 100%; height: auto; }
