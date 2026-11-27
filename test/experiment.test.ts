@@ -8,15 +8,15 @@ test('seeded experiments replay with stable identities and retained provenance',
   a.advance(37); b.advance(37);
   assert.deepEqual(a.observe(), b.observe());
   assert.equal(a.observe().tick, 37);
-  assert.equal(a.observe().simulationVersion, '0.2.0');
+  assert.equal(a.observe().simulationVersion, '0.3.0');
   assert.equal(a.observe().seed, 42);
   assert.deepEqual(a.observe().organisms.map(o => o.id), Array.from({ length: 500 }, (_, i) => i));
   assert.notDeepEqual(a.observe(), createExperiment({ seed: 43 }).observe());
 });
 
 test('observing at different rendering cadences does not change tick advancement', () => {
-  const headless = createExperiment({ seed: 7, config: { population: 8, width: 3, height: 2 } });
-  const browser = createExperiment({ seed: 7, config: { population: 8, width: 3, height: 2 } });
+  const headless = createExperiment({ seed: 7, config: { population: 8, width: 3, height: 2, reproductionThreshold: 1e9 } });
+  const browser = createExperiment({ seed: 7, config: { population: 8, width: 3, height: 2, reproductionThreshold: 1e9 } });
   const initial = headless.observe();
   headless.advance(200);
   for (const count of [1, 9, 40, 70, 80]) {

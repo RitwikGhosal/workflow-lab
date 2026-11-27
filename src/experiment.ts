@@ -1,28 +1,33 @@
 import { evaluate, wrap, type Controller } from './controller.js';
 
-export const SIMULATION_VERSION = '0.2.0';
+export const SIMULATION_VERSION = '0.3.0';
 export const DEFAULT_CONFIG = Object.freeze({
   width: 1000, height: 700, population: 500, tickSeconds: 1 / 60,
   hiddenUnits: 6, initialParameterRange: 1, maxSpeed: 40, maxTurnRate: Math.PI,
   foodPatchCount: 30, foodPatchCapacity: 100, foodReplenishmentRate: 2,
   consumptionRadius: 10, consumptionRate: 20, initialEnergy: 50, maxEnergy: 100,
   metabolismRate: 1, movementCost: 0.05, sensorRange: 80, foodSectorCount: 4, densityScale: 10,
+  reproductionThreshold: 90, reproductionCost: 10, offspringEnergyFraction: 0.5,
+  offspringRadius: 5, mutationProbability: 0.1, mutationAmplitude: 0.1, populationCeiling: 10000,
 });
 export type Config = { -readonly [K in keyof typeof DEFAULT_CONFIG]: number };
 export interface SensoryObservations {
   foodSectors: number[]; density: number; energy: number; speed: number; turnRate: number;
 }
-export interface Organism {
+export interface Ancestry { id: number; parentId: number | null; depth: number; birthTick: number }
+export interface Organism extends Ancestry {
   observations: SensoryObservations;
   id: number; x: number; y: number; heading: number; speed: number; turnRate: number; energy: number; controller: Controller;
 }
 export interface FoodPatch { id: number; x: number; y: number; energy: number }
 export interface EnergyTotals {
   initialOrganisms: number; initialFood: number; replenished: number; foodConsumed: number;
-  movement: number; metabolism: number; discarded: number; living: number; food: number;
+  movement: number; metabolism: number; reproduction: number; discarded: number; living: number; food: number;
 }
 export interface State {
-  simulationVersion: string; seed: number; config: Config; tick: number; randomState: number; organisms: Organism[]; food: FoodPatch[]; energy: EnergyTotals; deaths: number; outcome: 'running' | 'extinct';
+  simulationVersion: string; seed: number; config: Config; tick: number; randomState: number; organisms: Organism[]; food: FoodPatch[]; energy: EnergyTotals; deaths: number; births: number; ancestry: Ancestry[]; initialControllers: { id: number; controller: Controller }[];
+  outcome: 'running' | 'extinct' | 'population-limit';
+  interruption: { reason: 'population-ceiling'; pendingParentIds: number[] } | null;
 }
 
 export function createExperiment(options: { seed: number; config?: Partial<Config> }) {
@@ -34,7 +39,7 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
   const config = { ...DEFAULT_CONFIG, ...options.config };
   for (const [key, value] of Object.entries(config)) {
     if (!Object.hasOwn(DEFAULT_CONFIG, key)) throw new Error(`Unknown configuration: ${key}`);
-    const allowsZero = ['foodReplenishmentRate', 'consumptionRate', 'metabolismRate', 'movementCost'].includes(key);
+    const allowsZero = ['foodReplenishmentRate', 'consumptionRate', 'metabolismRate', 'movementCost', 'offspringRadius', 'mutationProbability', 'mutationAmplitude'].includes(key);
     if (!Number.isFinite(value) || (allowsZero ? value < 0 : value <= 0))
       throw new Error(`${key} must be finite and ${allowsZero ? 'nonnegative' : 'positive'}`);
     if (value > 1e9) throw new Error(`${key} exceeds supported numerical bounds`);
@@ -51,6 +56,12 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
   if (config.initialEnergy > config.maxEnergy) throw new Error('initialEnergy must not exceed maxEnergy');
   if (!Number.isInteger(config.foodSectorCount) || config.foodSectorCount > 64)
     throw new Error('foodSectorCount must be an integer from 1 to 64');
+  if (!Number.isInteger(config.populationCeiling) || config.populationCeiling > 100000 || config.populationCeiling < config.population)
+    throw new Error('populationCeiling must be an integer between population and 100000');
+  if (config.reproductionCost >= config.reproductionThreshold)
+    throw new Error('reproductionCost must be less than reproductionThreshold');
+  if (config.offspringEnergyFraction >= 1) throw new Error('offspringEnergyFraction must be less than 1');
+  if (config.mutationProbability > 1) throw new Error('mutationProbability must not exceed 1');
   let randomState = seed;
   const random = () => {
     randomState = (randomState + 0x6d2b79f5) >>> 0;
@@ -62,18 +73,30 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
   const parameter = () => (random() * 2 - 1) * config.initialParameterRange;
   const vector = (size: number) => Array.from({ length: size }, parameter);
   let organisms: Omit<Organism, 'observations'>[] = Array.from({ length: config.population }, (_, id) => ({
-    id, x: random() * config.width, y: random() * config.height, heading: random() * 2 * Math.PI,
+    id, parentId: null, depth: 0, birthTick: 0, x: random() * config.width, y: random() * config.height, heading: random() * 2 * Math.PI,
     speed: 0, turnRate: 0, energy: config.initialEnergy,
     controller: { inputWeights: Array.from({ length: config.hiddenUnits }, () => vector(config.foodSectorCount + 4)),
       hiddenBiases: vector(config.hiddenUnits), outputWeights: [vector(config.hiddenUnits), vector(config.hiddenUnits)],
       outputBiases: vector(2) },
   }));
+  const ancestry: Ancestry[] = organisms.map(({ id, parentId, depth, birthTick }) => ({ id, parentId, depth, birthTick }));
+  const initialControllers = structuredClone(organisms.map(({ id, controller }) => ({ id, controller })));
+  let nextId = organisms.length;
+  let births = 0;
+  const mutate = (controller: Controller): Controller => {
+    const parameter = (value: number) => random() < config.mutationProbability ?
+      value + (random() * 2 - 1) * config.mutationAmplitude : value;
+    return { inputWeights: controller.inputWeights.map(row => row.map(parameter)),
+      hiddenBiases: controller.hiddenBiases.map(parameter),
+      outputWeights: controller.outputWeights.map(row => row.map(parameter)),
+      outputBiases: controller.outputBiases.map(parameter) };
+  };
   const food: FoodPatch[] = Array.from({ length: config.foodPatchCount }, (_, id) => ({
     id, x: random() * config.width, y: random() * config.height, energy: config.foodPatchCapacity,
   }));
   const energy: EnergyTotals = { initialOrganisms: config.population * config.initialEnergy,
     initialFood: config.foodPatchCount * config.foodPatchCapacity, replenished: 0, foodConsumed: 0,
-    movement: 0, metabolism: 0, discarded: 0, living: 0, food: 0 };
+    movement: 0, metabolism: 0, reproduction: 0, discarded: 0, living: 0, food: 0 };
   const displacement = (a: { x: number; y: number }, b: { x: number; y: number }): [number, number] => [
     wrap(b.x - a.x + config.width / 2, config.width) - config.width / 2,
     wrap(b.y - a.y + config.height / 2, config.height) - config.height / 2,
@@ -122,12 +145,15 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
   };
   let tick = 0;
   let deaths = 0;
+  let interruption: State['interruption'] = organisms.length === config.populationCeiling ?
+    { reason: 'population-ceiling', pendingParentIds: [] } : null;
+  const outcome = (): State['outcome'] => interruption ? 'population-limit' : organisms.length ? 'running' : 'extinct';
   return {
     advance(ticks: number): State['outcome'] {
       if (!Number.isSafeInteger(ticks) || ticks < 0 || !Number.isSafeInteger(tick + ticks))
         throw new Error('ticks must be a nonnegative safe integer with a safe total');
       for (let step = 0; step < ticks; step++) {
-        if (organisms.length === 0) break;
+        if (outcome() !== 'running') break;
         for (const patch of food) {
           const added = Math.min(config.foodPatchCapacity - patch.energy, config.foodReplenishmentRate * config.tickSeconds);
           patch.energy += added; energy.replenished += added;
@@ -166,14 +192,37 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
           }
         }
         tick++;
+        // Reproduce once per eligible survivor, never recursively within a tick.
+        const parents = organisms.filter(o => o.energy >= config.reproductionThreshold);
+        if (organisms.length + parents.length > config.populationCeiling) {
+          interruption = { reason: 'population-ceiling', pendingParentIds: parents.map(o => o.id) };
+          break;
+        }
+        for (const parent of parents) {
+          const available = parent.energy - config.reproductionCost;
+          const childEnergy = available * config.offspringEnergyFraction;
+          parent.energy = available - childEnergy;
+          energy.reproduction += config.reproductionCost;
+          const angle = random() * 2 * Math.PI;
+          const radius = Math.sqrt(random()) * config.offspringRadius;
+          const child = { id: nextId++, parentId: parent.id, depth: parent.depth + 1, birthTick: tick,
+            x: wrap(parent.x + Math.cos(angle) * radius, config.width),
+            y: wrap(parent.y + Math.sin(angle) * radius, config.height), heading: random() * 2 * Math.PI,
+            speed: 0, turnRate: 0, energy: childEnergy, controller: mutate(parent.controller) };
+          organisms.push(child);
+          ancestry.push({ id: child.id, parentId: child.parentId, depth: child.depth, birthTick: tick });
+          births++;
+        }
+        if (organisms.length === config.populationCeiling)
+          interruption = { reason: 'population-ceiling', pendingParentIds: [] };
       }
-      return organisms.length ? 'running' : 'extinct';
+      return outcome();
     },
     observe(): State {
       energy.living = organisms.reduce((sum, o) => sum + o.energy, 0);
       energy.food = food.reduce((sum, p) => sum + p.energy, 0);
       return structuredClone({ simulationVersion: SIMULATION_VERSION, seed, config, tick, randomState,
-        organisms: observeOrganisms(), food, energy, deaths, outcome: organisms.length ? 'running' : 'extinct' });
+        organisms: observeOrganisms(), food, energy, deaths, births, ancestry, initialControllers, interruption, outcome: outcome() });
     },
   };
 }

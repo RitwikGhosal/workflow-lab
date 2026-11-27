@@ -1,6 +1,6 @@
 # Neural Civilization
 
-Issue #3: a reproducible local neural foraging experiment. Organisms sense local food and neighbors, consume shared food patches, spend energy on movement and metabolism, and die on exhaustion in a continuous wrapping rectangle. Fixed-lifetime feedforward controllers govern movement. Extinction is terminal; reproduction and learning are outside this slice.
+Issue #4: a reproducible local neural foraging experiment. Organisms sense local food and neighbors, consume shared food patches, spend energy on movement and metabolism, and die on exhaustion in a continuous wrapping rectangle. Fixed-lifetime feedforward controllers govern movement. Energy-successful organisms reproduce through seeded mutation, conserving energy and retaining ancestry and initial controllers. Extinction and computational population interruptions are distinct outcomes.
 
 Requires Node.js 20.19+ and npm. No GPU, backend or remote compute is used. Installation downloads development tools; execution is local.
 
@@ -24,4 +24,4 @@ npm run build
 
 `npm run build` produces the static application in `dist/`. `npm run dev -- --host 127.0.0.1` serves locally. Headless output includes final scientific state separately from wall-clock measurements and environment. Without `--output`, it writes JSON to stdout (use `npm run --silent headless` for machine consumption).
 
-The shared public interface is `createExperiment({ seed, config? })`, returning `advance(integerTicks)` (the ecological outcome) and `observe()` (detached scientific state, including local observations, food, energy totals and deaths). Observations are detached snapshots; reading or modifying them cannot affect the experiment. Browser and headless adapters import this same module. See [experiment details](docs/experiment.md) for parameters, equations, determinism conditions and measurement definitions, and [initial measurements](docs/measurements.md) for the recorded scenario.
+The shared public interface is `createExperiment({ seed, config? })`, returning `advance(integerTicks)` (running, extinct or population-limit) and `observe()` (detached scientific state, including local observations, food, energy totals, births, deaths, ancestry and initial controllers). Observations are detached snapshots; reading or modifying them cannot affect the experiment. Browser and headless adapters import this same module. See [experiment details](docs/experiment.md) for parameters, equations, determinism conditions and measurement definitions, and [initial measurements](docs/measurements.md) for the recorded scenario.

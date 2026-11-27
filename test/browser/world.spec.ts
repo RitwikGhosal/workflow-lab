@@ -60,6 +60,7 @@ test('configuration errors are visible and the world fits a narrow screen', asyn
   await page.getByLabel('Configuration', { exact: true }).fill('{"width":0}');
   await page.getByRole('button', { name: 'Start new experiment' }).click();
   await expect(page.getByRole('alert')).toContainText('width must be finite and positive');
+  await expect(page.getByRole('status')).toContainText('Software failure');
   await page.getByLabel('Configuration', { exact: true }).fill('{"population":10}');
   await page.getByRole('button', { name: 'Start new experiment' }).click();
   await expect(page.getByRole('status')).toContainText('Running');
@@ -94,4 +95,43 @@ test('food, selected energy, death and terminal extinction are visible and retai
   expect(report.state.outcome).toBe('extinct');
   expect(report.state.energy.metabolism).toBe(1);
   expect(report.state.food).toHaveLength(report.state.config.foodPatchCount);
+});
+
+test('births, ancestry and computational interruption remain visible and downloadable', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('status')).toContainText('Running');
+  await page.getByText('Experiment configuration (JSON overrides)', { exact: true }).click();
+  await page.getByLabel('Configuration', { exact: true }).fill(JSON.stringify({ population: 1,
+    initialEnergy: 80, reproductionThreshold: 80, reproductionCost: 10, offspringEnergyFraction: 0.5,
+    metabolismRate: 0, movementCost: 0, consumptionRate: 0, populationCeiling: 2 }));
+  await page.getByRole('button', { name: 'Start new experiment' }).click();
+  await expect(page.getByRole('status')).toContainText('Population ceiling');
+  await expect(page.locator('#ecology')).toContainText('Births 1');
+  await expect(page.locator('#ecology')).toContainText('Living 2');
+  await expect(page.locator('#toggle')).toBeDisabled();
+  await page.getByLabel('Selected organism').selectOption('1');
+  await expect(page.locator('#selected')).toContainText('Parent 0 · Depth 1 · Born tick 1');
+  const tick = await page.getByRole('status').getAttribute('data-tick');
+  await page.waitForTimeout(300);
+  await expect(page.getByRole('status')).toHaveAttribute('data-tick', tick!);
+  const downloaded = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download run record' }).click();
+  const stream = await (await downloaded).createReadStream();
+  let json = ''; for await (const chunk of stream!) json += chunk.toString();
+  const report = JSON.parse(json);
+  expect(report.state.outcome).toBe('population-limit');
+  expect(report.state.interruption.reason).toBe('population-ceiling');
+  expect(report.state.initialControllers).toHaveLength(1);
+  expect(report.state.ancestry[1].parentId).toBe(0);
+  const run = createExperiment({ seed: report.state.seed, config: report.state.config });
+  run.advance(10);
+  expect(run.observe().births).toBe(report.state.births);
+  expect(run.observe().randomState).toBe(report.state.randomState);
+  await page.getByLabel('Configuration', { exact: true }).fill(JSON.stringify({ population: 2,
+    initialEnergy: 80, reproductionThreshold: 80, metabolismRate: 0, movementCost: 0,
+    consumptionRate: 0, populationCeiling: 3 }));
+  await page.getByRole('button', { name: 'Start new experiment' }).click();
+  await expect(page.getByRole('status')).toContainText('Pending births 2');
+  await expect(page.locator('#ecology')).toContainText('Living 2');
+  await expect(page.locator('#ecology')).toContainText('Births 0');
 });

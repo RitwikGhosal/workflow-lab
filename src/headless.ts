@@ -24,5 +24,5 @@ try {
   if (flags['--output']) writeFileSync(flags['--output'], json);
   else process.stdout.write(json);
 } catch (error) {
-  console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 1;
+  console.error(JSON.stringify({ outcome: 'software-failure', message: error instanceof Error ? error.message : String(error) })); process.exitCode = 1;
 }

@@ -80,7 +80,7 @@ test('food sensing uses wrapped local body sectors with finite normalized inputs
 
 test('movement wraps multiple edges, charges path length and conserves the energy budget', () => {
   const run = createExperiment({ seed: 9, config: { population: 1, width: 1, height: 1,
-    maxSpeed: 40, tickSeconds: 1, initialEnergy: 100, maxEnergy: 100,
+    reproductionThreshold: 1e9, maxSpeed: 40, tickSeconds: 1, initialEnergy: 100, maxEnergy: 100,
     movementCost: 0.5, metabolismRate: 2, consumptionRate: 0 } });
   const before = run.observe().organisms[0]!;
   run.advance(1);
@@ -115,7 +115,7 @@ test('food consumption crosses seams, density excludes self and saturation stays
 });
 
 test('long foraging runs retain controllers and balance initial energy plus replenishment', () => {
-  const run = createExperiment({ seed: 42, config: { population: 12, width: 20, height: 20 } });
+  const run = createExperiment({ seed: 42, config: { population: 12, width: 20, height: 20, reproductionThreshold: 1e9 } });
   const initial = run.observe();
   run.advance(1200);
   const state = run.observe(), e = state.energy;

@@ -9,14 +9,17 @@ const download = element<HTMLButtonElement>('download');
 const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
 let state: State | undefined;
 let paused = false;
+let failure: string | undefined;
 let selectedId = 0;
 const selection = element<HTMLSelectElement>('selection');
 function showEcology() {
   if (!state) return;
   const e = state.energy;
-  element('ecology').textContent = `Living ${state.organisms.length} · Deaths ${state.deaths} · Energy (units): organisms ${e.living.toFixed(2)}, food ${e.food.toFixed(2)}, consumed ${e.foodConsumed.toFixed(2)}, replenished ${e.replenished.toFixed(2)}, movement ${e.movement.toFixed(2)}, metabolism ${e.metabolism.toFixed(2)}, discarded ${e.discarded.toFixed(2)}`;
+  element('ecology').textContent = `Living ${state.organisms.length} · Deaths ${state.deaths} · Births ${state.births} · Energy (units): organisms ${e.living.toFixed(2)}, food ${e.food.toFixed(2)}, consumed ${e.foodConsumed.toFixed(2)}, replenished ${e.replenished.toFixed(2)}, movement ${e.movement.toFixed(2)}, metabolism ${e.metabolism.toFixed(2)}, reproduction ${e.reproduction.toFixed(2)}, discarded ${e.discarded.toFixed(2)}`;
   const organism = state.organisms.find(o => o.id === selectedId);
+  const ancestry = state.ancestry.find(o => o.id === selectedId);
   element('selected').textContent = organism ? `Organism ${selectedId} · Energy ${organism.energy.toFixed(2)} / ${state.config.maxEnergy}` : `Organism ${selectedId} · Dead (energy exhausted)`;
+  if (ancestry) element('selected').textContent += ` · Parent ${ancestry.parentId ?? 'none (founder)'} · Depth ${ancestry.depth} · Born tick ${ancestry.birthTick}`;
 }
 selection.onchange = () => { selectedId = Number(selection.value); showEcology(); };
 canvas.onclick = event => {
@@ -41,22 +44,25 @@ function metrics() {
 }
 worker.onmessage = ({ data }: MessageEvent<Reply>) => {
   if (data.type === 'error') {
+    failure = data.message;
+    element('status').textContent = 'Software failure';
     element('error').textContent = `Experiment failure: ${data.message}`;
     toggle.disabled = true; return;
   }
   state = data.state; paused = data.paused; tps = data.ticksPerSecond;
-  toggle.disabled = state.outcome === 'extinct'; download.disabled = false;
+  failure = undefined;
+  toggle.disabled = state.outcome !== 'running'; download.disabled = false;
   selection.replaceChildren(...state.organisms.map(o => new Option(`Organism ${o.id}`, String(o.id))));
   if (!state.organisms.some(o => o.id === selectedId)) selection.add(new Option(`Organism ${selectedId} (dead)`, String(selectedId)));
   selection.value = String(selectedId);
   showEcology();
   toggle.textContent = paused ? 'Resume' : 'Pause';
-  element('status').textContent = `${state.outcome === 'extinct' ? 'Extinct' : paused ? 'Paused' : 'Running'} · Tick ${state.tick}`;
+  element('status').textContent = `${state.outcome === 'population-limit' ? `Population ceiling · Computational interruption · Pending births ${state.interruption!.pendingParentIds.length}` : state.outcome === 'extinct' ? 'Extinct' : paused ? 'Paused' : 'Running'} · Tick ${state.tick}`;
   element('status').dataset.tick = String(state.tick);
   element('provenance').textContent = JSON.stringify({ simulationVersion: state.simulationVersion, seed: state.seed, config: state.config,
     environment: { userAgent: navigator.userAgent, hardwareConcurrency: navigator.hardwareConcurrency } }, null, 2);
 };
-worker.onerror = event => { element('error').textContent = `Worker failure: ${event.message}`; toggle.disabled = true; };
+worker.onerror = event => { failure = event.message; element('status').textContent = 'Software failure'; element('error').textContent = `Worker failure: ${event.message}`; toggle.disabled = true; };
 element<HTMLFormElement>('setup').onsubmit = event => {
   event.preventDefault();
   try {
@@ -70,7 +76,7 @@ element<HTMLFormElement>('setup').onsubmit = event => {
 toggle.onclick = () => { toggle.disabled = true; send({ type: paused ? 'resume' : 'pause' }); };
 download.onclick = () => {
   if (!state) return;
-  const blob = new Blob([JSON.stringify({ state, measurements: metrics(), environment: { userAgent: navigator.userAgent,
+  const blob = new Blob([JSON.stringify({ outcome: failure ? 'software-failure' : state.outcome, failure, state, measurements: metrics(), environment: { userAgent: navigator.userAgent,
     hardwareConcurrency: navigator.hardwareConcurrency, viewport: [innerWidth, innerHeight], devicePixelRatio } }, null, 2)], { type: 'application/json' });
   const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `run-${state.seed}-tick-${state.tick}.json`;
   link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
