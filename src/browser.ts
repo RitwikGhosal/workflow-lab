@@ -9,6 +9,24 @@ const download = element<HTMLButtonElement>('download');
 const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
 let state: State | undefined;
 let paused = false;
+let selectedId = 0;
+const selection = element<HTMLSelectElement>('selection');
+function showEcology() {
+  if (!state) return;
+  const e = state.energy;
+  element('ecology').textContent = `Living ${state.organisms.length} · Deaths ${state.deaths} · Energy (units): organisms ${e.living.toFixed(2)}, food ${e.food.toFixed(2)}, consumed ${e.foodConsumed.toFixed(2)}, replenished ${e.replenished.toFixed(2)}, movement ${e.movement.toFixed(2)}, metabolism ${e.metabolism.toFixed(2)}, discarded ${e.discarded.toFixed(2)}`;
+  const organism = state.organisms.find(o => o.id === selectedId);
+  element('selected').textContent = organism ? `Organism ${selectedId} · Energy ${organism.energy.toFixed(2)} / ${state.config.maxEnergy}` : `Organism ${selectedId} · Dead (energy exhausted)`;
+}
+selection.onchange = () => { selectedId = Number(selection.value); showEcology(); };
+canvas.onclick = event => {
+  if (!state?.organisms.length) return;
+  const bounds = canvas.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width * state.config.width;
+  const y = (event.clientY - bounds.top) / bounds.height * state.config.height;
+  const nearest = state.organisms.reduce((a, b) => Math.hypot(a.x - x, a.y - y) < Math.hypot(b.x - x, b.y - y) ? a : b);
+  selectedId = nearest.id; selection.value = String(selectedId); showEcology();
+};
 let tps = 0;
 let frameTimes: number[] = [];
 let lastFrame = performance.now();
@@ -27,9 +45,13 @@ worker.onmessage = ({ data }: MessageEvent<Reply>) => {
     toggle.disabled = true; return;
   }
   state = data.state; paused = data.paused; tps = data.ticksPerSecond;
-  toggle.disabled = false; download.disabled = false;
+  toggle.disabled = state.outcome === 'extinct'; download.disabled = false;
+  selection.replaceChildren(...state.organisms.map(o => new Option(`Organism ${o.id}`, String(o.id))));
+  if (!state.organisms.some(o => o.id === selectedId)) selection.add(new Option(`Organism ${selectedId} (dead)`, String(selectedId)));
+  selection.value = String(selectedId);
+  showEcology();
   toggle.textContent = paused ? 'Resume' : 'Pause';
-  element('status').textContent = `${paused ? 'Paused' : 'Running'} · Tick ${state.tick}`;
+  element('status').textContent = `${state.outcome === 'extinct' ? 'Extinct' : paused ? 'Paused' : 'Running'} · Tick ${state.tick}`;
   element('status').dataset.tick = String(state.tick);
   element('provenance').textContent = JSON.stringify({ simulationVersion: state.simulationVersion, seed: state.seed, config: state.config,
     environment: { userAgent: navigator.userAgent, hardwareConcurrency: navigator.hardwareConcurrency } }, null, 2);
@@ -41,7 +63,7 @@ element<HTMLFormElement>('setup').onsubmit = event => {
     const config: unknown = JSON.parse(element<HTMLTextAreaElement>('config').value);
     if (!config || typeof config !== 'object' || Array.isArray(config)) throw new Error('Configuration must be a JSON object');
     element('error').textContent = '';
-    frameTimes = []; maxTimerDelayMs = 0;
+    frameTimes = []; maxTimerDelayMs = 0; selectedId = 0;
     send({ type: 'create', seed: Number(element<HTMLInputElement>('seed').value), config });
   } catch (error) { element('error').textContent = String(error); }
 };
@@ -63,8 +85,18 @@ function draw(now: number) {
   context.fillStyle = '#101d29'; context.fillRect(0, 0, canvas.width, canvas.height);
   if (state) {
     const sx = canvas.width / state.config.width, sy = canvas.height / state.config.height;
+    for (const patch of state.food) {
+      context.fillStyle = `rgba(255, 197, 80, ${0.15 + 0.85 * patch.energy / state.config.foodPatchCapacity})`;
+      context.beginPath(); context.ellipse(patch.x * sx, patch.y * sy,
+        state.config.consumptionRadius * sx, state.config.consumptionRadius * sy, 0, 0, 2 * Math.PI); context.fill();
+    }
     context.fillStyle = '#8be3be';
     for (const o of state.organisms) {
+      const fraction = o.energy / state.config.maxEnergy;
+      context.fillStyle = `rgb(${Math.round(240 * (1 - fraction))}, ${Math.round(80 + 150 * fraction)}, 150)`;
+      if (o.id === selectedId) {
+        context.strokeStyle = '#ffffff'; context.beginPath(); context.arc(o.x * sx, o.y * sy, 6, 0, 2 * Math.PI); context.stroke();
+      }
       context.beginPath(); context.arc(o.x * sx, o.y * sy, 2.5, 0, Math.PI * 2); context.fill();
       context.strokeStyle = '#8be3be'; context.beginPath(); context.moveTo(o.x * sx, o.y * sy);
       context.lineTo(o.x * sx + Math.cos(o.heading) * 7, o.y * sy + Math.sin(o.heading) * 7); context.stroke();

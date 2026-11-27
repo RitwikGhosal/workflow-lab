@@ -1,16 +1,28 @@
 import { evaluate, wrap, type Controller } from './controller.js';
 
-export const SIMULATION_VERSION = '0.1.0';
+export const SIMULATION_VERSION = '0.2.0';
 export const DEFAULT_CONFIG = Object.freeze({
   width: 1000, height: 700, population: 500, tickSeconds: 1 / 60,
   hiddenUnits: 6, initialParameterRange: 1, maxSpeed: 40, maxTurnRate: Math.PI,
+  foodPatchCount: 30, foodPatchCapacity: 100, foodReplenishmentRate: 2,
+  consumptionRadius: 10, consumptionRate: 20, initialEnergy: 50, maxEnergy: 100,
+  metabolismRate: 1, movementCost: 0.05, sensorRange: 80, foodSectorCount: 4, densityScale: 10,
 });
 export type Config = { -readonly [K in keyof typeof DEFAULT_CONFIG]: number };
+export interface SensoryObservations {
+  foodSectors: number[]; density: number; energy: number; speed: number; turnRate: number;
+}
 export interface Organism {
-  id: number; x: number; y: number; heading: number; speed: number; turnRate: number; controller: Controller;
+  observations: SensoryObservations;
+  id: number; x: number; y: number; heading: number; speed: number; turnRate: number; energy: number; controller: Controller;
+}
+export interface FoodPatch { id: number; x: number; y: number; energy: number }
+export interface EnergyTotals {
+  initialOrganisms: number; initialFood: number; replenished: number; foodConsumed: number;
+  movement: number; metabolism: number; discarded: number; living: number; food: number;
 }
 export interface State {
-  simulationVersion: string; seed: number; config: Config; tick: number; randomState: number; organisms: Organism[];
+  simulationVersion: string; seed: number; config: Config; tick: number; randomState: number; organisms: Organism[]; food: FoodPatch[]; energy: EnergyTotals; deaths: number; outcome: 'running' | 'extinct';
 }
 
 export function createExperiment(options: { seed: number; config?: Partial<Config> }) {
@@ -22,7 +34,10 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
   const config = { ...DEFAULT_CONFIG, ...options.config };
   for (const [key, value] of Object.entries(config)) {
     if (!Object.hasOwn(DEFAULT_CONFIG, key)) throw new Error(`Unknown configuration: ${key}`);
-    if (!Number.isFinite(value) || value <= 0) throw new Error(`${key} must be finite and positive`);
+    const allowsZero = ['foodReplenishmentRate', 'consumptionRate', 'metabolismRate', 'movementCost'].includes(key);
+    if (!Number.isFinite(value) || (allowsZero ? value < 0 : value <= 0))
+      throw new Error(`${key} must be finite and ${allowsZero ? 'nonnegative' : 'positive'}`);
+    if (value > 1e9) throw new Error(`${key} exceeds supported numerical bounds`);
   }
   if (!Number.isInteger(config.population) || config.population > 100000)
     throw new Error('population must be an integer from 1 to 100000');
@@ -31,6 +46,11 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
   if (config.width > 1e9 || config.height > 1e9 || config.tickSeconds > 1 || config.maxSpeed > 1e6 ||
       config.maxTurnRate > 1e6 || config.initialParameterRange > 100)
     throw new Error('configuration exceeds supported numerical bounds');
+  if (!Number.isInteger(config.foodPatchCount) || config.foodPatchCount > 10000)
+    throw new Error('foodPatchCount must be an integer from 1 to 10000');
+  if (config.initialEnergy > config.maxEnergy) throw new Error('initialEnergy must not exceed maxEnergy');
+  if (!Number.isInteger(config.foodSectorCount) || config.foodSectorCount > 64)
+    throw new Error('foodSectorCount must be an integer from 1 to 64');
   let randomState = seed;
   const random = () => {
     randomState = (randomState + 0x6d2b79f5) >>> 0;
@@ -41,33 +61,119 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
   };
   const parameter = () => (random() * 2 - 1) * config.initialParameterRange;
   const vector = (size: number) => Array.from({ length: size }, parameter);
-  const organisms: Organism[] = Array.from({ length: config.population }, (_, id) => ({
+  let organisms: Omit<Organism, 'observations'>[] = Array.from({ length: config.population }, (_, id) => ({
     id, x: random() * config.width, y: random() * config.height, heading: random() * 2 * Math.PI,
-    speed: 0, turnRate: 0,
-    controller: { inputWeights: Array.from({ length: config.hiddenUnits }, () => vector(2)),
+    speed: 0, turnRate: 0, energy: config.initialEnergy,
+    controller: { inputWeights: Array.from({ length: config.hiddenUnits }, () => vector(config.foodSectorCount + 4)),
       hiddenBiases: vector(config.hiddenUnits), outputWeights: [vector(config.hiddenUnits), vector(config.hiddenUnits)],
       outputBiases: vector(2) },
   }));
+  const food: FoodPatch[] = Array.from({ length: config.foodPatchCount }, (_, id) => ({
+    id, x: random() * config.width, y: random() * config.height, energy: config.foodPatchCapacity,
+  }));
+  const energy: EnergyTotals = { initialOrganisms: config.population * config.initialEnergy,
+    initialFood: config.foodPatchCount * config.foodPatchCapacity, replenished: 0, foodConsumed: 0,
+    movement: 0, metabolism: 0, discarded: 0, living: 0, food: 0 };
+  const displacement = (a: { x: number; y: number }, b: { x: number; y: number }): [number, number] => [
+    wrap(b.x - a.x + config.width / 2, config.width) - config.width / 2,
+    wrap(b.y - a.y + config.height / 2, config.height) - config.height / 2,
+  ];
+  const distance = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(...displacement(a, b));
+  const sense = (organism: Omit<Organism, 'observations'>, candidates: typeof organisms): SensoryObservations => {
+    const foodSectors = Array<number>(config.foodSectorCount).fill(0);
+    for (const patch of food) {
+      const [dx, dy] = displacement(organism, patch);
+      const d = Math.hypot(dx, dy);
+      if (d >= config.sensorRange || patch.energy === 0) continue;
+      const angle = wrap(Math.atan2(dy, dx) - organism.heading + Math.PI / config.foodSectorCount, 2 * Math.PI);
+      const sector = Math.min(config.foodSectorCount - 1, Math.floor(angle / (2 * Math.PI) * config.foodSectorCount));
+      foodSectors[sector] = Math.max(foodSectors[sector]!, (1 - d / config.sensorRange) * patch.energy / config.foodPatchCapacity);
+    }
+    let neighbors = 0;
+    for (const other of candidates)
+      if (other.id !== organism.id && distance(organism, other) < config.sensorRange) neighbors++;
+    return { foodSectors, density: Math.min(1, neighbors / config.densityScale),
+      energy: organism.energy / config.maxEnergy, speed: Math.min(1, organism.speed / config.maxSpeed),
+      turnRate: organism.turnRate / config.maxTurnRate };
+  };
+  const observeOrganisms = (): Organism[] => {
+    // With multiple cells each is at least sensorRange wide; adjacent wrapped cells cover every neighbor.
+    const columns = Math.max(1, Math.min(1000, Math.floor(config.width / config.sensorRange)));
+    const rows = Math.max(1, Math.min(1000, Math.floor(config.height / config.sensorRange)));
+    const cell = (o: { x: number; y: number }): [number, number] => [
+      Math.min(columns - 1, Math.floor(o.x / config.width * columns)),
+      Math.min(rows - 1, Math.floor(o.y / config.height * rows)),
+    ];
+    const grid = new Map<number, typeof organisms>();
+    for (const o of organisms) {
+      const [x, y] = cell(o);
+      const key = y * columns + x;
+      const bucket = grid.get(key);
+      if (bucket) bucket.push(o); else grid.set(key, [o]);
+    }
+    return organisms.map(o => {
+      const [x, y] = cell(o);
+      const keys = new Set<number>();
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++)
+        keys.add(wrap(y + dy, rows) * columns + wrap(x + dx, columns));
+      const candidates = [...keys].flatMap(key => grid.get(key) ?? []);
+      return { ...o, observations: sense(o, candidates) };
+    });
+  };
   let tick = 0;
+  let deaths = 0;
   return {
-    advance(ticks: number): void {
+    advance(ticks: number): State['outcome'] {
       if (!Number.isSafeInteger(ticks) || ticks < 0 || !Number.isSafeInteger(tick + ticks))
         throw new Error('ticks must be a nonnegative safe integer with a safe total');
       for (let step = 0; step < ticks; step++) {
-        for (const organism of organisms) {
+        if (organisms.length === 0) break;
+        for (const patch of food) {
+          const added = Math.min(config.foodPatchCapacity - patch.energy, config.foodReplenishmentRate * config.tickSeconds);
+          patch.energy += added; energy.replenished += added;
+        }
+        const observations = observeOrganisms();
+        for (const [index, organism] of organisms.entries()) {
+          const inputs = observations[index]!.observations;
           const [throttle, turn] = evaluate(organism.controller,
-            [organism.speed / config.maxSpeed, organism.turnRate / config.maxTurnRate]);
+            [...inputs.foodSectors, inputs.density, inputs.energy, inputs.speed, inputs.turnRate]);
           organism.speed = (throttle! + 1) / 2 * config.maxSpeed;
           organism.turnRate = turn! * config.maxTurnRate;
+          const metabolicCost = Math.min(organism.energy, config.metabolismRate * config.tickSeconds);
+          organism.energy -= metabolicCost; energy.metabolism += metabolicCost;
+          const desiredDistance = organism.speed * config.tickSeconds;
+          const travel = config.movementCost === 0 ? desiredDistance :
+            Math.min(desiredDistance, organism.energy / config.movementCost);
+          const movementCost = Math.min(organism.energy, travel * config.movementCost);
+          organism.energy -= movementCost; energy.movement += movementCost;
+          organism.speed = travel / config.tickSeconds;
           organism.heading = wrap(organism.heading + organism.turnRate * config.tickSeconds, 2 * Math.PI);
-          organism.x = wrap(organism.x + Math.cos(organism.heading) * organism.speed * config.tickSeconds, config.width);
-          organism.y = wrap(organism.y + Math.sin(organism.heading) * organism.speed * config.tickSeconds, config.height);
+          organism.x = wrap(organism.x + Math.cos(organism.heading) * travel, config.width);
+          organism.y = wrap(organism.y + Math.sin(organism.heading) * travel, config.height);
+        }
+        const survivors = organisms.filter(o => o.energy > 0);
+        deaths += organisms.length - survivors.length;
+        organisms = survivors;
+        // Shared patches are allocated in stable organism-ID then patch-ID order.
+        for (const organism of organisms) {
+          let remaining = config.consumptionRate * config.tickSeconds;
+          for (const patch of food) {
+            if (distance(organism, patch) > config.consumptionRadius) continue;
+            const consumed = Math.min(remaining, patch.energy);
+            const retained = Math.min(consumed, config.maxEnergy - organism.energy);
+            patch.energy -= consumed; remaining -= consumed; organism.energy += retained;
+            energy.foodConsumed += consumed; energy.discarded += consumed - retained;
+          }
         }
         tick++;
       }
+      return organisms.length ? 'running' : 'extinct';
     },
     observe(): State {
-      return structuredClone({ simulationVersion: SIMULATION_VERSION, seed, config, tick, randomState, organisms });
+      energy.living = organisms.reduce((sum, o) => sum + o.energy, 0);
+      energy.food = food.reduce((sum, p) => sum + p.energy, 0);
+      return structuredClone({ simulationVersion: SIMULATION_VERSION, seed, config, tick, randomState,
+        organisms: observeOrganisms(), food, energy, deaths, outcome: organisms.length ? 'running' : 'extinct' });
     },
   };
 }

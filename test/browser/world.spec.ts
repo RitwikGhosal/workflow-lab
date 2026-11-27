@@ -67,3 +67,31 @@ test('configuration errors are visible and the world fits a narrow screen', asyn
   const box = await page.locator('canvas').boundingBox();
   expect(box!.x + box!.width).toBeLessThanOrEqual(390);
 });
+
+test('food, selected energy, death and terminal extinction are visible and retained', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('status')).toContainText('Running');
+  await expect(page.locator('#ecology')).toContainText('Living 500');
+  await expect(page.locator('#ecology')).toContainText('food');
+  await page.getByLabel('Selected organism').selectOption('1');
+  await expect(page.locator('#selected')).toContainText('Organism 1 · Energy');
+  await page.getByText('Experiment configuration (JSON overrides)', { exact: true }).click();
+  await page.getByLabel('Configuration', { exact: true }).fill(JSON.stringify({ population: 1,
+    initialEnergy: 1, metabolismRate: 60, consumptionRate: 0, movementCost: 0 }));
+  await page.getByRole('button', { name: 'Start new experiment' }).click();
+  await expect(page.getByRole('status')).toContainText('Extinct');
+  await expect(page.locator('#ecology')).toContainText('Living 0 · Deaths 1');
+  await expect(page.locator('#selected')).toContainText('Dead (energy exhausted)');
+  await expect(page.locator('#toggle')).toBeDisabled();
+  const tick = await page.getByRole('status').getAttribute('data-tick');
+  await page.waitForTimeout(300);
+  await expect(page.getByRole('status')).toHaveAttribute('data-tick', tick!);
+  const downloaded = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download run record' }).click();
+  const stream = await (await downloaded).createReadStream();
+  let json = ''; for await (const chunk of stream!) json += chunk.toString();
+  const report = JSON.parse(json);
+  expect(report.state.outcome).toBe('extinct');
+  expect(report.state.energy.metabolism).toBe(1);
+  expect(report.state.food).toHaveLength(report.state.config.foodPatchCount);
+});

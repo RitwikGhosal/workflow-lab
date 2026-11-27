@@ -16,7 +16,8 @@ try {
   const started = performance.now();
   run.advance(ticks);
   const elapsedMs = performance.now() - started;
-  const report = { state: run.observe(), measurements: { ticks, elapsedMs, ticksPerSecond: ticks / (elapsedMs / 1000),
+  const state = run.observe();
+  const report = { state, measurements: { requestedTicks: ticks, ticks: state.tick, elapsedMs, ticksPerSecond: state.tick / (elapsedMs / 1000),
     heapUsedBytes: process.memoryUsage().heapUsed }, environment: { runtime: process.version, platform: platform(),
     release: release(), arch: arch(), cpu: cpus()[0]?.model, logicalCpus: cpus().length } };
   const json = JSON.stringify(report, null, 2) + '\n';

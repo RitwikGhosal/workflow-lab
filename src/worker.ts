@@ -12,13 +12,14 @@ function publish() {
 }
 function stop() { clearInterval(timer); paused = true; }
 function start() {
-  if (!experiment || !paused) return;
+  if (!experiment || !paused || experiment.observe().outcome === 'extinct') return;
   paused = false;
   measuredTicks = 0; measuredAt = performance.now(); ticksPerSecond = 0;
   const seconds = experiment.observe().config.tickSeconds;
   timer = setInterval(() => {
     try {
-      experiment!.advance(1);
+      const outcome = experiment!.advance(1);
+      if (outcome === 'extinct') { stop(); ticksPerSecond = 0; publish(); return; }
       measuredTicks++;
       const elapsed = performance.now() - measuredAt;
       if (elapsed >= 1000) { ticksPerSecond = measuredTicks * 1000 / elapsed; measuredTicks = 0; measuredAt = performance.now(); }
