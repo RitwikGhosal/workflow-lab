@@ -51,3 +51,8 @@ test('caller changes to creation options cannot rewrite run provenance', () => {
   assert.equal(run.observe().seed, 42);
   assert.equal(run.observe().config.population, 2);
 });
+
+test('JSON configuration rejects unknown keys including prototype property names', () => {
+  for (const key of ['typo', 'toString', 'constructor', '__proto__'])
+    assert.throws(() => createExperiment({ seed: 0, config: JSON.parse(`{"population":1,"${key}":1}`) }), /Unknown configuration/);
+});

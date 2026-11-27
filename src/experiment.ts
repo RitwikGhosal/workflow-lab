@@ -21,7 +21,7 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
     throw new Error('configuration must be an object');
   const config = { ...DEFAULT_CONFIG, ...options.config };
   for (const [key, value] of Object.entries(config)) {
-    if (!(key in DEFAULT_CONFIG)) throw new Error(`Unknown configuration: ${key}`);
+    if (!Object.hasOwn(DEFAULT_CONFIG, key)) throw new Error(`Unknown configuration: ${key}`);
     if (!Number.isFinite(value) || value <= 0) throw new Error(`${key} must be finite and positive`);
   }
   if (!Number.isInteger(config.population) || config.population > 100000)

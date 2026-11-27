@@ -12,3 +12,15 @@ Command: `npm run headless -- --seed 42 --ticks 6000 --output run.json`.
 - JS heap sample after observing final state: 5,523,384 bytes. No forced GC. Initialization and JSON serialization excluded from advancement timing.
 
 Re-run on the target laptop and retain the generated JSON to compare its effective configuration and environment. Timing and heap samples vary with process scheduling, JIT warm-up and GC.
+
+## Browser
+
+Command: `npm run test:browser`, first scenario in `test/browser/world.spec.ts`; default configuration and seed 42. Measured while running, pausing and resuming the worker, then downloading a paused run record. Same Linux/CPU environment as above; Playwright Chromium 145.0.7632.6, headless, 1280 × 720 viewport, device pixel ratio 1, 12 reported logical CPUs.
+
+- Worker paced advancement: 62.08 ticks/second over its latest roughly one-second interval. Timer granularity explains the difference from nominal 60; each tick still advances exactly 1/60 simulated seconds. This is paced throughput, not maximum worker throughput.
+- Main-thread frame p95: 16.8 ms across 267 frame intervals.
+- Maximum excess delay of the 100 ms UI heartbeat: 25.9 ms since experiment start.
+- Optional reported main-thread heap: 10,000,000 bytes (Chromium's coarse sample; does not measure worker memory).
+- Checks passed: pause freezes tick, resume advances, download retains scenario/environment, worker state replays exactly on the same browser engine, Node replay agrees within 1e-9 movement units, invalid configuration is visible, canvas fits a 390 px viewport.
+
+The automated browser is not a representative interactive laptop session. Foreground/background status, browser throttling, test instrumentation and hardware load influence these signals. Performance metrics are logged and attached to the browser test result; the UI and downloaded record support repeating the same checks in a normal local browser.
