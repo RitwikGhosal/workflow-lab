@@ -1,6 +1,7 @@
 import './style.css';
 import type { Request, Reply } from './protocol.js';
 import type { Inspection, State } from './experiment.js';
+import { showTrends } from './trends.js';
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const canvas = element<HTMLCanvasElement>('world');
 const context = canvas.getContext('2d')!;
@@ -10,6 +11,7 @@ const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'modu
 let state: State | undefined;
 let paused = false;
 let failure: string | undefined;
+let attemptedRun = { seed: 42, config: {} };
 let selectedId = 0;
 let inspection: Inspection | null = null;
 const sample = element<HTMLButtonElement>('sample');
@@ -50,6 +52,8 @@ function showEcology() {
   const ancestry = state.ancestry.find(o => o.id === selectedId);
   element('selected').textContent = organism ? `Organism ${selectedId} · Energy ${organism.energy.toFixed(2)} / ${state.config.maxEnergy}` : `Organism ${selectedId} · Dead (energy exhausted)`;
   if (ancestry) element('selected').textContent += ` · Parent ${ancestry.parentId ?? 'none (founder)'} · Depth ${ancestry.depth} · Born tick ${ancestry.birthTick}`;
+  const measured = state.measurements.individuals.find(o => o.id === selectedId);
+  if (measured) element('selected').textContent += ` · Observed lifetime ${(measured.observedTicks * state.config.tickSeconds).toFixed(2)} s${measured.deathTick === null ? ' (alive; censored)' : ` (died tick ${measured.deathTick})`} · Food acquired ${measured.foodAcquired.toFixed(2)} · Retained ${measured.foodRetained.toFixed(2)} · Movement ${measured.movement.toFixed(2)} · Metabolism ${measured.metabolism.toFixed(2)} energy units · Offspring ${measured.offspring}`;
 }
 selection.onchange = () => selectOrganism(Number(selection.value));
 canvas.onclick = event => {
@@ -98,6 +102,9 @@ worker.onmessage = ({ data }: MessageEvent<Reply>) => {
   if (!state.organisms.some(o => o.id === selectedId)) selection.add(new Option(`Organism ${selectedId} (dead)`, String(selectedId)));
   selection.value = String(selectedId);
   showEcology(); showInspection();
+  const m = state.measurements.current;
+  element('measurement-summary').textContent = `Tick ${m.tick} · ${m.seconds.toFixed(2)} simulated s · Founder survival ${(100 * m.survival.founderSurvivalFraction).toFixed(1)}% · Births per organism ${m.ecosystem.birthsPerOrganism.toFixed(3)} · Reproducing ${(100 * m.ecosystem.reproducingFraction).toFixed(1)}% of all born · Mean retained food ${m.foraging.meanFoodRetained.toFixed(2)} energy units per organism born`;
+  showTrends(element('trends'), state.measurements);
   toggle.textContent = paused ? 'Resume' : 'Pause';
   element('status').textContent = `${state.outcome === 'population-limit' ? `Population ceiling · Computational interruption · Pending births ${state.interruption!.pendingParentIds.length}` : state.outcome === 'extinct' ? 'Extinct' : paused ? 'Paused' : 'Running'} · Tick ${state.tick}`;
   element('status').dataset.tick = String(state.tick);
@@ -112,13 +119,14 @@ element<HTMLFormElement>('setup').onsubmit = event => {
     if (!config || typeof config !== 'object' || Array.isArray(config)) throw new Error('Configuration must be a JSON object');
     element('error').textContent = '';
     frameTimes = []; maxTimerDelayMs = 0; selectedId = 0; inspection = null; showInspection(); element('sample-status').textContent = '';
-    send({ type: 'create', seed: Number(element<HTMLInputElement>('seed').value), config });
+    attemptedRun = { seed: Number(element<HTMLInputElement>('seed').value), config };
+    send({ type: 'create', ...attemptedRun });
   } catch (error) { element('error').textContent = String(error); }
 };
 toggle.onclick = () => { toggle.disabled = true; send({ type: paused ? 'resume' : 'pause' }); };
 download.onclick = () => {
   if (!state) return;
-  const blob = new Blob([JSON.stringify({ outcome: failure ? 'software-failure' : state.outcome, failure, state, measurements: metrics(), environment: { userAgent: navigator.userAgent,
+  const blob = new Blob([JSON.stringify({ outcome: failure ? 'software-failure' : state.outcome, failure, attemptedRun, state, measurements: metrics(), environment: { userAgent: navigator.userAgent,
     hardwareConcurrency: navigator.hardwareConcurrency, viewport: [innerWidth, innerHeight], devicePixelRatio } }, null, 2)], { type: 'application/json' });
   const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `run-${state.seed}-tick-${state.tick}.json`;
   link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);

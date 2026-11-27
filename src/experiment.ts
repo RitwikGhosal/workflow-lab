@@ -1,4 +1,5 @@
 import { activate, evaluate, wrap, type Controller } from './controller.js';
+import { measurementPoint, type Measurements, type IndividualMeasurements, type MeasurementPoint } from './measurements.js';
 
 export const SIMULATION_VERSION = '0.4.0';
 export const DEFAULT_CONFIG = Object.freeze({
@@ -10,6 +11,7 @@ export const DEFAULT_CONFIG = Object.freeze({
   metabolismRate: 1, movementCost: 0.05, sensorRange: 80, foodSectorCount: 4, densityScale: 10,
   reproductionThreshold: 90, reproductionCost: 10, offspringEnergyFraction: 0.5,
   offspringRadius: 5, mutationProbability: 0.1, mutationAmplitude: 0.1, populationCeiling: 10000,
+  measurementIntervalTicks: 60,
 });
 export type Config = { -readonly [K in keyof typeof DEFAULT_CONFIG]: number };
 export interface SensoryObservations {
@@ -42,6 +44,7 @@ export interface ControllerSample {
 }
 export interface State {
   runId: string; samples: ControllerSample[];
+  measurements: Measurements;
   simulationVersion: string; seed: number; config: Config; tick: number; randomState: number; organisms: Organism[]; food: FoodPatch[]; energy: EnergyTotals; deaths: number; births: number; ancestry: Ancestry[]; initialControllers: { id: number; controller: Controller }[];
   outcome: 'running' | 'extinct' | 'population-limit';
   interruption: { reason: 'population-ceiling'; pendingParentIds: number[] } | null;
@@ -88,6 +91,7 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
   const runId = options.runId ?? `${SIMULATION_VERSION}:${seed}:${JSON.stringify(config)}`;
   const samples: ControllerSample[] = [];
   let nextSampleId = 0;
+  if (!Number.isInteger(config.measurementIntervalTicks)) throw new Error('measurementIntervalTicks must be a positive integer');
   let randomState = seed;
   const random = () => {
     randomState = (randomState + 0x6d2b79f5) >>> 0;
@@ -106,6 +110,9 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
       outputBiases: vector(2) },
   }));
   const ancestry: Ancestry[] = organisms.map(({ id, parentId, depth, birthTick }) => ({ id, parentId, depth, birthTick }));
+  const individual = (id: number): IndividualMeasurements => ({ id, observedTicks: 0, deathTick: null,
+    foodAcquired: 0, foodRetained: 0, movement: 0, metabolism: 0, offspring: 0 });
+  const individuals = organisms.map(o => individual(o.id));
   const initialControllers = structuredClone(organisms.map(({ id, controller }) => ({ id, controller })));
   let nextId = organisms.length;
   let births = 0;
@@ -182,6 +189,9 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
   let interruption: State['interruption'] = organisms.length === config.populationCeiling ?
     { reason: 'population-ceiling', pendingParentIds: [] } : null;
   const outcome = (): State['outcome'] => interruption ? 'population-limit' : organisms.length ? 'running' : 'extinct';
+  const currentMeasurements = () => measurementPoint({ tick, config, organisms,
+    births, deaths, ancestry, outcome: outcome() }, individuals);
+  const history: MeasurementPoint[] = [currentMeasurements()];
   return {
     advance(ticks: number): State['outcome'] {
       if (!Number.isSafeInteger(ticks) || ticks < 0 || !Number.isSafeInteger(tick + ticks))
@@ -201,11 +211,14 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
           organism.turnRate = turn! * config.maxTurnRate;
           const metabolicCost = Math.min(organism.energy, config.metabolismRate * config.tickSeconds);
           organism.energy -= metabolicCost; energy.metabolism += metabolicCost;
+          const measured = individuals[organism.id]!;
+          measured.observedTicks++; measured.metabolism += metabolicCost;
           const desiredDistance = organism.speed * config.tickSeconds;
           const travel = config.movementCost === 0 ? desiredDistance :
             Math.min(desiredDistance, organism.energy / config.movementCost);
           const movementCost = Math.min(organism.energy, travel * config.movementCost);
           organism.energy -= movementCost; energy.movement += movementCost;
+          measured.movement += movementCost;
           organism.speed = travel / config.tickSeconds;
           organism.heading = wrap(organism.heading + organism.turnRate * config.tickSeconds, 2 * Math.PI);
           organism.x = wrap(organism.x + Math.cos(organism.heading) * travel, config.width);
@@ -219,6 +232,7 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
           }
         }
         const survivors = organisms.filter(o => o.energy > 0);
+        for (const o of organisms) if (o.energy <= 0) individuals[o.id]!.deathTick = tick + 1;
         deaths += organisms.length - survivors.length;
         organisms = survivors;
         // Shared patches are allocated in stable organism-ID then patch-ID order.
@@ -230,6 +244,8 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
             const retained = Math.min(consumed, config.maxEnergy - organism.energy);
             patch.energy -= consumed; remaining -= consumed; organism.energy += retained;
             energy.foodConsumed += consumed; energy.discarded += consumed - retained;
+            individuals[organism.id]!.foodAcquired += consumed;
+            individuals[organism.id]!.foodRetained += retained;
           }
         }
         tick++;
@@ -237,6 +253,7 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
         const parents = organisms.filter(o => o.energy >= config.reproductionThreshold);
         if (organisms.length + parents.length > config.populationCeiling) {
           interruption = { reason: 'population-ceiling', pendingParentIds: parents.map(o => o.id) };
+          history.push(currentMeasurements());
           break;
         }
         for (const parent of parents) {
@@ -252,11 +269,14 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
             speed: 0, turnRate: 0, energy: childEnergy, controller: mutate(parent.controller) };
           organisms.push(child);
           recordTrail(child, tick);
+          individuals.push(individual(child.id));
+          individuals[parent.id]!.offspring++;
           ancestry.push({ id: child.id, parentId: child.parentId, depth: child.depth, birthTick: tick });
           births++;
         }
         if (organisms.length === config.populationCeiling)
           interruption = { reason: 'population-ceiling', pendingParentIds: [] };
+        if (tick % config.measurementIntervalTicks === 0 || outcome() !== 'running') history.push(currentMeasurements());
       }
       return outcome();
     },
@@ -286,6 +306,7 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
     },
     observe(): State {
       return structuredClone({ runId, samples, simulationVersion: SIMULATION_VERSION, seed, config, tick, randomState,
+        measurements: { schemaVersion: 1, individuals, history, current: currentMeasurements() },
         organisms: observeOrganisms(), food, energy: { ...energy,
           living: organisms.reduce((sum, o) => sum + o.energy, 0), food: food.reduce((sum, p) => sum + p.energy, 0) }, deaths, births, ancestry, initialControllers, interruption, outcome: outcome() });
     },

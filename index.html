@@ -15,6 +15,13 @@
   <canvas id="world" width="1000" height="700" aria-label="Organisms in a wrapping world"></canvas>
   <p>Gold patches show available food; organisms shift from pink to green with energy. Click an organism or choose its ID to inspect its brain, movement and ancestry. White trails show retained movement; edge crossings are drawn as separate segments.</p>
   <p id="ecology" aria-live="off"></p>
+  <section aria-label="Ecological and foraging trends">
+    <h2>Ecological and foraging trends</h2>
+    <p id="measurement-summary"></p>
+    <p>Trends use simulated time, starting at tick 0. Food and foraging expenditure are cumulative lifetime means over all organisms born, including deaths; expenditure includes movement and metabolism. Births, reproductive success and depth describe this shared ecosystem, rather than independent individual trials. Founder survival uses the initial population as its denominator. Observed lifetimes of living organisms are censored at the current tick.</p>
+    <p>Samples follow the configured measurementIntervalTicks, plus terminal points and the current observation. Extinction is an ecological outcome; population ceilings interrupt computation with births possibly pending. A software failure leaves only the last valid observed measurements. These partial runs are not completed ecological trials.</p>
+    <div id="trends"></div>
+  </section>
   <label>Selected organism <select id="selection"></select></label>
   <p id="selected"></p>
   <section aria-label="Organism inspection">
@@ -33,7 +40,7 @@
   </section>
   <p id="metrics"></p>
   <details><summary>Effective configuration and provenance</summary><pre id="provenance"></pre></details>
-  <p>Organisms forage, spend energy and die on exhaustion. Extinction ends the run. Energy-threshold reproduction transfers energy to mutated descendants. Generations overlap; depth follows ancestry. Performance is an early signal, not evidence of adaptation.</p>
+  <p>Organisms forage, spend energy and die on exhaustion. Extinction ends the run. Energy-threshold reproduction transfers energy to mutated descendants. Generations overlap; depth follows ancestry. Population growth, evolutionary depth and weight drift alone do not establish behavioural improvement. Independent matched controller comparisons belong to later experiments.</p>
 </main>
 <script type="module" src="/src/browser.ts"></script>
 </body></html>

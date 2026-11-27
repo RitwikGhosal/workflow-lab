@@ -61,12 +61,23 @@ test('configuration errors are visible and the world fits a narrow screen', asyn
   await page.getByRole('button', { name: 'Start new experiment' }).click();
   await expect(page.getByRole('alert')).toContainText('width must be finite and positive');
   await expect(page.getByRole('status')).toContainText('Software failure');
+  const failedDownload = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download run record' }).click();
+  const failedStream = await (await failedDownload).createReadStream();
+  let failedJson = ''; for await (const chunk of failedStream!) failedJson += chunk.toString();
+  const failedReport = JSON.parse(failedJson);
+  expect(failedReport.outcome).toBe('software-failure');
+  expect(failedReport.attemptedRun.config).toEqual({ width: 0 });
+  expect(failedReport.state.config.width).toBe(1000);
+  expect(failedReport.state.measurements.current.outcome).toBe('running');
   await page.getByLabel('Configuration', { exact: true }).fill('{"population":10}');
   await page.getByRole('button', { name: 'Start new experiment' }).click();
   await expect(page.getByRole('status')).toContainText('Running');
   await expect(page.getByRole('alert')).toBeEmpty();
   const box = await page.locator('canvas').boundingBox();
   expect(box!.x + box!.width).toBeLessThanOrEqual(390);
+  const trends = await page.getByRole('region', { name: 'Ecological and foraging trends' }).boundingBox();
+  expect(trends!.x + trends!.width).toBeLessThanOrEqual(390);
 });
 
 test('food, selected energy, death and terminal extinction are visible and retained', async ({ page }) => {
@@ -95,6 +106,39 @@ test('food, selected energy, death and terminal extinction are visible and retai
   expect(report.state.outcome).toBe('extinct');
   expect(report.state.energy.metabolism).toBe(1);
   expect(report.state.food).toHaveLength(report.state.config.foodPatchCount);
+  await expect(page.locator('#measurement-summary')).toContainText('Founder survival 0.0%');
+  expect(report.state.measurements.current.survival.founderSurvivalFraction).toBe(0);
+  expect(report.state.measurements.history.at(-1).outcome).toBe('extinct');
+});
+
+test('browser trends and selected foraging measurements match the downloadable experiment report', async ({ page }) => {
+  await page.goto('/');
+  await page.getByText('Experiment configuration (JSON overrides)', { exact: true }).click();
+  await page.getByLabel('Configuration', { exact: true }).fill(JSON.stringify({ population: 1,
+    initialEnergy: 70, reproductionThreshold: 80, metabolismRate: 0, movementCost: 0,
+    width: 1, height: 1, consumptionRadius: 2, consumptionRate: 10, tickSeconds: 1,
+    populationCeiling: 2, measurementIntervalTicks: 5 }));
+  await page.getByRole('button', { name: 'Start new experiment' }).click();
+  await expect(page.getByRole('status')).toContainText('Computational interruption');
+  await expect(page.getByRole('region', { name: 'Ecological and foraging trends' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Population over simulated seconds' })).toBeVisible();
+  await expect(page.locator('#measurement-summary')).toContainText('Births per organism 0.500');
+  await expect(page.locator('#selected')).toContainText('Food acquired 10.00');
+  await expect(page.locator('#selected')).toContainText('Offspring 1');
+  await page.getByLabel('Selected organism').selectOption('1');
+  await expect(page.locator('#selected')).toContainText('Food acquired 0.00');
+  const downloaded = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download run record' }).click();
+  const stream = await (await downloaded).createReadStream();
+  let json = ''; for await (const chunk of stream!) json += chunk.toString();
+  const { state } = JSON.parse(json);
+  const replay = createExperiment({ seed: state.seed, config: state.config }); replay.advance(state.tick);
+  expect(state.measurements).toEqual(replay.observe().measurements);
+  expect(state.measurements.history.map((p: { tick: number }) => p.tick)).toEqual([0, 1]);
+  await page.getByRole('button', { name: 'Start new experiment' }).click();
+  await expect(page.getByRole('status')).toContainText('Computational interruption');
+  // A new run replaces history instead of appending a second experiment's points.
+  await expect(page.getByRole('img', { name: 'Population over simulated seconds' })).toHaveAttribute('data-points', '2');
 });
 
 test('births, ancestry and computational interruption remain visible and downloadable', async ({ page }) => {

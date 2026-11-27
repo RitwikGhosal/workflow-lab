@@ -1,6 +1,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { cpus, platform, arch, release } from 'node:os';
-import { createExperiment, type Config } from './experiment.js';
+import { createExperiment, SIMULATION_VERSION, type Config, type State } from './experiment.js';
+let lastValidState: State | undefined;
+let requestedSeed = 42;
+let requestedConfig: Partial<Config> = {};
 try {
   const args = process.argv.slice(2);
   const flags: Record<string, string> = {};
@@ -11,18 +14,24 @@ try {
     flags[key] = args[i + 1]!;
   }
   const ticks = Number(flags['--ticks'] ?? 600);
+  requestedSeed = Number(flags['--seed'] ?? 42);
   const config: Partial<Config> = flags['--config'] ? JSON.parse(readFileSync(flags['--config'], 'utf8')) : {};
-  const run = createExperiment({ seed: Number(flags['--seed'] ?? 42), config });
+  requestedConfig = config;
+  const run = createExperiment({ seed: requestedSeed, config });
+  lastValidState = run.observe();
   const started = performance.now();
   run.advance(ticks);
   const elapsedMs = performance.now() - started;
   const state = run.observe();
-  const report = { state, measurements: { requestedTicks: ticks, ticks: state.tick, elapsedMs, ticksPerSecond: state.tick / (elapsedMs / 1000),
+  lastValidState = state;
+  const report = { outcome: state.outcome, state, measurements: { requestedTicks: ticks, ticks: state.tick, elapsedMs, ticksPerSecond: state.tick / (elapsedMs / 1000),
     heapUsedBytes: process.memoryUsage().heapUsed }, environment: { runtime: process.version, platform: platform(),
     release: release(), arch: arch(), cpu: cpus()[0]?.model, logicalCpus: cpus().length } };
   const json = JSON.stringify(report, null, 2) + '\n';
   if (flags['--output']) writeFileSync(flags['--output'], json);
   else process.stdout.write(json);
 } catch (error) {
-  console.error(JSON.stringify({ outcome: 'software-failure', message: error instanceof Error ? error.message : String(error) })); process.exitCode = 1;
+  console.error(JSON.stringify({ outcome: 'software-failure', message: error instanceof Error ? error.message : String(error),
+    provenance: { simulationVersion: SIMULATION_VERSION, seed: requestedSeed, requestedConfig },
+    lastValidState })); process.exitCode = 1;
 }
