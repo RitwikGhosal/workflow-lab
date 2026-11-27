@@ -4,11 +4,12 @@ const scope = globalThis as unknown as { onmessage: (event: MessageEvent<Request
 let experiment: ReturnType<typeof createExperiment> | undefined;
 let timer: ReturnType<typeof setInterval> | undefined;
 let paused = true;
+let selectedId = 0;
 let measuredTicks = 0;
 let measuredAt = performance.now();
 let ticksPerSecond = 0;
 function publish() {
-  if (experiment) scope.postMessage({ type: 'state', state: experiment.observe(), paused, ticksPerSecond });
+  if (experiment) scope.postMessage({ type: 'state', state: experiment.observe(), inspection: experiment.inspect(selectedId), paused, ticksPerSecond });
 }
 function stop() { clearInterval(timer); paused = true; }
 function start() {
@@ -33,7 +34,11 @@ function fail(error: unknown) {
 scope.onmessage = ({ data }) => {
   try {
     if (data.type === 'create') {
-      stop(); experiment = createExperiment({ seed: data.seed, config: data.config }); start();
+      stop(); selectedId = 0; experiment = createExperiment({ seed: data.seed, config: data.config }); start();
+    } else if (data.type === 'select') selectedId = data.id;
+    else if (data.type === 'sample') {
+      try { experiment?.sampleController(data.id); }
+      catch (error) { scope.postMessage({ type: 'sample-error', message: error instanceof Error ? error.message : String(error) }); }
     } else if (data.type === 'pause') stop();
     else start();
     publish();

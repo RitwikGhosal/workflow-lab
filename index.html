@@ -13,13 +13,27 @@
   <p><button id="toggle" disabled>Pause</button> <button id="download" disabled>Download run record</button> <span id="status" role="status">Starting…</span></p>
   <p id="error" role="alert"></p>
   <canvas id="world" width="1000" height="700" aria-label="Organisms in a wrapping world"></canvas>
-  <p>Gold patches show available food; organisms shift from pink to green with energy. Click an organism or choose its ID to inspect energy.</p>
+  <p>Gold patches show available food; organisms shift from pink to green with energy. Click an organism or choose its ID to inspect its brain, movement and ancestry. White trails show retained movement; edge crossings are drawn as separate segments.</p>
   <p id="ecology" aria-live="off"></p>
   <label>Selected organism <select id="selection"></select></label>
   <p id="selected"></p>
+  <section aria-label="Organism inspection">
+    <p id="trail-summary"></p>
+    <p id="neural-status"></p>
+    <div class="inspection-grid">
+      <section><h2>Normalized observations</h2><pre id="inputs"></pre></section>
+      <section><h2>Hidden activations</h2><pre id="hidden"></pre></section>
+      <section><h2>Controller outputs</h2><pre id="outputs"></pre></section>
+    </div>
+    <details><summary>Neural weights and biases</summary><pre id="weights"></pre></details>
+    <button id="sample" disabled>Retain descendant controller</button>
+    <p id="sample-status" aria-live="polite"></p>
+    <label>Saved controller <select id="saved-selection" aria-label="Saved controller"></select></label>
+    <details open><summary>Saved controller and provenance</summary><pre id="saved-controller"></pre></details>
+  </section>
   <p id="metrics"></p>
   <details><summary>Effective configuration and provenance</summary><pre id="provenance"></pre></details>
-  <p>Organisms forage, spend energy and die on exhaustion. Extinction ends the run. Reproduction is not part of this experiment. Performance is an early signal, not evidence of adaptation.</p>
+  <p>Organisms forage, spend energy and die on exhaustion. Extinction ends the run. Energy-threshold reproduction transfers energy to mutated descendants. Generations overlap; depth follows ancestry. Performance is an early signal, not evidence of adaptation.</p>
 </main>
 <script type="module" src="/src/browser.ts"></script>
 </body></html>

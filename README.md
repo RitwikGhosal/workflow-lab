@@ -1,6 +1,6 @@
 # Neural Civilization
 
-Issue #4: a reproducible local neural foraging experiment. Organisms sense local food and neighbors, consume shared food patches, spend energy on movement and metabolism, and die on exhaustion in a continuous wrapping rectangle. Fixed-lifetime feedforward controllers govern movement. Energy-successful organisms reproduce through seeded mutation, conserving energy and retaining ancestry and initial controllers. Extinction and computational population interruptions are distinct outcomes.
+Issue #5: a reproducible local neural foraging experiment. Organisms sense local food and neighbors, consume shared food patches, spend energy on movement and metabolism, and die on exhaustion in a continuous wrapping rectangle. Fixed-lifetime feedforward controllers govern movement. Energy-successful organisms reproduce through seeded mutation, conserving energy and retaining ancestry and initial controllers. Extinction and computational population interruptions are distinct outcomes. Select an organism to inspect its neural computation, bounded movement trail and ancestry, and retain descendant controllers with run provenance.
 
 Requires Node.js 20.19+ and npm. No GPU, backend or remote compute is used. Installation downloads development tools; execution is local.
 
@@ -10,7 +10,7 @@ npm run dev
 # Open http://127.0.0.1:5173
 ```
 
-Set the seed and optional JSON configuration overrides, then start an experiment. Pause/resume controls the worker. Download a run record to retain the latest observed state, effective configuration, version, browser environment and measurements. Downloads are records, not restorable checkpoints. Snapshots update every 200 ms; pause waits for a worker acknowledgment.
+Set the seed and optional JSON configuration overrides, then start an experiment. Pause/resume controls the worker. Download a run record to retain the latest observed state, effective configuration, version, browser environment and measurements. Downloads are records, not restorable checkpoints. Retained controllers are kept in memory until a new experiment or page exit; download the run record to keep them. By default, trails keep 120 positions per organism, the latest 64 dead trails remain available, and saved samples keep the latest 64 records. Snapshots update every 200 ms; pause waits for a worker acknowledgment.
 
 ```sh
 npm run headless -- --seed 42 --ticks 6000 --output run.json
@@ -24,4 +24,4 @@ npm run build
 
 `npm run build` produces the static application in `dist/`. `npm run dev -- --host 127.0.0.1` serves locally. Headless output includes final scientific state separately from wall-clock measurements and environment. Without `--output`, it writes JSON to stdout (use `npm run --silent headless` for machine consumption).
 
-The shared public interface is `createExperiment({ seed, config? })`, returning `advance(integerTicks)` (running, extinct or population-limit) and `observe()` (detached scientific state, including local observations, food, energy totals, births, deaths, ancestry and initial controllers). Observations are detached snapshots; reading or modifying them cannot affect the experiment. Browser and headless adapters import this same module. See [experiment details](docs/experiment.md) for parameters, equations, determinism conditions and measurement definitions, and [initial measurements](docs/measurements.md) for the recorded scenario.
+The shared public interface is `createExperiment({ seed, config?, runId? })`, returning `advance(integerTicks)` (running, extinct or population-limit) `observe()` (detached scientific state, including local observations, food, energy totals, births, deaths, ancestry, initial controllers and retained samples), `inspect(id)` (live neural computation, ancestry and bounded trails) and `sampleController(id)` (retain a living descendant controller). Observations are detached snapshots; reading or modifying them cannot affect the experiment. Browser and headless adapters import this same module. See [experiment details](docs/experiment.md) for parameters, equations, determinism conditions and measurement definitions, and [initial measurements](docs/measurements.md) for the recorded scenario.

@@ -6,3 +6,8 @@ button, input, textarea { font: inherit; border: 1px solid #597384; border-radiu
 button { cursor: pointer; } button:disabled { opacity: .5; cursor: default; }
 input { width: 140px; } textarea { display: block; max-width: 90%; } pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 #error { color: #ffb4ad; } #metrics { font-variant-numeric: tabular-nums; } summary { cursor: pointer; }
+.inspection-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.inspection-grid h2 { font-size: 1rem; }
+section, details { min-width: 0; }
+select { font: inherit; max-width: 100%; }
+#weights, #saved-controller { max-height: 360px; overflow: auto; }

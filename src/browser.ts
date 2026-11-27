@@ -1,6 +1,6 @@
 import './style.css';
 import type { Request, Reply } from './protocol.js';
-import type { State } from './experiment.js';
+import type { Inspection, State } from './experiment.js';
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const canvas = element<HTMLCanvasElement>('world');
 const context = canvas.getContext('2d')!;
@@ -11,6 +11,36 @@ let state: State | undefined;
 let paused = false;
 let failure: string | undefined;
 let selectedId = 0;
+let inspection: Inspection | null = null;
+const sample = element<HTMLButtonElement>('sample');
+const savedSelection = element<HTMLSelectElement>('saved-selection');
+function showSaved() {
+  const saved = state?.samples.find(s => s.sampleId === Number(savedSelection.value));
+  element('saved-controller').textContent = saved ? JSON.stringify(saved, null, 2) : 'No retained descendant controllers.';
+}
+savedSelection.onchange = showSaved;
+function showInspection() {
+  const live = !failure && inspection?.ancestry.id === selectedId && inspection.status === 'alive' ? inspection : null;
+  sample.disabled = !live || live.ancestry.parentId === null;
+  const trail = inspection?.ancestry.id === selectedId ? inspection.trail : [];
+  element('trail-summary').textContent = trail.length ? `Movement trail: ${trail.length} positions · Ticks ${trail[0]!.tick}–${trail.at(-1)!.tick} · Limit ${state?.config.trailLength}` : 'Movement trail unavailable (pending or evicted).';
+  element('trail-summary').dataset.points = String(trail.length);
+  element('neural-status').textContent = live ? `Live snapshot · Tick ${live.neural!.tick} · Current snapshot response of fixed controller. Applied movement is shown separately.` : failure ? 'Live inspection unavailable: software failure.' : inspection?.status === 'dead' ? 'Dead · No current neural activations or outputs.' : 'Loading selected organism…';
+  const values = (items: { label: string; value: number }[]) => items.map(o => `${o.label}: ${o.value.toFixed(6)}`).join('\n');
+  element('inputs').textContent = live ? values(live.neural!.inputs) : '';
+  element('hidden').textContent = live ? values(live.neural!.hidden.map((value, i) => ({ label: `Hidden ${i} tanh [-1,1]`, value }))) : '';
+  element('outputs').textContent = live ? values(live.neural!.outputs) + `\nApplied movement: speed ${live.organism!.speed.toFixed(6)} units/s · turn ${live.organism!.turnRate.toFixed(6)} rad/s` : '';
+  const controller = live?.organism?.controller;
+  element('weights').textContent = controller ? [
+    ...controller.inputWeights.map((row, i) => `Hidden ${i}: bias ${controller.hiddenBiases[i]}\n` + row.map((weight, j) => `  ${live!.neural!.inputs[j]!.label}: weight ${weight}`).join('\n')),
+    ...controller.outputWeights.map((row, i) => `${live!.neural!.outputs[i]!.label}: bias ${controller.outputBiases[i]}\n` + row.map((weight, j) => `  Hidden ${j}: weight ${weight}`).join('\n')),
+  ].join('\n') : '';
+}
+function selectOrganism(id: number) {
+  selectedId = id; selection.value = String(id); inspection = null;
+  showEcology(); showInspection(); send({ type: 'select', id });
+}
+sample.onclick = () => { element('sample-status').textContent = 'Retaining controller…'; send({ type: 'sample', id: selectedId }); };
 const selection = element<HTMLSelectElement>('selection');
 function showEcology() {
   if (!state) return;
@@ -21,14 +51,14 @@ function showEcology() {
   element('selected').textContent = organism ? `Organism ${selectedId} · Energy ${organism.energy.toFixed(2)} / ${state.config.maxEnergy}` : `Organism ${selectedId} · Dead (energy exhausted)`;
   if (ancestry) element('selected').textContent += ` · Parent ${ancestry.parentId ?? 'none (founder)'} · Depth ${ancestry.depth} · Born tick ${ancestry.birthTick}`;
 }
-selection.onchange = () => { selectedId = Number(selection.value); showEcology(); };
+selection.onchange = () => selectOrganism(Number(selection.value));
 canvas.onclick = event => {
   if (!state?.organisms.length) return;
   const bounds = canvas.getBoundingClientRect();
   const x = (event.clientX - bounds.left) / bounds.width * state.config.width;
   const y = (event.clientY - bounds.top) / bounds.height * state.config.height;
   const nearest = state.organisms.reduce((a, b) => Math.hypot(a.x - x, a.y - y) < Math.hypot(b.x - x, b.y - y) ? a : b);
-  selectedId = nearest.id; selection.value = String(selectedId); showEcology();
+  selectOrganism(nearest.id);
 };
 let tps = 0;
 let frameTimes: number[] = [];
@@ -43,33 +73,45 @@ function metrics() {
     maxTimerDelayMs, mainThreadHeapUsedBytes: memory() ?? null, frameSampleCount: frameTimes.length };
 }
 worker.onmessage = ({ data }: MessageEvent<Reply>) => {
+  if (data.type === 'sample-error') { element('sample-status').textContent = data.message; return; }
   if (data.type === 'error') {
     failure = data.message;
     element('status').textContent = 'Software failure';
     element('error').textContent = `Experiment failure: ${data.message}`;
-    toggle.disabled = true; return;
+    toggle.disabled = true; showInspection(); return;
   }
+  const previousSamples = state?.samples.length ?? 0;
+  const previousSampleId = state?.samples.at(-1)?.sampleId;
+  const previousSaved = savedSelection.value;
   state = data.state; paused = data.paused; tps = data.ticksPerSecond;
+  inspection = data.inspection?.ancestry.id === selectedId ? data.inspection : null;
+  savedSelection.replaceChildren(...state.samples.map(s => new Option(`Sample ${s.sampleId} · Organism ${s.source.id} · Depth ${s.source.depth} · Tick ${s.tick}`, String(s.sampleId))));
+  const addedSample = state.samples.at(-1)?.sampleId !== previousSampleId;
+  if (!addedSample && state.samples.some(s => String(s.sampleId) === previousSaved)) savedSelection.value = previousSaved;
+  else if (state.samples.length) savedSelection.value = String(state.samples.at(-1)!.sampleId);
+  if (addedSample && state.samples.length) element('sample-status').textContent = `Retained sample ${state.samples.at(-1)!.sampleId}. ${state.samples.length}/${state.config.sampleRetention} saved; oldest samples are evicted at the limit.`;
+  else if (previousSamples && !state.samples.length) element('sample-status').textContent = '';
+  showSaved();
   failure = undefined;
   toggle.disabled = state.outcome !== 'running'; download.disabled = false;
   selection.replaceChildren(...state.organisms.map(o => new Option(`Organism ${o.id}`, String(o.id))));
   if (!state.organisms.some(o => o.id === selectedId)) selection.add(new Option(`Organism ${selectedId} (dead)`, String(selectedId)));
   selection.value = String(selectedId);
-  showEcology();
+  showEcology(); showInspection();
   toggle.textContent = paused ? 'Resume' : 'Pause';
   element('status').textContent = `${state.outcome === 'population-limit' ? `Population ceiling · Computational interruption · Pending births ${state.interruption!.pendingParentIds.length}` : state.outcome === 'extinct' ? 'Extinct' : paused ? 'Paused' : 'Running'} · Tick ${state.tick}`;
   element('status').dataset.tick = String(state.tick);
   element('provenance').textContent = JSON.stringify({ simulationVersion: state.simulationVersion, seed: state.seed, config: state.config,
     environment: { userAgent: navigator.userAgent, hardwareConcurrency: navigator.hardwareConcurrency } }, null, 2);
 };
-worker.onerror = event => { failure = event.message; element('status').textContent = 'Software failure'; element('error').textContent = `Worker failure: ${event.message}`; toggle.disabled = true; };
+worker.onerror = event => { failure = event.message; element('status').textContent = 'Software failure'; element('error').textContent = `Worker failure: ${event.message}`; toggle.disabled = true; showInspection(); };
 element<HTMLFormElement>('setup').onsubmit = event => {
   event.preventDefault();
   try {
     const config: unknown = JSON.parse(element<HTMLTextAreaElement>('config').value);
     if (!config || typeof config !== 'object' || Array.isArray(config)) throw new Error('Configuration must be a JSON object');
     element('error').textContent = '';
-    frameTimes = []; maxTimerDelayMs = 0; selectedId = 0;
+    frameTimes = []; maxTimerDelayMs = 0; selectedId = 0; inspection = null; showInspection(); element('sample-status').textContent = '';
     send({ type: 'create', seed: Number(element<HTMLInputElement>('seed').value), config });
   } catch (error) { element('error').textContent = String(error); }
 };
@@ -95,6 +137,18 @@ function draw(now: number) {
       context.fillStyle = `rgba(255, 197, 80, ${0.15 + 0.85 * patch.energy / state.config.foodPatchCapacity})`;
       context.beginPath(); context.ellipse(patch.x * sx, patch.y * sy,
         state.config.consumptionRadius * sx, state.config.consumptionRadius * sy, 0, 0, 2 * Math.PI); context.fill();
+    }
+    if (inspection?.ancestry.id === selectedId) {
+      context.strokeStyle = '#ffffff'; context.beginPath();
+      let previous: { x: number; y: number } | undefined;
+      for (const point of inspection.trail) {
+        // Do not connect opposite edges with a line across the world.
+        if (!previous || Math.abs(point.x - previous.x) > state.config.width / 2 || Math.abs(point.y - previous.y) > state.config.height / 2)
+          context.moveTo(point.x * sx, point.y * sy);
+        else context.lineTo(point.x * sx, point.y * sy);
+        previous = point;
+      }
+      context.stroke();
     }
     context.fillStyle = '#8be3be';
     for (const o of state.organisms) {

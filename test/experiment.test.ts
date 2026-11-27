@@ -8,7 +8,7 @@ test('seeded experiments replay with stable identities and retained provenance',
   a.advance(37); b.advance(37);
   assert.deepEqual(a.observe(), b.observe());
   assert.equal(a.observe().tick, 37);
-  assert.equal(a.observe().simulationVersion, '0.3.0');
+  assert.equal(a.observe().simulationVersion, '0.4.0');
   assert.equal(a.observe().seed, 42);
   assert.deepEqual(a.observe().organisms.map(o => o.id), Array.from({ length: 500 }, (_, i) => i));
   assert.notDeepEqual(a.observe(), createExperiment({ seed: 43 }).observe());
