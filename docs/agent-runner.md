@@ -14,7 +14,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s test -p 'test_*.py' -v
 ```
 
 Exactly one mode is required. `--dry-run` reads GitHub using
-[scripts/next_issue.py](../scripts/next_issue.py) and `gh issue view`, checks
+[scripts/next_issue.py](../scripts/next_issue.py) and `gh issue view` for both the
+selected issue and its parent specification, checks
 local Git state and queries GitHub's main ref with `git ls-remote`. It prints
 the planned paths, commands and complete implementation prompt. It creates no
 files, lock, branch, worktree or Codex session and makes no GitHub changes.
@@ -23,6 +24,11 @@ with a placeholder base SHA and an `Execute blocked` explanation, exiting 1.
 In particular, uncommitted runner changes correctly block execution.
 
 Execute mode selects one issue using the [scheduler's eligibility rules](agent-scheduler.md).
+Before creating a worktree or launching Codex, the runner fetches the selected
+issue and the scheduler's parent specification (#1), including titles, bodies,
+URLs, labels and comments. It validates snapshot identity and required fields;
+a failed or invalid fetch stops without retry or launching a child. The parent
+number comes from the scheduler so selection and specification stay aligned.
 It rejects cross-repository selections because this runner implements work only
 in `RitwikGhosal/workflow-lab`. The original checkout must be on `main`, clean
 including untracked files, with `origin` pointing to that GitHub repository.
@@ -51,7 +57,7 @@ source text. The run directory is private to the user. Worktrees and log paths
 must resolve outside the source checkout. The calling environment must permit
 these paths; a permission denial stops the runner rather than escalating.
 
-The child starts with a fresh `codex exec`, receives the issue body and comments
+The child starts with a fresh `codex exec`, receives both issue snapshots
 through a saved prompt on stdin, and uses `--sandbox workspace-write`. Approval
 policy is `never` and sandbox network access is disabled: operations requiring
 more permission must stop. The linked worktree's shared Git metadata directory
@@ -64,6 +70,13 @@ The prompt directs Codex to follow repository guidance and the implementation,
 TDD and independent Standards/Spec review skills against the pinned main SHA.
 It authorizes the independent reviewers, requires the applicable checks and a
 single local implementation commit, and asks for a concise evidence handoff.
+The supplied snapshots satisfy the implementation and review skills' ticket-fetching
+and spec-source requirements, including repository issue-tracker guidance. The
+child must pass both snapshots and the same instructions to each review agent;
+all must use them instead of fetching GitHub issues again. Parent requirements
+provide context for the selected issue, not authorization to implement other
+tickets. If context is insufficient, the child must stop and report what is
+missing. Snapshots reflect GitHub at fetch time and are not refreshed during a run.
 Missing skills, unresolved clarifications, unexpected failures or denied
 permissions must be reported rather than bypassed. An expected failing test in
 a TDD red phase is part of implementation, not a runner retry.
@@ -86,5 +99,8 @@ whether to repair the work, run a new session or clean up.
 The focused CLI tests mock external subprocesses and use temporary directories
 for artifacts and locking. They cover read-only preview, execution safety
 arguments, one-session behavior, checkout and commit validation, concurrent
-execution, error propagation and retained failure artifacts. They never launch
+execution, error propagation and retained failure artifacts. Regression tests
+cover both snapshots in dry-run and saved prompts, fetches before launch,
+offline instructions for the child and reviewers, and failed or invalid parent
+fetches stopping before worktree creation. They never launch
 Codex or implement a real issue.

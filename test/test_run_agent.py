@@ -18,6 +18,9 @@ HEAD = "b" * 40
 ISSUE = {"number": 8, "title": "Selected task", "body": "Implement the selected behavior.",
          "url": "https://github.com/RitwikGhosal/workflow-lab/issues/8",
          "labels": [], "comments": []}
+SPEC = {"number": 1, "title": "Parent specification", "body": "Scientific requirements.",
+        "url": "https://github.com/RitwikGhosal/workflow-lab/issues/1",
+        "labels": [], "comments": [{"body": "Preserve the scientific constraints."}]}
 
 
 class RunnerTests(unittest.TestCase):
@@ -31,6 +34,7 @@ class RunnerTests(unittest.TestCase):
         self.commands = []
         self.launched = False
         self.issue = ISSUE
+        self.spec = SPEC
         self.dirty = False
         self.remote = BASE
         self.source_branch = "main"
@@ -54,7 +58,7 @@ class RunnerTests(unittest.TestCase):
             value = json.dumps(None if self.issue is None else {
                 key: self.issue[key] for key in ("number", "title", "url")})
         elif command[:3] == ["gh", "issue", "view"]:
-            value = json.dumps(self.issue)
+            value = json.dumps(self.spec if command[3] == SPEC["url"] else self.issue)
         elif command[0] == "git":
             args = command[1:]
             in_worktree = Path(kwargs["cwd"]) != self.root
@@ -94,6 +98,9 @@ class RunnerTests(unittest.TestCase):
         return subprocess.CompletedProcess(command, 0, value, "")
 
     def child(self, command, **kwargs):
+        self.assertEqual([c[3] for c in self.commands[self.command_start:]
+                          if c[:3] == ["gh", "issue", "view"]],
+                         [ISSUE["url"], SPEC["url"]])
         self.launched = True
         self.child_command = command
         self.prompt = kwargs["stdin"].read()
@@ -110,6 +117,7 @@ class RunnerTests(unittest.TestCase):
         return Mock(stdout=iter(["Codex progress\n"]), wait=Mock(return_value=self.codex_exit))
 
     def run_cli(self, *args):
+        self.command_start = len(self.commands)
         output = io.StringIO()
         with patch.object(run_agent, "REPO_ROOT", self.root), \
                 patch.object(Path, "home", return_value=self.home), \
@@ -154,6 +162,40 @@ class RunnerTests(unittest.TestCase):
         forbidden = {"push", "merge", "fetch", "reset", "clean", "remove", "close", "edit"}
         self.assertFalse(any(forbidden.intersection(c[1:]) for c in self.commands))
         self.assertEqual(sum(c[0] == run_agent.sys.executable for c in self.commands), 1)
+
+    def test_supplied_snapshots_replace_child_and_review_ticket_fetches(self):
+        for mode in ("--dry-run", "--execute"):
+            with self.subTest(mode=mode):
+                self.commands = []
+                code, output = self.run_cli(mode)
+                self.assertEqual(code, 0, output)
+                prompt = self.prompt if mode == "--execute" else output
+                for snapshot in (ISSUE, SPEC):
+                    self.assertIn(json.dumps(snapshot, ensure_ascii=False, indent=2), prompt)
+                self.assertIn("satisfy the ticket-fetching requirements", prompt)
+                self.assertIn("Do not fetch GitHub issues again", prompt)
+                self.assertIn("Pass both snapshots and these instructions to each review agent", prompt)
+                reads = [c[3] for c in self.commands if c[:3] == ["gh", "issue", "view"]]
+                self.assertEqual(reads, [ISSUE["url"], SPEC["url"]])
+
+    def test_parent_fetch_failure_stops_before_worktree_or_child_without_retry(self):
+        self.fail_command = lambda c: c[:4] == ["gh", "issue", "view", SPEC["url"]]
+        code, output = self.run_cli("--execute")
+        self.assertEqual(code, 1, output)
+        self.assertEqual(sum(bool(self.fail_command(c)) for c in self.commands), 1)
+        self.assertEqual(self.child_calls, 0)
+        self.assertFalse(any(c[:3] == ["git", "worktree", "add"] for c in self.commands))
+        self.assertIn("permission denied", self.logs()[0].read_text())
+
+    def test_invalid_parent_snapshot_is_rejected_before_launch(self):
+        for snapshot in ({**SPEC, "number": 2}, {**SPEC, "url": ISSUE["url"]},
+                         {**SPEC, "body": None}, {**SPEC, "comments": None}):
+            with self.subTest(snapshot=snapshot):
+                self.spec = snapshot
+                code, output = self.run_cli("--execute")
+                self.assertEqual(code, 1, output)
+                self.assertEqual(self.child_calls, 0)
+                self.assertFalse(any(c[:3] == ["git", "worktree", "add"] for c in self.commands))
 
     def test_empty_selection_does_not_launch_or_create_a_worktree(self):
         self.issue = None
