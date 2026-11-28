@@ -1,0 +1,2939 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-28T08:52:48.912Z",
+  "settings": {
+    "output": "benchmarks/baseline-ui",
+    "config": "benchmarks/sustained-500.json",
+    "repetitions": 3,
+    "warmup-ticks": 120,
+    "ticks": 600,
+    "sample-ticks": 60,
+    "memory-ticks": 3600,
+    "ui-warmup-ms": 3000,
+    "ui-ms": 10000,
+    "mode": "ui",
+    "seed": 42
+  },
+  "source": {
+    "commit": "5e5f36f28b9f5917c45cfd3eda04673ae3bb56b9",
+    "dirty": true,
+    "experimentSha256": "cf9df13942dcaa579d1a5032b91eceada01f9158ab9fea3cee83b325bce8f5a1"
+  },
+  "environment": {
+    "platform": "linux",
+    "release": "6.8.0-149-generic",
+    "arch": "x64",
+    "node": "v20.20.2",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "logicalCPUs": 12,
+    "totalMemoryBytes": 7996334080,
+    "freeMemoryBytes": 2738458624,
+    "loadAverage": [
+      2.6,
+      1.85,
+      1.04
+    ],
+    "nodeFlags": [
+      "--expose-gc"
+    ],
+    "browser": {
+      "version": "145.0.7632.6",
+      "headless": true,
+      "viewport": [
+        1280,
+        720
+      ],
+      "server": "Vite development server on loopback; no production build",
+      "deviceScaleFactor": 1
+    }
+  },
+  "node": [],
+  "browser": [
+    {
+      "ui": {
+        "requestedWarmupMs": 3000,
+        "requestedMeasurementMs": 10000,
+        "wallMs": 10932.60000000149,
+        "frames": 589,
+        "frameP50Ms": 16.699999999999818,
+        "frameP95Ms": 33.30000000000018,
+        "frameP99Ms": 50,
+        "heartbeatDelayP95Ms": 32.19999999925494,
+        "heartbeatDelayMaxMs": 89.89999999850988,
+        "populationSamples": [
+          {
+            "wallMs": 100.30000000074506,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998203.50, food 2786.73, consumed 252.67, replenished 39.40, movement 916.19, metabolism 925.00, reproduction 0.00, discarded 207.97"
+          },
+          {
+            "wallMs": 200.19999999925494,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998038.95, food 2777.73, consumed 266.00, replenished 43.73, movement 998.95, metabolism 1008.33, reproduction 0.00, discarded 219.76"
+          },
+          {
+            "wallMs": 300.1000000014901,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998038.95, food 2777.73, consumed 266.00, replenished 43.73, movement 998.95, metabolism 1008.33, reproduction 0.00, discarded 219.76"
+          },
+          {
+            "wallMs": 404.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997874.90, food 2772.40, consumed 275.67, replenished 48.07, movement 1081.58, metabolism 1091.67, reproduction 0.00, discarded 227.52"
+          },
+          {
+            "wallMs": 506.8999999985099,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997874.90, food 2772.40, consumed 275.67, replenished 48.07, movement 1081.58, metabolism 1091.67, reproduction 0.00, discarded 227.52"
+          },
+          {
+            "wallMs": 600.1000000014901,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997874.90, food 2772.40, consumed 275.67, replenished 48.07, movement 1081.58, metabolism 1091.67, reproduction 0.00, discarded 227.52"
+          },
+          {
+            "wallMs": 700.1000000014901,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997747.67, food 2768.13, consumed 283.67, replenished 51.80, movement 1147.63, metabolism 1158.33, reproduction 0.00, discarded 230.03"
+          },
+          {
+            "wallMs": 800.1999999992549,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997651.62, food 2764.93, consumed 289.67, replenished 54.60, movement 1197.01, metabolism 1208.33, reproduction 0.00, discarded 232.71"
+          },
+          {
+            "wallMs": 900.1999999992549,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997651.62, food 2764.93, consumed 289.67, replenished 54.60, movement 1197.01, metabolism 1208.33, reproduction 0.00, discarded 232.71"
+          },
+          {
+            "wallMs": 1001.6000000014901,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997490.55, food 2758.33, consumed 301.00, replenished 59.33, movement 1279.27, metabolism 1291.67, reproduction 0.00, discarded 239.51"
+          },
+          {
+            "wallMs": 1100.1000000014901,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997490.55, food 2758.33, consumed 301.00, replenished 59.33, movement 1279.27, metabolism 1291.67, reproduction 0.00, discarded 239.51"
+          },
+          {
+            "wallMs": 1200.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997323.91, food 2740.53, consumed 325.00, replenished 65.53, movement 1369.42, metabolism 1383.33, reproduction 0.00, discarded 248.34"
+          },
+          {
+            "wallMs": 1300.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997323.91, food 2740.53, consumed 325.00, replenished 65.53, movement 1369.42, metabolism 1383.33, reproduction 0.00, discarded 248.34"
+          },
+          {
+            "wallMs": 1400.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997180.05, food 2715.40, consumed 356.67, replenished 72.07, movement 1451.22, metabolism 1466.67, reproduction 0.00, discarded 258.73"
+          },
+          {
+            "wallMs": 1500.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997180.05, food 2715.40, consumed 356.67, replenished 72.07, movement 1451.22, metabolism 1466.67, reproduction 0.00, discarded 258.73"
+          },
+          {
+            "wallMs": 1600.1000000014901,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997003.05, food 2679.07, consumed 401.00, replenished 80.07, movement 1549.37, metabolism 1566.67, reproduction 0.00, discarded 281.91"
+          },
+          {
+            "wallMs": 1700.1000000014901,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997003.05, food 2679.07, consumed 401.00, replenished 80.07, movement 1549.37, metabolism 1566.67, reproduction 0.00, discarded 281.91"
+          },
+          {
+            "wallMs": 1800.1000000014901,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996855.11, food 2646.90, consumed 440.33, replenished 87.23, movement 1631.47, metabolism 1650.00, reproduction 0.00, discarded 303.75"
+          },
+          {
+            "wallMs": 1900.1000000014901,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996855.11, food 2646.90, consumed 440.33, replenished 87.23, movement 1631.47, metabolism 1650.00, reproduction 0.00, discarded 303.75"
+          },
+          {
+            "wallMs": 2000.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996688.00, food 2619.00, consumed 476.67, replenished 95.67, movement 1721.91, metabolism 1741.67, reproduction 0.00, discarded 325.09"
+          },
+          {
+            "wallMs": 2128.60000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996593.64, food 2607.93, consumed 492.33, replenished 100.27, movement 1771.27, metabolism 1791.67, reproduction 0.00, discarded 335.76"
+          },
+          {
+            "wallMs": 2225.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996577.87, food 2606.37, consumed 494.67, replenished 101.03, movement 1779.52, metabolism 1800.00, reproduction 0.00, discarded 337.27"
+          },
+          {
+            "wallMs": 2302.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996577.87, food 2606.37, consumed 494.67, replenished 101.03, movement 1779.52, metabolism 1800.00, reproduction 0.00, discarded 337.27"
+          },
+          {
+            "wallMs": 2410.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996455.01, food 2591.17, consumed 516.00, replenished 107.17, movement 1845.36, metabolism 1866.67, reproduction 0.00, discarded 348.96"
+          },
+          {
+            "wallMs": 2500.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996455.01, food 2591.17, consumed 516.00, replenished 107.17, movement 1845.36, metabolism 1866.67, reproduction 0.00, discarded 348.96"
+          },
+          {
+            "wallMs": 2603.60000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996320.01, food 2571.07, consumed 543.00, replenished 114.07, movement 1919.27, metabolism 1941.67, reproduction 0.00, discarded 362.05"
+          },
+          {
+            "wallMs": 2700.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996320.01, food 2571.07, consumed 543.00, replenished 114.07, movement 1919.27, metabolism 1941.67, reproduction 0.00, discarded 362.05"
+          },
+          {
+            "wallMs": 2808.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996151.23, food 2549.17, consumed 573.33, replenished 122.50, movement 2009.80, metabolism 2033.33, reproduction 0.00, discarded 378.97"
+          },
+          {
+            "wallMs": 2900,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996151.23, food 2549.17, consumed 573.33, replenished 122.50, movement 2009.80, metabolism 2033.33, reproduction 0.00, discarded 378.97"
+          },
+          {
+            "wallMs": 3003.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996007.62, food 2536.07, consumed 593.33, replenished 129.40, movement 2083.87, metabolism 2108.33, reproduction 0.00, discarded 393.50"
+          },
+          {
+            "wallMs": 3100.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996007.62, food 2536.07, consumed 593.33, replenished 129.40, movement 2083.87, metabolism 2108.33, reproduction 0.00, discarded 393.50"
+          },
+          {
+            "wallMs": 3201.89999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995843.27, food 2527.07, consumed 610.00, replenished 137.07, movement 2166.20, metabolism 2191.67, reproduction 0.00, discarded 408.86"
+          },
+          {
+            "wallMs": 3300.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995843.27, food 2527.07, consumed 610.00, replenished 137.07, movement 2166.20, metabolism 2191.67, reproduction 0.00, discarded 408.86"
+          },
+          {
+            "wallMs": 3403.89999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995695.05, food 2522.60, consumed 621.33, replenished 143.93, movement 2240.29, metabolism 2266.67, reproduction 0.00, discarded 419.33"
+          },
+          {
+            "wallMs": 3501.39999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995695.05, food 2522.60, consumed 621.33, replenished 143.93, movement 2240.29, metabolism 2266.67, reproduction 0.00, discarded 419.33"
+          },
+          {
+            "wallMs": 3606.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995530.09, food 2519.93, consumed 631.33, replenished 151.27, movement 2322.65, metabolism 2350.00, reproduction 0.00, discarded 428.59"
+          },
+          {
+            "wallMs": 3700.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995530.09, food 2519.93, consumed 631.33, replenished 151.27, movement 2322.65, metabolism 2350.00, reproduction 0.00, discarded 428.59"
+          },
+          {
+            "wallMs": 3800.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995383.20, food 2516.20, consumed 641.67, replenished 157.87, movement 2396.51, metabolism 2425.00, reproduction 0.00, discarded 436.95"
+          },
+          {
+            "wallMs": 3900.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995383.20, food 2516.20, consumed 641.67, replenished 157.87, movement 2396.51, metabolism 2425.00, reproduction 0.00, discarded 436.95"
+          },
+          {
+            "wallMs": 4014.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995227.14, food 2503.53, consumed 661.67, replenished 165.20, movement 2478.39, metabolism 2508.33, reproduction 0.00, discarded 447.81"
+          },
+          {
+            "wallMs": 4102.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995227.14, food 2503.53, consumed 661.67, replenished 165.20, movement 2478.39, metabolism 2508.33, reproduction 0.00, discarded 447.81"
+          },
+          {
+            "wallMs": 4216.89999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995101.37, food 2490.73, consumed 680.33, replenished 171.07, movement 2543.94, metabolism 2575.00, reproduction 0.00, discarded 460.02"
+          },
+          {
+            "wallMs": 4300.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995101.37, food 2490.73, consumed 680.33, replenished 171.07, movement 2543.94, metabolism 2575.00, reproduction 0.00, discarded 460.02"
+          },
+          {
+            "wallMs": 4449.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994990.49, food 2480.47, consumed 695.67, replenished 176.13, movement 2601.16, metabolism 2633.33, reproduction 0.00, discarded 470.69"
+          },
+          {
+            "wallMs": 4500.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994990.49, food 2480.47, consumed 695.67, replenished 176.13, movement 2601.16, metabolism 2633.33, reproduction 0.00, discarded 470.69"
+          },
+          {
+            "wallMs": 4603.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994859.64, food 2472.83, consumed 708.67, replenished 181.50, movement 2666.61, metabolism 2700.00, reproduction 0.00, discarded 482.42"
+          },
+          {
+            "wallMs": 4701,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994859.64, food 2472.83, consumed 708.67, replenished 181.50, movement 2666.61, metabolism 2700.00, reproduction 0.00, discarded 482.42"
+          },
+          {
+            "wallMs": 4821.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994697.79, food 2466.07, consumed 722.10, replenished 188.17, movement 2748.42, metabolism 2783.33, reproduction 0.00, discarded 492.55"
+          },
+          {
+            "wallMs": 4905.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994697.79, food 2466.07, consumed 722.10, replenished 188.17, movement 2748.42, metabolism 2783.33, reproduction 0.00, discarded 492.55"
+          },
+          {
+            "wallMs": 5013.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994571.24, food 2463.47, consumed 730.03, replenished 193.50, movement 2813.78, metabolism 2850.00, reproduction 0.00, discarded 495.01"
+          },
+          {
+            "wallMs": 5101.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994571.24, food 2463.47, consumed 730.03, replenished 193.50, movement 2813.78, metabolism 2850.00, reproduction 0.00, discarded 495.01"
+          },
+          {
+            "wallMs": 5225.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994416.08, food 2457.80, consumed 742.37, replenished 200.17, movement 2895.46, metabolism 2933.33, reproduction 0.00, discarded 497.50"
+          },
+          {
+            "wallMs": 5300.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994416.08, food 2457.80, consumed 742.37, replenished 200.17, movement 2895.46, metabolism 2933.33, reproduction 0.00, discarded 497.50"
+          },
+          {
+            "wallMs": 5418.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994269.50, food 2458.17, consumed 748.00, replenished 206.17, movement 2969.22, metabolism 3008.33, reproduction 0.00, discarded 500.95"
+          },
+          {
+            "wallMs": 5502.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994269.50, food 2458.17, consumed 748.00, replenished 206.17, movement 2969.22, metabolism 3008.33, reproduction 0.00, discarded 500.95"
+          },
+          {
+            "wallMs": 5646.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994122.91, food 2459.67, consumed 752.63, replenished 212.30, movement 3042.99, metabolism 3083.33, reproduction 0.00, discarded 503.40"
+          },
+          {
+            "wallMs": 5700.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994122.91, food 2459.67, consumed 752.63, replenished 212.30, movement 3042.99, metabolism 3083.33, reproduction 0.00, discarded 503.40"
+          },
+          {
+            "wallMs": 5802.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993993.46, food 2462.33, consumed 755.57, replenished 217.90, movement 3108.61, metabolism 3150.00, reproduction 0.00, discarded 503.50"
+          },
+          {
+            "wallMs": 5900.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993993.46, food 2462.33, consumed 755.57, replenished 217.90, movement 3108.61, metabolism 3150.00, reproduction 0.00, discarded 503.50"
+          },
+          {
+            "wallMs": 6008.60000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993831.62, food 2465.67, consumed 759.23, replenished 224.90, movement 3190.64, metabolism 3233.33, reproduction 0.00, discarded 503.63"
+          },
+          {
+            "wallMs": 6100.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993831.62, food 2465.67, consumed 759.23, replenished 224.90, movement 3190.64, metabolism 3233.33, reproduction 0.00, discarded 503.63"
+          },
+          {
+            "wallMs": 6204.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993688.25, food 2466.33, consumed 764.87, replenished 231.20, movement 3264.53, metabolism 3308.33, reproduction 0.00, discarded 503.75"
+          },
+          {
+            "wallMs": 6300.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993688.25, food 2466.33, consumed 764.87, replenished 231.20, movement 3264.53, metabolism 3308.33, reproduction 0.00, discarded 503.75"
+          },
+          {
+            "wallMs": 6419.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993530.41, food 2465.67, consumed 772.53, replenished 238.20, movement 3346.57, metabolism 3391.67, reproduction 0.00, discarded 503.88"
+          },
+          {
+            "wallMs": 6536.89999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993451.10, food 2465.67, consumed 776.03, replenished 241.70, movement 3387.65, metabolism 3433.33, reproduction 0.00, discarded 503.95"
+          },
+          {
+            "wallMs": 6609.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993435.24, food 2465.67, consumed 776.73, replenished 242.40, movement 3395.86, metabolism 3441.67, reproduction 0.00, discarded 503.96"
+          },
+          {
+            "wallMs": 6700.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993435.24, food 2465.67, consumed 776.73, replenished 242.40, movement 3395.86, metabolism 3441.67, reproduction 0.00, discarded 503.96"
+          },
+          {
+            "wallMs": 6832.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993298.56, food 2459.93, consumed 789.03, replenished 248.97, movement 3469.46, metabolism 3516.67, reproduction 0.00, discarded 504.34"
+          },
+          {
+            "wallMs": 6900.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993298.56, food 2459.93, consumed 789.03, replenished 248.97, movement 3469.46, metabolism 3516.67, reproduction 0.00, discarded 504.34"
+          },
+          {
+            "wallMs": 7000.60000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993174.64, food 2455.03, consumed 799.63, replenished 254.67, movement 3534.78, metabolism 3583.33, reproduction 0.00, discarded 506.88"
+          },
+          {
+            "wallMs": 7100.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993174.64, food 2455.03, consumed 799.63, replenished 254.67, movement 3534.78, metabolism 3583.33, reproduction 0.00, discarded 506.88"
+          },
+          {
+            "wallMs": 7209.60000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993018.95, food 2447.50, consumed 814.30, replenished 261.80, movement 3616.45, metabolism 3666.67, reproduction 0.00, discarded 512.23"
+          },
+          {
+            "wallMs": 7300.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993018.95, food 2447.50, consumed 814.30, replenished 261.80, movement 3616.45, metabolism 3666.67, reproduction 0.00, discarded 512.23"
+          },
+          {
+            "wallMs": 7412.39999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992894.26, food 2441.10, consumed 826.57, replenished 267.67, movement 3681.82, metabolism 3733.33, reproduction 0.00, discarded 517.15"
+          },
+          {
+            "wallMs": 7500.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992894.26, food 2441.10, consumed 826.57, replenished 267.67, movement 3681.82, metabolism 3733.33, reproduction 0.00, discarded 517.15"
+          },
+          {
+            "wallMs": 7611.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992757.28, food 2430.37, consumed 843.87, replenished 274.23, movement 3755.56, metabolism 3808.33, reproduction 0.00, discarded 522.69"
+          },
+          {
+            "wallMs": 7700.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992757.28, food 2430.37, consumed 843.87, replenished 274.23, movement 3755.56, metabolism 3808.33, reproduction 0.00, discarded 522.69"
+          },
+          {
+            "wallMs": 7800.39999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992626.82, food 2412.93, consumed 868.17, replenished 281.10, movement 3829.22, metabolism 3883.33, reproduction 0.00, discarded 528.80"
+          },
+          {
+            "wallMs": 7900.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992626.82, food 2412.93, consumed 868.17, replenished 281.10, movement 3829.22, metabolism 3883.33, reproduction 0.00, discarded 528.80"
+          },
+          {
+            "wallMs": 8009.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992499.09, food 2390.30, consumed 897.47, replenished 287.77, movement 3902.94, metabolism 3958.33, reproduction 0.00, discarded 537.10"
+          },
+          {
+            "wallMs": 8101.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992499.09, food 2390.30, consumed 897.47, replenished 287.77, movement 3902.94, metabolism 3958.33, reproduction 0.00, discarded 537.10"
+          },
+          {
+            "wallMs": 8220.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992369.17, food 2369.60, consumed 924.77, replenished 294.37, movement 3976.85, metabolism 4033.33, reproduction 0.00, discarded 545.41"
+          },
+          {
+            "wallMs": 8300,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992369.17, food 2369.60, consumed 924.77, replenished 294.37, movement 3976.85, metabolism 4033.33, reproduction 0.00, discarded 545.41"
+          },
+          {
+            "wallMs": 8432.89999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992235.13, food 2357.60, consumed 943.40, replenished 301.00, movement 4051.01, metabolism 4108.33, reproduction 0.00, discarded 548.92"
+          },
+          {
+            "wallMs": 8500.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992235.13, food 2357.60, consumed 943.40, replenished 301.00, movement 4051.01, metabolism 4108.33, reproduction 0.00, discarded 548.92"
+          },
+          {
+            "wallMs": 8616.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992112.75, food 2349.47, consumed 957.67, replenished 307.13, movement 4116.78, metabolism 4175.00, reproduction 0.00, discarded 553.14"
+          },
+          {
+            "wallMs": 8718.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992066.32, food 2346.67, consumed 962.77, replenished 309.43, movement 4141.42, metabolism 4200.00, reproduction 0.00, discarded 555.03"
+          },
+          {
+            "wallMs": 8816.89999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992035.35, food 2344.80, consumed 966.17, replenished 310.97, movement 4157.86, metabolism 4216.67, reproduction 0.00, discarded 556.29"
+          },
+          {
+            "wallMs": 8900.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992035.35, food 2344.80, consumed 966.17, replenished 310.97, movement 4157.86, metabolism 4216.67, reproduction 0.00, discarded 556.29"
+          },
+          {
+            "wallMs": 9005.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991895.60, food 2335.07, consumed 982.80, replenished 317.87, movement 4231.81, metabolism 4291.67, reproduction 0.00, discarded 563.73"
+          },
+          {
+            "wallMs": 9100.39999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991895.60, food 2335.07, consumed 982.80, replenished 317.87, movement 4231.81, metabolism 4291.67, reproduction 0.00, discarded 563.73"
+          },
+          {
+            "wallMs": 9229.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991745.35, food 2318.20, consumed 1007.47, replenished 325.67, movement 4313.96, metabolism 4375.00, reproduction 0.00, discarded 573.16"
+          },
+          {
+            "wallMs": 9300.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991745.35, food 2318.20, consumed 1007.47, replenished 325.67, movement 4313.96, metabolism 4375.00, reproduction 0.00, discarded 573.16"
+          },
+          {
+            "wallMs": 9444.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991643.48, food 2301.23, consumed 1030.03, replenished 331.27, movement 4371.39, metabolism 4433.33, reproduction 0.00, discarded 581.83"
+          },
+          {
+            "wallMs": 9500.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991643.48, food 2301.23, consumed 1030.03, replenished 331.27, movement 4371.39, metabolism 4433.33, reproduction 0.00, discarded 581.83"
+          },
+          {
+            "wallMs": 9605.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991544.03, food 2280.27, consumed 1056.60, replenished 336.87, movement 4428.82, metabolism 4491.67, reproduction 0.00, discarded 592.08"
+          },
+          {
+            "wallMs": 9703.39999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991544.03, food 2280.27, consumed 1056.60, replenished 336.87, movement 4428.82, metabolism 4491.67, reproduction 0.00, discarded 592.08"
+          },
+          {
+            "wallMs": 9813.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991437.66, food 2246.97, consumed 1096.20, replenished 343.17, movement 4494.57, metabolism 4558.33, reproduction 0.00, discarded 605.63"
+          },
+          {
+            "wallMs": 9900.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991437.66, food 2246.97, consumed 1096.20, replenished 343.17, movement 4494.57, metabolism 4558.33, reproduction 0.00, discarded 605.63"
+          },
+          {
+            "wallMs": 10004.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991302.96, food 2199.97, consumed 1150.87, replenished 350.83, movement 4576.64, metabolism 4641.67, reproduction 0.00, discarded 629.60"
+          },
+          {
+            "wallMs": 10100.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991302.96, food 2199.97, consumed 1150.87, replenished 350.83, movement 4576.64, metabolism 4641.67, reproduction 0.00, discarded 629.60"
+          },
+          {
+            "wallMs": 10213.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991193.82, food 2163.50, consumed 1193.47, replenished 356.97, movement 4642.45, metabolism 4708.33, reproduction 0.00, discarded 648.87"
+          },
+          {
+            "wallMs": 10301.39999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991193.82, food 2163.50, consumed 1193.47, replenished 356.97, movement 4642.45, metabolism 4708.33, reproduction 0.00, discarded 648.87"
+          },
+          {
+            "wallMs": 10413.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991066.93, food 2121.77, consumed 1242.10, replenished 363.87, movement 4716.76, metabolism 4783.33, reproduction 0.00, discarded 675.08"
+          },
+          {
+            "wallMs": 10502.60000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991066.93, food 2121.77, consumed 1242.10, replenished 363.87, movement 4716.76, metabolism 4783.33, reproduction 0.00, discarded 675.08"
+          },
+          {
+            "wallMs": 10692.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4990939.09, food 2079.03, consumed 1291.73, replenished 370.77, movement 4791.00, metabolism 4858.33, reproduction 0.00, discarded 703.32"
+          },
+          {
+            "wallMs": 10706,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4990939.09, food 2079.03, consumed 1291.73, replenished 370.77, movement 4791.00, metabolism 4858.33, reproduction 0.00, discarded 703.32"
+          },
+          {
+            "wallMs": 10800.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4990939.09, food 2079.03, consumed 1291.73, replenished 370.77, movement 4791.00, metabolism 4858.33, reproduction 0.00, discarded 703.32"
+          },
+          {
+            "wallMs": 10931.89999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4990851.11, food 2053.87, consumed 1321.60, replenished 375.47, movement 4840.48, metabolism 4908.33, reproduction 0.00, discarded 721.67"
+          }
+        ],
+        "tickSamples": [
+          {
+            "wallMs": 100.30000000074506,
+            "tick": 111
+          },
+          {
+            "wallMs": 200.19999999925494,
+            "tick": 121
+          },
+          {
+            "wallMs": 300.1000000014901,
+            "tick": 121
+          },
+          {
+            "wallMs": 404.5,
+            "tick": 131
+          },
+          {
+            "wallMs": 506.8999999985099,
+            "tick": 131
+          },
+          {
+            "wallMs": 600.1000000014901,
+            "tick": 131
+          },
+          {
+            "wallMs": 700.1000000014901,
+            "tick": 139
+          },
+          {
+            "wallMs": 800.1999999992549,
+            "tick": 145
+          },
+          {
+            "wallMs": 900.1999999992549,
+            "tick": 145
+          },
+          {
+            "wallMs": 1001.6000000014901,
+            "tick": 155
+          },
+          {
+            "wallMs": 1100.1000000014901,
+            "tick": 155
+          },
+          {
+            "wallMs": 1200.300000000745,
+            "tick": 166
+          },
+          {
+            "wallMs": 1300.199999999255,
+            "tick": 166
+          },
+          {
+            "wallMs": 1400.199999999255,
+            "tick": 176
+          },
+          {
+            "wallMs": 1500.199999999255,
+            "tick": 176
+          },
+          {
+            "wallMs": 1600.1000000014901,
+            "tick": 188
+          },
+          {
+            "wallMs": 1700.1000000014901,
+            "tick": 188
+          },
+          {
+            "wallMs": 1800.1000000014901,
+            "tick": 198
+          },
+          {
+            "wallMs": 1900.1000000014901,
+            "tick": 198
+          },
+          {
+            "wallMs": 2000.699999999255,
+            "tick": 209
+          },
+          {
+            "wallMs": 2128.60000000149,
+            "tick": 215
+          },
+          {
+            "wallMs": 2225.10000000149,
+            "tick": 216
+          },
+          {
+            "wallMs": 2302.10000000149,
+            "tick": 216
+          },
+          {
+            "wallMs": 2410.800000000745,
+            "tick": 224
+          },
+          {
+            "wallMs": 2500.10000000149,
+            "tick": 224
+          },
+          {
+            "wallMs": 2603.60000000149,
+            "tick": 233
+          },
+          {
+            "wallMs": 2700.10000000149,
+            "tick": 233
+          },
+          {
+            "wallMs": 2808.300000000745,
+            "tick": 244
+          },
+          {
+            "wallMs": 2900,
+            "tick": 244
+          },
+          {
+            "wallMs": 3003.800000000745,
+            "tick": 253
+          },
+          {
+            "wallMs": 3100.199999999255,
+            "tick": 253
+          },
+          {
+            "wallMs": 3201.89999999851,
+            "tick": 263
+          },
+          {
+            "wallMs": 3300.10000000149,
+            "tick": 263
+          },
+          {
+            "wallMs": 3403.89999999851,
+            "tick": 272
+          },
+          {
+            "wallMs": 3501.39999999851,
+            "tick": 272
+          },
+          {
+            "wallMs": 3606.800000000745,
+            "tick": 282
+          },
+          {
+            "wallMs": 3700.5,
+            "tick": 282
+          },
+          {
+            "wallMs": 3800.300000000745,
+            "tick": 291
+          },
+          {
+            "wallMs": 3900.10000000149,
+            "tick": 291
+          },
+          {
+            "wallMs": 4014.10000000149,
+            "tick": 301
+          },
+          {
+            "wallMs": 4102.800000000745,
+            "tick": 301
+          },
+          {
+            "wallMs": 4216.89999999851,
+            "tick": 309
+          },
+          {
+            "wallMs": 4300.5,
+            "tick": 309
+          },
+          {
+            "wallMs": 4449.199999999255,
+            "tick": 316
+          },
+          {
+            "wallMs": 4500.10000000149,
+            "tick": 316
+          },
+          {
+            "wallMs": 4603.5,
+            "tick": 324
+          },
+          {
+            "wallMs": 4701,
+            "tick": 324
+          },
+          {
+            "wallMs": 4821.10000000149,
+            "tick": 334
+          },
+          {
+            "wallMs": 4905.699999999255,
+            "tick": 334
+          },
+          {
+            "wallMs": 5013.199999999255,
+            "tick": 342
+          },
+          {
+            "wallMs": 5101.800000000745,
+            "tick": 342
+          },
+          {
+            "wallMs": 5225.699999999255,
+            "tick": 352
+          },
+          {
+            "wallMs": 5300.10000000149,
+            "tick": 352
+          },
+          {
+            "wallMs": 5418.699999999255,
+            "tick": 361
+          },
+          {
+            "wallMs": 5502.300000000745,
+            "tick": 361
+          },
+          {
+            "wallMs": 5646.5,
+            "tick": 370
+          },
+          {
+            "wallMs": 5700.10000000149,
+            "tick": 370
+          },
+          {
+            "wallMs": 5802.10000000149,
+            "tick": 378
+          },
+          {
+            "wallMs": 5900.10000000149,
+            "tick": 378
+          },
+          {
+            "wallMs": 6008.60000000149,
+            "tick": 388
+          },
+          {
+            "wallMs": 6100.10000000149,
+            "tick": 388
+          },
+          {
+            "wallMs": 6204.699999999255,
+            "tick": 397
+          },
+          {
+            "wallMs": 6300.10000000149,
+            "tick": 397
+          },
+          {
+            "wallMs": 6419.199999999255,
+            "tick": 407
+          },
+          {
+            "wallMs": 6536.89999999851,
+            "tick": 412
+          },
+          {
+            "wallMs": 6609.699999999255,
+            "tick": 413
+          },
+          {
+            "wallMs": 6700.300000000745,
+            "tick": 413
+          },
+          {
+            "wallMs": 6832.5,
+            "tick": 422
+          },
+          {
+            "wallMs": 6900.199999999255,
+            "tick": 422
+          },
+          {
+            "wallMs": 7000.60000000149,
+            "tick": 430
+          },
+          {
+            "wallMs": 7100.199999999255,
+            "tick": 430
+          },
+          {
+            "wallMs": 7209.60000000149,
+            "tick": 440
+          },
+          {
+            "wallMs": 7300.10000000149,
+            "tick": 440
+          },
+          {
+            "wallMs": 7412.39999999851,
+            "tick": 448
+          },
+          {
+            "wallMs": 7500.300000000745,
+            "tick": 448
+          },
+          {
+            "wallMs": 7611.10000000149,
+            "tick": 457
+          },
+          {
+            "wallMs": 7700.10000000149,
+            "tick": 457
+          },
+          {
+            "wallMs": 7800.39999999851,
+            "tick": 466
+          },
+          {
+            "wallMs": 7900.10000000149,
+            "tick": 466
+          },
+          {
+            "wallMs": 8009.199999999255,
+            "tick": 475
+          },
+          {
+            "wallMs": 8101.800000000745,
+            "tick": 475
+          },
+          {
+            "wallMs": 8220.800000000745,
+            "tick": 484
+          },
+          {
+            "wallMs": 8300,
+            "tick": 484
+          },
+          {
+            "wallMs": 8432.89999999851,
+            "tick": 493
+          },
+          {
+            "wallMs": 8500.10000000149,
+            "tick": 493
+          },
+          {
+            "wallMs": 8616.300000000745,
+            "tick": 501
+          },
+          {
+            "wallMs": 8718.300000000745,
+            "tick": 504
+          },
+          {
+            "wallMs": 8816.89999999851,
+            "tick": 506
+          },
+          {
+            "wallMs": 8900.199999999255,
+            "tick": 506
+          },
+          {
+            "wallMs": 9005.300000000745,
+            "tick": 515
+          },
+          {
+            "wallMs": 9100.39999999851,
+            "tick": 515
+          },
+          {
+            "wallMs": 9229.300000000745,
+            "tick": 525
+          },
+          {
+            "wallMs": 9300.10000000149,
+            "tick": 525
+          },
+          {
+            "wallMs": 9444.699999999255,
+            "tick": 532
+          },
+          {
+            "wallMs": 9500.199999999255,
+            "tick": 532
+          },
+          {
+            "wallMs": 9605.5,
+            "tick": 539
+          },
+          {
+            "wallMs": 9703.39999999851,
+            "tick": 539
+          },
+          {
+            "wallMs": 9813.5,
+            "tick": 547
+          },
+          {
+            "wallMs": 9900.199999999255,
+            "tick": 547
+          },
+          {
+            "wallMs": 10004.199999999255,
+            "tick": 557
+          },
+          {
+            "wallMs": 10100.199999999255,
+            "tick": 557
+          },
+          {
+            "wallMs": 10213.300000000745,
+            "tick": 565
+          },
+          {
+            "wallMs": 10301.39999999851,
+            "tick": 565
+          },
+          {
+            "wallMs": 10413.300000000745,
+            "tick": 574
+          },
+          {
+            "wallMs": 10502.60000000149,
+            "tick": 574
+          },
+          {
+            "wallMs": 10692.5,
+            "tick": 583
+          },
+          {
+            "wallMs": 10706,
+            "tick": 583
+          },
+          {
+            "wallMs": 10800.199999999255,
+            "tick": 583
+          },
+          {
+            "wallMs": 10931.89999999851,
+            "tick": 589
+          }
+        ],
+        "mainThreadHeapUsedBytes": 10000000,
+        "driverWallMs": 11604.982269999999,
+        "selectionAckMs": [
+          143.22658500000034,
+          212.74754699999903,
+          171.77055199999995,
+          178.87490400000024,
+          211.88918300000114
+        ],
+        "pauseAckMs": 371.21617400000105,
+        "environment": {
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.7632.6 Safari/537.36",
+          "hardwareConcurrency": 12,
+          "visibility": "visible",
+          "devicePixelRatio": 1
+        },
+        "errors": [],
+        "finalTick": 599,
+        "config": {
+          "trailLength": 120,
+          "deadTrailRetention": 64,
+          "sampleRetention": 64,
+          "width": 1000,
+          "height": 700,
+          "population": 500,
+          "tickSeconds": 0.016666666666666666,
+          "hiddenUnits": 6,
+          "initialParameterRange": 1,
+          "maxSpeed": 40,
+          "maxTurnRate": 3.141592653589793,
+          "foodPatchCount": 30,
+          "foodPatchCapacity": 100,
+          "foodReplenishmentRate": 2,
+          "consumptionRadius": 10,
+          "consumptionRate": 20,
+          "initialEnergy": 10000,
+          "maxEnergy": 10000,
+          "metabolismRate": 1,
+          "movementCost": 0.05,
+          "sensorRange": 80,
+          "foodSectorCount": 4,
+          "densityScale": 10,
+          "reproductionThreshold": 20000,
+          "reproductionCost": 10,
+          "offspringEnergyFraction": 0.5,
+          "offspringRadius": 5,
+          "mutationProbability": 0.1,
+          "mutationAmplitude": 0.1,
+          "populationCeiling": 10000,
+          "measurementIntervalTicks": 60
+        },
+        "simulationVersion": "0.5.0",
+        "finalPopulation": 500,
+        "outcome": "running"
+      }
+    },
+    {
+      "ui": {
+        "requestedWarmupMs": 3000,
+        "requestedMeasurementMs": 10000,
+        "wallMs": 10841.900000002235,
+        "frames": 569,
+        "frameP50Ms": 16.699999999999818,
+        "frameP95Ms": 33.399999999999636,
+        "frameP99Ms": 50.100000000000364,
+        "heartbeatDelayP95Ms": 38.400000002235174,
+        "heartbeatDelayMaxMs": 88.39999999850988,
+        "populationSamples": [
+          {
+            "wallMs": 100.30000000074506,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998236.29, food 2788.53, consumed 250.00, replenished 38.53, movement 899.69, metabolism 908.33, reproduction 0.00, discarded 205.69"
+          },
+          {
+            "wallMs": 200.30000000074506,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998236.29, food 2788.53, consumed 250.00, replenished 38.53, movement 899.69, metabolism 908.33, reproduction 0.00, discarded 205.69"
+          },
+          {
+            "wallMs": 302.80000000074506,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998088.31, food 2780.43, consumed 262.00, replenished 42.43, movement 974.14, metabolism 983.33, reproduction 0.00, discarded 216.22"
+          },
+          {
+            "wallMs": 400.6000000014901,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998088.31, food 2780.43, consumed 262.00, replenished 42.43, movement 974.14, metabolism 983.33, reproduction 0.00, discarded 216.22"
+          },
+          {
+            "wallMs": 500.30000000074506,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997940.05, food 2774.00, consumed 272.33, replenished 46.33, movement 1048.56, metabolism 1058.33, reproduction 0.00, discarded 225.39"
+          },
+          {
+            "wallMs": 600.1999999992549,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997940.05, food 2774.00, consumed 272.33, replenished 46.33, movement 1048.56, metabolism 1058.33, reproduction 0.00, discarded 225.39"
+          },
+          {
+            "wallMs": 717.3000000007451,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997811.28, food 2770.27, consumed 279.67, replenished 49.93, movement 1114.62, metabolism 1125.00, reproduction 0.00, discarded 228.77"
+          },
+          {
+            "wallMs": 800.1999999992549,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997811.28, food 2770.27, consumed 279.67, replenished 49.93, movement 1114.62, metabolism 1125.00, reproduction 0.00, discarded 228.77"
+          },
+          {
+            "wallMs": 902.1000000014901,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997667.77, food 2765.47, consumed 288.67, replenished 54.13, movement 1188.81, metabolism 1200.00, reproduction 0.00, discarded 232.09"
+          },
+          {
+            "wallMs": 1000.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997667.77, food 2765.47, consumed 288.67, replenished 54.13, movement 1188.81, metabolism 1200.00, reproduction 0.00, discarded 232.09"
+          },
+          {
+            "wallMs": 1100.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997522.44, food 2760.33, consumed 298.00, replenished 58.33, movement 1262.85, metabolism 1275.00, reproduction 0.00, discarded 237.71"
+          },
+          {
+            "wallMs": 1200.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997522.44, food 2760.33, consumed 298.00, replenished 58.33, movement 1262.85, metabolism 1275.00, reproduction 0.00, discarded 237.71"
+          },
+          {
+            "wallMs": 1303.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997368.65, food 2745.77, consumed 318.00, replenished 63.77, movement 1344.85, metabolism 1358.33, reproduction 0.00, discarded 246.16"
+          },
+          {
+            "wallMs": 1400.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997368.65, food 2745.77, consumed 318.00, replenished 63.77, movement 1344.85, metabolism 1358.33, reproduction 0.00, discarded 246.16"
+          },
+          {
+            "wallMs": 1500.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997237.61, food 2726.07, consumed 343.33, replenished 69.40, movement 1418.48, metabolism 1433.33, reproduction 0.00, discarded 253.90"
+          },
+          {
+            "wallMs": 1601.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997237.61, food 2726.07, consumed 343.33, replenished 69.40, movement 1418.48, metabolism 1433.33, reproduction 0.00, discarded 253.90"
+          },
+          {
+            "wallMs": 1707.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997092.14, food 2698.40, consumed 377.67, replenished 76.07, movement 1500.28, metabolism 1516.67, reproduction 0.00, discarded 268.59"
+          },
+          {
+            "wallMs": 1800.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997092.14, food 2698.40, consumed 377.67, replenished 76.07, movement 1500.28, metabolism 1516.67, reproduction 0.00, discarded 268.59"
+          },
+          {
+            "wallMs": 1900.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996958.47, food 2668.50, consumed 413.67, replenished 82.17, movement 1573.98, metabolism 1591.67, reproduction 0.00, discarded 289.54"
+          },
+          {
+            "wallMs": 2000.4000000022352,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996958.47, food 2668.50, consumed 413.67, replenished 82.17, movement 1573.98, metabolism 1591.67, reproduction 0.00, discarded 289.54"
+          },
+          {
+            "wallMs": 2122,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996796.22, food 2635.63, consumed 454.67, replenished 90.30, movement 1664.38, metabolism 1683.33, reproduction 0.00, discarded 310.74"
+          },
+          {
+            "wallMs": 2218.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996781.08, food 2633.07, consumed 458.00, replenished 91.07, movement 1672.59, metabolism 1691.67, reproduction 0.00, discarded 312.66"
+          },
+          {
+            "wallMs": 2305.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996734.70, food 2625.70, consumed 467.67, replenished 93.37, movement 1697.27, metabolism 1716.67, reproduction 0.00, discarded 319.03"
+          },
+          {
+            "wallMs": 2400.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996734.70, food 2625.70, consumed 467.67, replenished 93.37, movement 1697.27, metabolism 1716.67, reproduction 0.00, discarded 319.03"
+          },
+          {
+            "wallMs": 2502.900000002235,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996593.64, food 2607.93, consumed 492.33, replenished 100.27, movement 1771.27, metabolism 1791.67, reproduction 0.00, discarded 335.76"
+          },
+          {
+            "wallMs": 2600.400000002235,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996593.64, food 2607.93, consumed 492.33, replenished 100.27, movement 1771.27, metabolism 1791.67, reproduction 0.00, discarded 335.76"
+          },
+          {
+            "wallMs": 2701.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996470.09, food 2593.40, consumed 513.00, replenished 106.40, movement 1837.13, metabolism 1858.33, reproduction 0.00, discarded 347.44"
+          },
+          {
+            "wallMs": 2801,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996470.09, food 2593.40, consumed 513.00, replenished 106.40, movement 1837.13, metabolism 1858.33, reproduction 0.00, discarded 347.44"
+          },
+          {
+            "wallMs": 2901.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996320.01, food 2571.07, consumed 543.00, replenished 114.07, movement 1919.27, metabolism 1941.67, reproduction 0.00, discarded 362.05"
+          },
+          {
+            "wallMs": 3000.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996320.01, food 2571.07, consumed 543.00, replenished 114.07, movement 1919.27, metabolism 1941.67, reproduction 0.00, discarded 362.05"
+          },
+          {
+            "wallMs": 3100.400000002235,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996182.08, food 2552.97, consumed 568.00, replenished 120.97, movement 1993.34, metabolism 2016.67, reproduction 0.00, discarded 375.92"
+          },
+          {
+            "wallMs": 3200.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996182.08, food 2552.97, consumed 568.00, replenished 120.97, movement 1993.34, metabolism 2016.67, reproduction 0.00, discarded 375.92"
+          },
+          {
+            "wallMs": 3303.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996007.62, food 2536.07, consumed 593.33, replenished 129.40, movement 2083.87, metabolism 2108.33, reproduction 0.00, discarded 393.50"
+          },
+          {
+            "wallMs": 3401.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996007.62, food 2536.07, consumed 593.33, replenished 129.40, movement 2083.87, metabolism 2108.33, reproduction 0.00, discarded 393.50"
+          },
+          {
+            "wallMs": 3504.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995859.69, food 2527.97, consumed 608.33, replenished 136.30, movement 2157.98, metabolism 2183.33, reproduction 0.00, discarded 407.32"
+          },
+          {
+            "wallMs": 3604.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995859.69, food 2527.97, consumed 608.33, replenished 136.30, movement 2157.98, metabolism 2183.33, reproduction 0.00, discarded 407.32"
+          },
+          {
+            "wallMs": 3712.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995695.05, food 2522.60, consumed 621.33, replenished 143.93, movement 2240.29, metabolism 2266.67, reproduction 0.00, discarded 419.33"
+          },
+          {
+            "wallMs": 3800.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995695.05, food 2522.60, consumed 621.33, replenished 143.93, movement 2240.29, metabolism 2266.67, reproduction 0.00, discarded 419.33"
+          },
+          {
+            "wallMs": 3916.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995563.08, food 2520.47, consumed 629.33, replenished 149.80, movement 2306.18, metabolism 2333.33, reproduction 0.00, discarded 426.74"
+          },
+          {
+            "wallMs": 4000.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995563.08, food 2520.47, consumed 629.33, replenished 149.80, movement 2306.18, metabolism 2333.33, reproduction 0.00, discarded 426.74"
+          },
+          {
+            "wallMs": 4100.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995414.81, food 2518.07, consumed 638.33, replenished 156.40, movement 2380.09, metabolism 2408.33, reproduction 0.00, discarded 435.09"
+          },
+          {
+            "wallMs": 4220.400000002235,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995414.81, food 2518.07, consumed 638.33, replenished 156.40, movement 2380.09, metabolism 2408.33, reproduction 0.00, discarded 435.09"
+          },
+          {
+            "wallMs": 4326.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995274.72, food 2507.67, consumed 655.33, replenished 163.00, movement 2453.83, metabolism 2483.33, reproduction 0.00, discarded 443.45"
+          },
+          {
+            "wallMs": 4400.400000002235,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995274.72, food 2507.67, consumed 655.33, replenished 163.00, movement 2453.83, metabolism 2483.33, reproduction 0.00, discarded 443.45"
+          },
+          {
+            "wallMs": 4500.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995179.95, food 2498.73, consumed 668.67, replenished 167.40, movement 2502.98, metabolism 2533.33, reproduction 0.00, discarded 452.40"
+          },
+          {
+            "wallMs": 4600.400000002235,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995179.95, food 2498.73, consumed 668.67, replenished 167.40, movement 2502.98, metabolism 2533.33, reproduction 0.00, discarded 452.40"
+          },
+          {
+            "wallMs": 4700.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995038.60, food 2484.33, consumed 689.67, replenished 174.00, movement 2576.61, metabolism 2608.33, reproduction 0.00, discarded 466.12"
+          },
+          {
+            "wallMs": 4800.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4995038.60, food 2484.33, consumed 689.67, replenished 174.00, movement 2576.61, metabolism 2608.33, reproduction 0.00, discarded 466.12"
+          },
+          {
+            "wallMs": 4900.400000002235,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994876.06, food 2473.50, consumed 707.33, replenished 180.83, movement 2658.40, metabolism 2691.67, reproduction 0.00, discarded 481.20"
+          },
+          {
+            "wallMs": 5002.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994876.06, food 2473.50, consumed 707.33, replenished 180.83, movement 2658.40, metabolism 2691.67, reproduction 0.00, discarded 481.20"
+          },
+          {
+            "wallMs": 5106,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994729.99, food 2467.17, consumed 719.67, replenished 186.83, movement 2732.05, metabolism 2766.67, reproduction 0.00, discarded 490.95"
+          },
+          {
+            "wallMs": 5200.400000002235,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994729.99, food 2467.17, consumed 719.67, replenished 186.83, movement 2732.05, metabolism 2766.67, reproduction 0.00, discarded 490.95"
+          },
+          {
+            "wallMs": 5300.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994571.24, food 2463.47, consumed 730.03, replenished 193.50, movement 2813.78, metabolism 2850.00, reproduction 0.00, discarded 495.01"
+          },
+          {
+            "wallMs": 5400.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994571.24, food 2463.47, consumed 730.03, replenished 193.50, movement 2813.78, metabolism 2850.00, reproduction 0.00, discarded 495.01"
+          },
+          {
+            "wallMs": 5502.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994431.89, food 2457.83, consumed 741.67, replenished 199.50, movement 2887.29, metabolism 2925.00, reproduction 0.00, discarded 497.48"
+          },
+          {
+            "wallMs": 5600.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994431.89, food 2457.83, consumed 741.67, replenished 199.50, movement 2887.29, metabolism 2925.00, reproduction 0.00, discarded 497.48"
+          },
+          {
+            "wallMs": 5705.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994269.50, food 2458.17, consumed 748.00, replenished 206.17, movement 2969.22, metabolism 3008.33, reproduction 0.00, discarded 500.95"
+          },
+          {
+            "wallMs": 5804.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994269.50, food 2458.17, consumed 748.00, replenished 206.17, movement 2969.22, metabolism 3008.33, reproduction 0.00, discarded 500.95"
+          },
+          {
+            "wallMs": 5992.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994122.91, food 2459.67, consumed 752.63, replenished 212.30, movement 3042.99, metabolism 3083.33, reproduction 0.00, discarded 503.40"
+          },
+          {
+            "wallMs": 6017.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994122.91, food 2459.67, consumed 752.63, replenished 212.30, movement 3042.99, metabolism 3083.33, reproduction 0.00, discarded 503.40"
+          },
+          {
+            "wallMs": 6124.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994042.01, food 2461.33, consumed 754.47, replenished 215.80, movement 3083.99, metabolism 3125.00, reproduction 0.00, discarded 503.46"
+          },
+          {
+            "wallMs": 6200.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4994042.01, food 2461.33, consumed 754.47, replenished 215.80, movement 3083.99, metabolism 3125.00, reproduction 0.00, discarded 503.46"
+          },
+          {
+            "wallMs": 6300.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993928.72, food 2463.67, consumed 757.03, replenished 220.70, movement 3141.43, metabolism 3183.33, reproduction 0.00, discarded 503.56"
+          },
+          {
+            "wallMs": 6400.400000002235,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993928.72, food 2463.67, consumed 757.03, replenished 220.70, movement 3141.43, metabolism 3183.33, reproduction 0.00, discarded 503.56"
+          },
+          {
+            "wallMs": 6537.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993767.22, food 2466.67, consumed 761.03, replenished 227.70, movement 3223.46, metabolism 3266.67, reproduction 0.00, discarded 503.69"
+          },
+          {
+            "wallMs": 6601.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993767.22, food 2466.67, consumed 761.03, replenished 227.70, movement 3223.46, metabolism 3266.67, reproduction 0.00, discarded 503.69"
+          },
+          {
+            "wallMs": 6715.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993657.20, food 2465.67, consumed 766.93, replenished 232.60, movement 3280.95, metabolism 3325.00, reproduction 0.00, discarded 503.78"
+          },
+          {
+            "wallMs": 6800.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993657.20, food 2465.67, consumed 766.93, replenished 232.60, movement 3280.95, metabolism 3325.00, reproduction 0.00, discarded 503.78"
+          },
+          {
+            "wallMs": 6900.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993514.56, food 2465.67, consumed 773.23, replenished 238.90, movement 3354.78, metabolism 3400.00, reproduction 0.00, discarded 503.90"
+          },
+          {
+            "wallMs": 7000.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993514.56, food 2465.67, consumed 773.23, replenished 238.90, movement 3354.78, metabolism 3400.00, reproduction 0.00, discarded 503.90"
+          },
+          {
+            "wallMs": 7100.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993374.56, food 2463.10, consumed 782.20, replenished 245.30, movement 3428.63, metabolism 3475.00, reproduction 0.00, discarded 504.02"
+          },
+          {
+            "wallMs": 7201.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993374.56, food 2463.10, consumed 782.20, replenished 245.30, movement 3428.63, metabolism 3475.00, reproduction 0.00, discarded 504.02"
+          },
+          {
+            "wallMs": 7329.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993205.53, food 2456.37, consumed 796.90, replenished 253.27, movement 3518.46, metabolism 3566.67, reproduction 0.00, discarded 506.25"
+          },
+          {
+            "wallMs": 7401.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993205.53, food 2456.37, consumed 796.90, replenished 253.27, movement 3518.46, metabolism 3566.67, reproduction 0.00, discarded 506.25"
+          },
+          {
+            "wallMs": 7500.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993097.36, food 2451.03, consumed 807.13, replenished 258.17, movement 3575.61, metabolism 3625.00, reproduction 0.00, discarded 509.16"
+          },
+          {
+            "wallMs": 7602.900000002235,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4993097.36, food 2451.03, consumed 807.13, replenished 258.17, movement 3575.61, metabolism 3625.00, reproduction 0.00, discarded 509.16"
+          },
+          {
+            "wallMs": 7739.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992955.96, food 2444.97, consumed 819.77, replenished 264.73, movement 3649.11, metabolism 3700.00, reproduction 0.00, discarded 514.69"
+          },
+          {
+            "wallMs": 7800.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992955.96, food 2444.97, consumed 819.77, replenished 264.73, movement 3649.11, metabolism 3700.00, reproduction 0.00, discarded 514.69"
+          },
+          {
+            "wallMs": 7920.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992847.97, food 2438.20, consumed 831.67, replenished 269.87, movement 3706.36, metabolism 3758.33, reproduction 0.00, discarded 519.00"
+          },
+          {
+            "wallMs": 8000.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992847.97, food 2438.20, consumed 831.67, replenished 269.87, movement 3706.36, metabolism 3758.33, reproduction 0.00, discarded 519.00"
+          },
+          {
+            "wallMs": 8100.60000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992699.57, food 2422.60, consumed 854.67, replenished 277.27, movement 3788.29, metabolism 3841.67, reproduction 0.00, discarded 525.14"
+          },
+          {
+            "wallMs": 8200.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992699.57, food 2422.60, consumed 854.67, replenished 277.27, movement 3788.29, metabolism 3841.67, reproduction 0.00, discarded 525.14"
+          },
+          {
+            "wallMs": 8300.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992569.56, food 2403.47, consumed 880.63, replenished 284.10, movement 3861.97, metabolism 3916.67, reproduction 0.00, discarded 532.44"
+          },
+          {
+            "wallMs": 8400.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992569.56, food 2403.47, consumed 880.63, replenished 284.10, movement 3861.97, metabolism 3916.67, reproduction 0.00, discarded 532.44"
+          },
+          {
+            "wallMs": 8511.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992426.82, food 2379.13, consumed 912.30, replenished 291.43, movement 3943.95, metabolism 4000.00, reproduction 0.00, discarded 541.53"
+          },
+          {
+            "wallMs": 8600.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992426.82, food 2379.13, consumed 912.30, replenished 291.43, movement 3943.95, metabolism 4000.00, reproduction 0.00, discarded 541.53"
+          },
+          {
+            "wallMs": 8738.60000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992295.94, food 2362.10, consumed 935.93, replenished 298.03, movement 4018.08, metabolism 4075.00, reproduction 0.00, discarded 546.91"
+          },
+          {
+            "wallMs": 8800.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992295.94, food 2362.10, consumed 935.93, replenished 298.03, movement 4018.08, metabolism 4075.00, reproduction 0.00, discarded 546.91"
+          },
+          {
+            "wallMs": 8938.900000002235,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992189.66, food 2354.13, consumed 949.17, replenished 303.30, movement 4075.71, metabolism 4133.33, reproduction 0.00, discarded 550.46"
+          },
+          {
+            "wallMs": 9000.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992189.66, food 2354.13, consumed 949.17, replenished 303.30, movement 4075.71, metabolism 4133.33, reproduction 0.00, discarded 550.46"
+          },
+          {
+            "wallMs": 9163.400000002235,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992081.79, food 2347.60, consumed 961.07, replenished 308.67, movement 4133.21, metabolism 4191.67, reproduction 0.00, discarded 554.40"
+          },
+          {
+            "wallMs": 9221.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4992081.79, food 2347.60, consumed 961.07, replenished 308.67, movement 4133.21, metabolism 4191.67, reproduction 0.00, discarded 554.40"
+          },
+          {
+            "wallMs": 9386.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991973.22, food 2341.07, consumed 972.97, replenished 314.03, movement 4190.74, metabolism 4250.00, reproduction 0.00, discarded 559.01"
+          },
+          {
+            "wallMs": 9422,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991973.22, food 2341.07, consumed 972.97, replenished 314.03, movement 4190.74, metabolism 4250.00, reproduction 0.00, discarded 559.01"
+          },
+          {
+            "wallMs": 9546.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991895.60, food 2335.07, consumed 982.80, replenished 317.87, movement 4231.81, metabolism 4291.67, reproduction 0.00, discarded 563.73"
+          },
+          {
+            "wallMs": 9603.900000002235,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991895.60, food 2335.07, consumed 982.80, replenished 317.87, movement 4231.81, metabolism 4291.67, reproduction 0.00, discarded 563.73"
+          },
+          {
+            "wallMs": 9700.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991788.72, food 2324.90, consumed 998.37, replenished 323.27, movement 4289.32, metabolism 4350.00, reproduction 0.00, discarded 570.33"
+          },
+          {
+            "wallMs": 9800.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991788.72, food 2324.90, consumed 998.37, replenished 323.27, movement 4289.32, metabolism 4350.00, reproduction 0.00, discarded 570.33"
+          },
+          {
+            "wallMs": 9900.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991657.89, food 2303.80, consumed 1026.67, replenished 330.47, movement 4363.20, metabolism 4425.00, reproduction 0.00, discarded 580.58"
+          },
+          {
+            "wallMs": 10000.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991657.89, food 2303.80, consumed 1026.67, replenished 330.47, movement 4363.20, metabolism 4425.00, reproduction 0.00, discarded 580.58"
+          },
+          {
+            "wallMs": 10173.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991517.23, food 2272.47, consumed 1066.00, replenished 338.47, movement 4445.25, metabolism 4508.33, reproduction 0.00, discarded 595.19"
+          },
+          {
+            "wallMs": 10224,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991517.23, food 2272.47, consumed 1066.00, replenished 338.47, movement 4445.25, metabolism 4508.33, reproduction 0.00, discarded 595.19"
+          },
+          {
+            "wallMs": 10312.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991517.23, food 2272.47, consumed 1066.00, replenished 338.47, movement 4445.25, metabolism 4508.33, reproduction 0.00, discarded 595.19"
+          },
+          {
+            "wallMs": 10420.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991517.23, food 2272.47, consumed 1066.00, replenished 338.47, movement 4445.25, metabolism 4508.33, reproduction 0.00, discarded 595.19"
+          },
+          {
+            "wallMs": 10517.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991464.79, food 2255.50, consumed 1086.13, replenished 341.63, movement 4478.13, metabolism 4541.67, reproduction 0.00, discarded 601.55"
+          },
+          {
+            "wallMs": 10652.60000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991451.34, food 2251.23, consumed 1091.17, replenished 342.40, movement 4486.35, metabolism 4550.00, reproduction 0.00, discarded 603.47"
+          },
+          {
+            "wallMs": 10721.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991437.66, food 2246.97, consumed 1096.20, replenished 343.17, movement 4494.57, metabolism 4558.33, reproduction 0.00, discarded 605.63"
+          },
+          {
+            "wallMs": 10840.400000002235,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4991369.51, food 2224.63, consumed 1122.37, replenished 347.00, movement 4535.60, metabolism 4600.00, reproduction 0.00, discarded 617.26"
+          }
+        ],
+        "tickSamples": [
+          {
+            "wallMs": 100.30000000074506,
+            "tick": 109
+          },
+          {
+            "wallMs": 200.30000000074506,
+            "tick": 109
+          },
+          {
+            "wallMs": 302.80000000074506,
+            "tick": 118
+          },
+          {
+            "wallMs": 400.6000000014901,
+            "tick": 118
+          },
+          {
+            "wallMs": 500.30000000074506,
+            "tick": 127
+          },
+          {
+            "wallMs": 600.1999999992549,
+            "tick": 127
+          },
+          {
+            "wallMs": 717.3000000007451,
+            "tick": 135
+          },
+          {
+            "wallMs": 800.1999999992549,
+            "tick": 135
+          },
+          {
+            "wallMs": 902.1000000014901,
+            "tick": 144
+          },
+          {
+            "wallMs": 1000.5,
+            "tick": 144
+          },
+          {
+            "wallMs": 1100.199999999255,
+            "tick": 153
+          },
+          {
+            "wallMs": 1200.300000000745,
+            "tick": 153
+          },
+          {
+            "wallMs": 1303.300000000745,
+            "tick": 163
+          },
+          {
+            "wallMs": 1400.199999999255,
+            "tick": 163
+          },
+          {
+            "wallMs": 1500.199999999255,
+            "tick": 172
+          },
+          {
+            "wallMs": 1601.300000000745,
+            "tick": 172
+          },
+          {
+            "wallMs": 1707.300000000745,
+            "tick": 182
+          },
+          {
+            "wallMs": 1800.5,
+            "tick": 182
+          },
+          {
+            "wallMs": 1900.300000000745,
+            "tick": 191
+          },
+          {
+            "wallMs": 2000.4000000022352,
+            "tick": 191
+          },
+          {
+            "wallMs": 2122,
+            "tick": 202
+          },
+          {
+            "wallMs": 2218.199999999255,
+            "tick": 203
+          },
+          {
+            "wallMs": 2305.199999999255,
+            "tick": 206
+          },
+          {
+            "wallMs": 2400.5,
+            "tick": 206
+          },
+          {
+            "wallMs": 2502.900000002235,
+            "tick": 215
+          },
+          {
+            "wallMs": 2600.400000002235,
+            "tick": 215
+          },
+          {
+            "wallMs": 2701.5,
+            "tick": 223
+          },
+          {
+            "wallMs": 2801,
+            "tick": 223
+          },
+          {
+            "wallMs": 2901.199999999255,
+            "tick": 233
+          },
+          {
+            "wallMs": 3000.300000000745,
+            "tick": 233
+          },
+          {
+            "wallMs": 3100.400000002235,
+            "tick": 242
+          },
+          {
+            "wallMs": 3200.300000000745,
+            "tick": 242
+          },
+          {
+            "wallMs": 3303.5,
+            "tick": 253
+          },
+          {
+            "wallMs": 3401.10000000149,
+            "tick": 253
+          },
+          {
+            "wallMs": 3504.199999999255,
+            "tick": 262
+          },
+          {
+            "wallMs": 3604.10000000149,
+            "tick": 262
+          },
+          {
+            "wallMs": 3712.199999999255,
+            "tick": 272
+          },
+          {
+            "wallMs": 3800.300000000745,
+            "tick": 272
+          },
+          {
+            "wallMs": 3916.5,
+            "tick": 280
+          },
+          {
+            "wallMs": 4000.300000000745,
+            "tick": 280
+          },
+          {
+            "wallMs": 4100.5,
+            "tick": 289
+          },
+          {
+            "wallMs": 4220.400000002235,
+            "tick": 289
+          },
+          {
+            "wallMs": 4326.800000000745,
+            "tick": 298
+          },
+          {
+            "wallMs": 4400.400000002235,
+            "tick": 298
+          },
+          {
+            "wallMs": 4500.199999999255,
+            "tick": 304
+          },
+          {
+            "wallMs": 4600.400000002235,
+            "tick": 304
+          },
+          {
+            "wallMs": 4700.199999999255,
+            "tick": 313
+          },
+          {
+            "wallMs": 4800.300000000745,
+            "tick": 313
+          },
+          {
+            "wallMs": 4900.400000002235,
+            "tick": 323
+          },
+          {
+            "wallMs": 5002.10000000149,
+            "tick": 323
+          },
+          {
+            "wallMs": 5106,
+            "tick": 332
+          },
+          {
+            "wallMs": 5200.400000002235,
+            "tick": 332
+          },
+          {
+            "wallMs": 5300.300000000745,
+            "tick": 342
+          },
+          {
+            "wallMs": 5400.199999999255,
+            "tick": 342
+          },
+          {
+            "wallMs": 5502.699999999255,
+            "tick": 351
+          },
+          {
+            "wallMs": 5600.699999999255,
+            "tick": 351
+          },
+          {
+            "wallMs": 5705.699999999255,
+            "tick": 361
+          },
+          {
+            "wallMs": 5804.300000000745,
+            "tick": 361
+          },
+          {
+            "wallMs": 5992.699999999255,
+            "tick": 370
+          },
+          {
+            "wallMs": 6017.699999999255,
+            "tick": 370
+          },
+          {
+            "wallMs": 6124.10000000149,
+            "tick": 375
+          },
+          {
+            "wallMs": 6200.300000000745,
+            "tick": 375
+          },
+          {
+            "wallMs": 6300.199999999255,
+            "tick": 382
+          },
+          {
+            "wallMs": 6400.400000002235,
+            "tick": 382
+          },
+          {
+            "wallMs": 6537.800000000745,
+            "tick": 392
+          },
+          {
+            "wallMs": 6601.10000000149,
+            "tick": 392
+          },
+          {
+            "wallMs": 6715.699999999255,
+            "tick": 399
+          },
+          {
+            "wallMs": 6800.5,
+            "tick": 399
+          },
+          {
+            "wallMs": 6900.300000000745,
+            "tick": 408
+          },
+          {
+            "wallMs": 7000.300000000745,
+            "tick": 408
+          },
+          {
+            "wallMs": 7100.5,
+            "tick": 417
+          },
+          {
+            "wallMs": 7201.800000000745,
+            "tick": 417
+          },
+          {
+            "wallMs": 7329.199999999255,
+            "tick": 428
+          },
+          {
+            "wallMs": 7401.699999999255,
+            "tick": 428
+          },
+          {
+            "wallMs": 7500.199999999255,
+            "tick": 435
+          },
+          {
+            "wallMs": 7602.900000002235,
+            "tick": 435
+          },
+          {
+            "wallMs": 7739.10000000149,
+            "tick": 444
+          },
+          {
+            "wallMs": 7800.199999999255,
+            "tick": 444
+          },
+          {
+            "wallMs": 7920.10000000149,
+            "tick": 451
+          },
+          {
+            "wallMs": 8000.300000000745,
+            "tick": 451
+          },
+          {
+            "wallMs": 8100.60000000149,
+            "tick": 461
+          },
+          {
+            "wallMs": 8200.300000000745,
+            "tick": 461
+          },
+          {
+            "wallMs": 8300.699999999255,
+            "tick": 470
+          },
+          {
+            "wallMs": 8400.300000000745,
+            "tick": 470
+          },
+          {
+            "wallMs": 8511.5,
+            "tick": 480
+          },
+          {
+            "wallMs": 8600.199999999255,
+            "tick": 480
+          },
+          {
+            "wallMs": 8738.60000000149,
+            "tick": 489
+          },
+          {
+            "wallMs": 8800.300000000745,
+            "tick": 489
+          },
+          {
+            "wallMs": 8938.900000002235,
+            "tick": 496
+          },
+          {
+            "wallMs": 9000.5,
+            "tick": 496
+          },
+          {
+            "wallMs": 9163.400000002235,
+            "tick": 503
+          },
+          {
+            "wallMs": 9221.5,
+            "tick": 503
+          },
+          {
+            "wallMs": 9386.800000000745,
+            "tick": 510
+          },
+          {
+            "wallMs": 9422,
+            "tick": 510
+          },
+          {
+            "wallMs": 9546.199999999255,
+            "tick": 515
+          },
+          {
+            "wallMs": 9603.900000002235,
+            "tick": 515
+          },
+          {
+            "wallMs": 9700.300000000745,
+            "tick": 522
+          },
+          {
+            "wallMs": 9800.300000000745,
+            "tick": 522
+          },
+          {
+            "wallMs": 9900.199999999255,
+            "tick": 531
+          },
+          {
+            "wallMs": 10000.199999999255,
+            "tick": 531
+          },
+          {
+            "wallMs": 10173.800000000745,
+            "tick": 541
+          },
+          {
+            "wallMs": 10224,
+            "tick": 541
+          },
+          {
+            "wallMs": 10312.10000000149,
+            "tick": 541
+          },
+          {
+            "wallMs": 10420.10000000149,
+            "tick": 541
+          },
+          {
+            "wallMs": 10517.300000000745,
+            "tick": 545
+          },
+          {
+            "wallMs": 10652.60000000149,
+            "tick": 546
+          },
+          {
+            "wallMs": 10721.5,
+            "tick": 547
+          },
+          {
+            "wallMs": 10840.400000002235,
+            "tick": 552
+          }
+        ],
+        "mainThreadHeapUsedBytes": 10000000,
+        "driverWallMs": 11818.098699000002,
+        "selectionAckMs": [
+          186.8614180000004,
+          156.8120799999997,
+          127.00741500000004,
+          178.64120999999795,
+          180.69544899999892
+        ],
+        "pauseAckMs": 486.6173180000005,
+        "environment": {
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.7632.6 Safari/537.36",
+          "hardwareConcurrency": 12,
+          "visibility": "visible",
+          "devicePixelRatio": 1
+        },
+        "errors": [],
+        "finalTick": 559,
+        "config": {
+          "trailLength": 120,
+          "deadTrailRetention": 64,
+          "sampleRetention": 64,
+          "width": 1000,
+          "height": 700,
+          "population": 500,
+          "tickSeconds": 0.016666666666666666,
+          "hiddenUnits": 6,
+          "initialParameterRange": 1,
+          "maxSpeed": 40,
+          "maxTurnRate": 3.141592653589793,
+          "foodPatchCount": 30,
+          "foodPatchCapacity": 100,
+          "foodReplenishmentRate": 2,
+          "consumptionRadius": 10,
+          "consumptionRate": 20,
+          "initialEnergy": 10000,
+          "maxEnergy": 10000,
+          "metabolismRate": 1,
+          "movementCost": 0.05,
+          "sensorRange": 80,
+          "foodSectorCount": 4,
+          "densityScale": 10,
+          "reproductionThreshold": 20000,
+          "reproductionCost": 10,
+          "offspringEnergyFraction": 0.5,
+          "offspringRadius": 5,
+          "mutationProbability": 0.1,
+          "mutationAmplitude": 0.1,
+          "populationCeiling": 10000,
+          "measurementIntervalTicks": 60
+        },
+        "simulationVersion": "0.5.0",
+        "finalPopulation": 500,
+        "outcome": "running"
+      }
+    },
+    {
+      "ui": {
+        "requestedWarmupMs": 3000,
+        "requestedMeasurementMs": 10000,
+        "wallMs": 12246.10000000149,
+        "frames": 457,
+        "frameP50Ms": 16.699999999999818,
+        "frameP95Ms": 83.39999999999964,
+        "frameP99Ms": 116.69999999999982,
+        "heartbeatDelayP95Ms": 69.89999999850988,
+        "heartbeatDelayMaxMs": 197.5,
+        "populationSamples": [
+          {
+            "wallMs": 100.39999999850988,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998897.55, food 2838.93, consumed 183.33, replenished 22.27, movement 561.29, metabolism 566.67, reproduction 0.00, discarded 157.82"
+          },
+          {
+            "wallMs": 200.30000000074506,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998897.55, food 2838.93, consumed 183.33, replenished 22.27, movement 561.29, metabolism 566.67, reproduction 0.00, discarded 157.82"
+          },
+          {
+            "wallMs": 301.3999999985099,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998751.48, food 2827.23, consumed 198.33, replenished 25.57, movement 635.54, metabolism 641.67, reproduction 0.00, discarded 169.65"
+          },
+          {
+            "wallMs": 400.3999999985099,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998751.48, food 2827.23, consumed 198.33, replenished 25.57, movement 635.54, metabolism 641.67, reproduction 0.00, discarded 169.65"
+          },
+          {
+            "wallMs": 500.30000000074506,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998619.97, food 2816.83, consumed 211.67, replenished 28.50, movement 701.69, metabolism 708.33, reproduction 0.00, discarded 181.67"
+          },
+          {
+            "wallMs": 600.3000000007451,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998619.97, food 2816.83, consumed 211.67, replenished 28.50, movement 701.69, metabolism 708.33, reproduction 0.00, discarded 181.67"
+          },
+          {
+            "wallMs": 705.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998475.04, food 2806.73, consumed 225.33, replenished 32.07, movement 776.08, metabolism 783.33, reproduction 0.00, discarded 190.88"
+          },
+          {
+            "wallMs": 800.3000000007451,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998475.04, food 2806.73, consumed 225.33, replenished 32.07, movement 776.08, metabolism 783.33, reproduction 0.00, discarded 190.88"
+          },
+          {
+            "wallMs": 903.3999999985099,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998364.71, food 2798.07, consumed 237.00, replenished 35.07, movement 833.80, metabolism 841.67, reproduction 0.00, discarded 196.82"
+          },
+          {
+            "wallMs": 1000.1999999992549,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998364.71, food 2798.07, consumed 237.00, replenished 35.07, movement 833.80, metabolism 841.67, reproduction 0.00, discarded 196.82"
+          },
+          {
+            "wallMs": 1121.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998236.29, food 2788.53, consumed 250.00, replenished 38.53, movement 899.69, metabolism 908.33, reproduction 0.00, discarded 205.69"
+          },
+          {
+            "wallMs": 1200.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998236.29, food 2788.53, consumed 250.00, replenished 38.53, movement 899.69, metabolism 908.33, reproduction 0.00, discarded 205.69"
+          },
+          {
+            "wallMs": 1315.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998088.31, food 2780.43, consumed 262.00, replenished 42.43, movement 974.14, metabolism 983.33, reproduction 0.00, discarded 216.22"
+          },
+          {
+            "wallMs": 1400.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4998088.31, food 2780.43, consumed 262.00, replenished 42.43, movement 974.14, metabolism 983.33, reproduction 0.00, discarded 216.22"
+          },
+          {
+            "wallMs": 1501.3999999985099,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997989.49, food 2775.70, consumed 269.33, replenished 45.03, movement 1023.79, metabolism 1033.33, reproduction 0.00, discarded 222.72"
+          },
+          {
+            "wallMs": 1600.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997989.49, food 2775.70, consumed 269.33, replenished 45.03, movement 1023.79, metabolism 1033.33, reproduction 0.00, discarded 222.72"
+          },
+          {
+            "wallMs": 1713,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997858.97, food 2771.87, consumed 276.67, replenished 48.53, movement 1089.86, metabolism 1100.00, reproduction 0.00, discarded 227.83"
+          },
+          {
+            "wallMs": 1804.1000000014901,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997858.97, food 2771.87, consumed 276.67, replenished 48.53, movement 1089.86, metabolism 1100.00, reproduction 0.00, discarded 227.83"
+          },
+          {
+            "wallMs": 1989.8999999985099,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997747.67, food 2768.13, consumed 283.67, replenished 51.80, movement 1147.63, metabolism 1158.33, reproduction 0.00, discarded 230.03"
+          },
+          {
+            "wallMs": 2000.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997747.67, food 2768.13, consumed 283.67, replenished 51.80, movement 1147.63, metabolism 1158.33, reproduction 0.00, discarded 230.03"
+          },
+          {
+            "wallMs": 2138.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997700.01, food 2766.53, consumed 286.67, replenished 53.20, movement 1172.35, metabolism 1183.33, reproduction 0.00, discarded 230.97"
+          },
+          {
+            "wallMs": 2218.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997700.01, food 2766.53, consumed 286.67, replenished 53.20, movement 1172.35, metabolism 1183.33, reproduction 0.00, discarded 230.97"
+          },
+          {
+            "wallMs": 2359.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997619.27, food 2763.87, consumed 291.67, replenished 55.53, movement 1213.46, metabolism 1225.00, reproduction 0.00, discarded 233.93"
+          },
+          {
+            "wallMs": 2467.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997619.27, food 2763.87, consumed 291.67, replenished 55.53, movement 1213.46, metabolism 1225.00, reproduction 0.00, discarded 233.93"
+          },
+          {
+            "wallMs": 2583.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997603.08, food 2763.33, consumed 292.67, replenished 56.00, movement 1221.70, metabolism 1233.33, reproduction 0.00, discarded 234.55"
+          },
+          {
+            "wallMs": 2638.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997603.08, food 2763.33, consumed 292.67, replenished 56.00, movement 1221.70, metabolism 1233.33, reproduction 0.00, discarded 234.55"
+          },
+          {
+            "wallMs": 2756.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997538.37, food 2761.20, consumed 296.67, replenished 57.87, movement 1254.62, metabolism 1266.67, reproduction 0.00, discarded 237.00"
+          },
+          {
+            "wallMs": 2800.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997538.37, food 2761.20, consumed 296.67, replenished 57.87, movement 1254.62, metabolism 1266.67, reproduction 0.00, discarded 237.00"
+          },
+          {
+            "wallMs": 2900.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997459.32, food 2755.73, consumed 304.67, replenished 60.40, movement 1295.71, metabolism 1308.33, reproduction 0.00, discarded 241.31"
+          },
+          {
+            "wallMs": 3000.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997459.32, food 2755.73, consumed 304.67, replenished 60.40, movement 1295.71, metabolism 1308.33, reproduction 0.00, discarded 241.31"
+          },
+          {
+            "wallMs": 3100.39999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997339.02, food 2742.27, consumed 322.67, replenished 64.93, movement 1361.22, metabolism 1375.00, reproduction 0.00, discarded 247.43"
+          },
+          {
+            "wallMs": 3200.39999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997339.02, food 2742.27, consumed 322.67, replenished 64.93, movement 1361.22, metabolism 1375.00, reproduction 0.00, discarded 247.43"
+          },
+          {
+            "wallMs": 3343.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997194.47, food 2718.07, consumed 353.33, replenished 71.40, movement 1443.00, metabolism 1458.33, reproduction 0.00, discarded 257.52"
+          },
+          {
+            "wallMs": 3424.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997194.47, food 2718.07, consumed 353.33, replenished 71.40, movement 1443.00, metabolism 1458.33, reproduction 0.00, discarded 257.52"
+          },
+          {
+            "wallMs": 3594.39999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997107.06, food 2701.40, consumed 374.00, replenished 75.40, movement 1492.10, metabolism 1508.33, reproduction 0.00, discarded 266.50"
+          },
+          {
+            "wallMs": 3607.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997107.06, food 2701.40, consumed 374.00, replenished 75.40, movement 1492.10, metabolism 1508.33, reproduction 0.00, discarded 266.50"
+          },
+          {
+            "wallMs": 3720.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997107.06, food 2701.40, consumed 374.00, replenished 75.40, movement 1492.10, metabolism 1508.33, reproduction 0.00, discarded 266.50"
+          },
+          {
+            "wallMs": 3864,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997062.67, food 2691.73, consumed 385.67, replenished 77.40, movement 1516.63, metabolism 1533.33, reproduction 0.00, discarded 273.03"
+          },
+          {
+            "wallMs": 3915.60000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997062.67, food 2691.73, consumed 385.67, replenished 77.40, movement 1516.63, metabolism 1533.33, reproduction 0.00, discarded 273.03"
+          },
+          {
+            "wallMs": 4027.89999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997047.73, food 2688.73, consumed 389.33, replenished 78.07, movement 1524.80, metabolism 1541.67, reproduction 0.00, discarded 275.14"
+          },
+          {
+            "wallMs": 4101,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997047.73, food 2688.73, consumed 389.33, replenished 78.07, movement 1524.80, metabolism 1541.67, reproduction 0.00, discarded 275.14"
+          },
+          {
+            "wallMs": 4253.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997017.64, food 2682.73, consumed 396.67, replenished 79.40, movement 1541.18, metabolism 1558.33, reproduction 0.00, discarded 279.51"
+          },
+          {
+            "wallMs": 4307.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997017.64, food 2682.73, consumed 396.67, replenished 79.40, movement 1541.18, metabolism 1558.33, reproduction 0.00, discarded 279.51"
+          },
+          {
+            "wallMs": 4500.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4997003.05, food 2679.07, consumed 401.00, replenished 80.07, movement 1549.37, metabolism 1566.67, reproduction 0.00, discarded 281.91"
+          },
+          {
+            "wallMs": 4668.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996988.28, food 2675.43, consumed 405.33, replenished 80.77, movement 1557.57, metabolism 1575.00, reproduction 0.00, discarded 284.48"
+          },
+          {
+            "wallMs": 4731.60000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996988.28, food 2675.43, consumed 405.33, replenished 80.77, movement 1557.57, metabolism 1575.00, reproduction 0.00, discarded 284.48"
+          },
+          {
+            "wallMs": 4808.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996973.37, food 2671.80, consumed 409.67, replenished 81.47, movement 1565.80, metabolism 1583.33, reproduction 0.00, discarded 287.16"
+          },
+          {
+            "wallMs": 4915.39999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996973.37, food 2671.80, consumed 409.67, replenished 81.47, movement 1565.80, metabolism 1583.33, reproduction 0.00, discarded 287.16"
+          },
+          {
+            "wallMs": 5028,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996958.47, food 2668.50, consumed 413.67, replenished 82.17, movement 1573.98, metabolism 1591.67, reproduction 0.00, discarded 289.54"
+          },
+          {
+            "wallMs": 5156.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996943.55, food 2665.20, consumed 417.67, replenished 82.87, movement 1582.19, metabolism 1600.00, reproduction 0.00, discarded 291.92"
+          },
+          {
+            "wallMs": 5204.89999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996943.55, food 2665.20, consumed 417.67, replenished 82.87, movement 1582.19, metabolism 1600.00, reproduction 0.00, discarded 291.92"
+          },
+          {
+            "wallMs": 5332,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996943.55, food 2665.20, consumed 417.67, replenished 82.87, movement 1582.19, metabolism 1600.00, reproduction 0.00, discarded 291.92"
+          },
+          {
+            "wallMs": 5411.89999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996943.55, food 2665.20, consumed 417.67, replenished 82.87, movement 1582.19, metabolism 1600.00, reproduction 0.00, discarded 291.92"
+          },
+          {
+            "wallMs": 5551.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996884.43, food 2653.07, consumed 432.67, replenished 85.73, movement 1615.03, metabolism 1633.33, reproduction 0.00, discarded 299.87"
+          },
+          {
+            "wallMs": 5609.89999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996884.43, food 2653.07, consumed 432.67, replenished 85.73, movement 1615.03, metabolism 1633.33, reproduction 0.00, discarded 299.87"
+          },
+          {
+            "wallMs": 5758.89999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996869.82, food 2649.80, consumed 436.67, replenished 86.47, movement 1623.23, metabolism 1641.67, reproduction 0.00, discarded 301.95"
+          },
+          {
+            "wallMs": 5810.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996869.82, food 2649.80, consumed 436.67, replenished 86.47, movement 1623.23, metabolism 1641.67, reproduction 0.00, discarded 301.95"
+          },
+          {
+            "wallMs": 5970.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996855.11, food 2646.90, consumed 440.33, replenished 87.23, movement 1631.47, metabolism 1650.00, reproduction 0.00, discarded 303.75"
+          },
+          {
+            "wallMs": 6002.89999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996855.11, food 2646.90, consumed 440.33, replenished 87.23, movement 1631.47, metabolism 1650.00, reproduction 0.00, discarded 303.75"
+          },
+          {
+            "wallMs": 6118.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996855.11, food 2646.90, consumed 440.33, replenished 87.23, movement 1631.47, metabolism 1650.00, reproduction 0.00, discarded 303.75"
+          },
+          {
+            "wallMs": 6252.39999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996840.43, food 2644.00, consumed 444.00, replenished 88.00, movement 1639.70, metabolism 1658.33, reproduction 0.00, discarded 305.54"
+          },
+          {
+            "wallMs": 6327.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996840.43, food 2644.00, consumed 444.00, replenished 88.00, movement 1639.70, metabolism 1658.33, reproduction 0.00, discarded 305.54"
+          },
+          {
+            "wallMs": 6505.39999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996811.05, food 2638.20, consumed 451.33, replenished 89.53, movement 1656.14, metabolism 1675.00, reproduction 0.00, discarded 309.14"
+          },
+          {
+            "wallMs": 6802.89999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996796.22, food 2635.63, consumed 454.67, replenished 90.30, movement 1664.38, metabolism 1683.33, reproduction 0.00, discarded 310.74"
+          },
+          {
+            "wallMs": 6937.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996781.08, food 2633.07, consumed 458.00, replenished 91.07, movement 1672.59, metabolism 1691.67, reproduction 0.00, discarded 312.66"
+          },
+          {
+            "wallMs": 7020.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996781.08, food 2633.07, consumed 458.00, replenished 91.07, movement 1672.59, metabolism 1691.67, reproduction 0.00, discarded 312.66"
+          },
+          {
+            "wallMs": 7135.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996765.72, food 2630.50, consumed 461.33, replenished 91.83, movement 1680.83, metabolism 1700.00, reproduction 0.00, discarded 314.78"
+          },
+          {
+            "wallMs": 7208.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996765.72, food 2630.50, consumed 461.33, replenished 91.83, movement 1680.83, metabolism 1700.00, reproduction 0.00, discarded 314.78"
+          },
+          {
+            "wallMs": 7366.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996750.39, food 2627.93, consumed 464.67, replenished 92.60, movement 1689.04, metabolism 1708.33, reproduction 0.00, discarded 316.91"
+          },
+          {
+            "wallMs": 7469.39999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996750.39, food 2627.93, consumed 464.67, replenished 92.60, movement 1689.04, metabolism 1708.33, reproduction 0.00, discarded 316.91"
+          },
+          {
+            "wallMs": 7523.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996750.39, food 2627.93, consumed 464.67, replenished 92.60, movement 1689.04, metabolism 1708.33, reproduction 0.00, discarded 316.91"
+          },
+          {
+            "wallMs": 7689.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996734.70, food 2625.70, consumed 467.67, replenished 93.37, movement 1697.27, metabolism 1716.67, reproduction 0.00, discarded 319.03"
+          },
+          {
+            "wallMs": 7711.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996734.70, food 2625.70, consumed 467.67, replenished 93.37, movement 1697.27, metabolism 1716.67, reproduction 0.00, discarded 319.03"
+          },
+          {
+            "wallMs": 7835.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996719.05, food 2623.47, consumed 470.67, replenished 94.13, movement 1705.48, metabolism 1725.00, reproduction 0.00, discarded 321.14"
+          },
+          {
+            "wallMs": 7903.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996719.05, food 2623.47, consumed 470.67, replenished 94.13, movement 1705.48, metabolism 1725.00, reproduction 0.00, discarded 321.14"
+          },
+          {
+            "wallMs": 8046.60000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996688.00, food 2619.00, consumed 476.67, replenished 95.67, movement 1721.91, metabolism 1741.67, reproduction 0.00, discarded 325.09"
+          },
+          {
+            "wallMs": 8119,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996688.00, food 2619.00, consumed 476.67, replenished 95.67, movement 1721.91, metabolism 1741.67, reproduction 0.00, discarded 325.09"
+          },
+          {
+            "wallMs": 8206.60000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996672.26, food 2617.10, consumed 479.33, replenished 96.43, movement 1730.15, metabolism 1750.00, reproduction 0.00, discarded 326.92"
+          },
+          {
+            "wallMs": 8300.39999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996672.26, food 2617.10, consumed 479.33, replenished 96.43, movement 1730.15, metabolism 1750.00, reproduction 0.00, discarded 326.92"
+          },
+          {
+            "wallMs": 8462.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996640.82, food 2613.30, consumed 484.67, replenished 97.97, movement 1746.60, metabolism 1766.67, reproduction 0.00, discarded 330.58"
+          },
+          {
+            "wallMs": 8508,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996640.82, food 2613.30, consumed 484.67, replenished 97.97, movement 1746.60, metabolism 1766.67, reproduction 0.00, discarded 330.58"
+          },
+          {
+            "wallMs": 8630.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996625.11, food 2611.40, consumed 487.33, replenished 98.73, movement 1754.81, metabolism 1775.00, reproduction 0.00, discarded 332.41"
+          },
+          {
+            "wallMs": 8720.60000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996625.11, food 2611.40, consumed 487.33, replenished 98.73, movement 1754.81, metabolism 1775.00, reproduction 0.00, discarded 332.41"
+          },
+          {
+            "wallMs": 8831.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996609.38, food 2609.50, consumed 490.00, replenished 99.50, movement 1763.05, metabolism 1783.33, reproduction 0.00, discarded 334.24"
+          },
+          {
+            "wallMs": 8900.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996609.38, food 2609.50, consumed 490.00, replenished 99.50, movement 1763.05, metabolism 1783.33, reproduction 0.00, discarded 334.24"
+          },
+          {
+            "wallMs": 9008.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996577.87, food 2606.37, consumed 494.67, replenished 101.03, movement 1779.52, metabolism 1800.00, reproduction 0.00, discarded 337.27"
+          },
+          {
+            "wallMs": 9100.39999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996577.87, food 2606.37, consumed 494.67, replenished 101.03, movement 1779.52, metabolism 1800.00, reproduction 0.00, discarded 337.27"
+          },
+          {
+            "wallMs": 9267,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996546.36, food 2603.23, consumed 499.33, replenished 102.57, movement 1795.99, metabolism 1816.67, reproduction 0.00, discarded 340.31"
+          },
+          {
+            "wallMs": 9307.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996546.36, food 2603.23, consumed 499.33, replenished 102.57, movement 1795.99, metabolism 1816.67, reproduction 0.00, discarded 340.31"
+          },
+          {
+            "wallMs": 9450.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996516.15, food 2599.10, consumed 505.00, replenished 104.10, movement 1812.44, metabolism 1833.33, reproduction 0.00, discarded 343.07"
+          },
+          {
+            "wallMs": 9520.89999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996516.15, food 2599.10, consumed 505.00, replenished 104.10, movement 1812.44, metabolism 1833.33, reproduction 0.00, discarded 343.07"
+          },
+          {
+            "wallMs": 9600.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996500.93, food 2597.20, consumed 507.67, replenished 104.87, movement 1820.67, metabolism 1841.67, reproduction 0.00, discarded 344.40"
+          },
+          {
+            "wallMs": 9736.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996485.50, food 2595.30, consumed 510.33, replenished 105.63, movement 1828.92, metabolism 1850.00, reproduction 0.00, discarded 345.92"
+          },
+          {
+            "wallMs": 9820.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996485.50, food 2595.30, consumed 510.33, replenished 105.63, movement 1828.92, metabolism 1850.00, reproduction 0.00, discarded 345.92"
+          },
+          {
+            "wallMs": 9905.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996470.09, food 2593.40, consumed 513.00, replenished 106.40, movement 1837.13, metabolism 1858.33, reproduction 0.00, discarded 347.44"
+          },
+          {
+            "wallMs": 10049.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996455.01, food 2591.17, consumed 516.00, replenished 107.17, movement 1845.36, metabolism 1866.67, reproduction 0.00, discarded 348.96"
+          },
+          {
+            "wallMs": 10145.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996439.96, food 2588.93, consumed 519.00, replenished 107.93, movement 1853.55, metabolism 1875.00, reproduction 0.00, discarded 350.49"
+          },
+          {
+            "wallMs": 10209.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996439.96, food 2588.93, consumed 519.00, replenished 107.93, movement 1853.55, metabolism 1875.00, reproduction 0.00, discarded 350.49"
+          },
+          {
+            "wallMs": 10388.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996365.17, food 2577.77, consumed 534.00, replenished 111.77, movement 1894.65, metabolism 1916.67, reproduction 0.00, discarded 357.51"
+          },
+          {
+            "wallMs": 10410.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996365.17, food 2577.77, consumed 534.00, replenished 111.77, movement 1894.65, metabolism 1916.67, reproduction 0.00, discarded 357.51"
+          },
+          {
+            "wallMs": 10532.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996365.17, food 2577.77, consumed 534.00, replenished 111.77, movement 1894.65, metabolism 1916.67, reproduction 0.00, discarded 357.51"
+          },
+          {
+            "wallMs": 10671.60000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996320.01, food 2571.07, consumed 543.00, replenished 114.07, movement 1919.27, metabolism 1941.67, reproduction 0.00, discarded 362.05"
+          },
+          {
+            "wallMs": 10746.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996320.01, food 2571.07, consumed 543.00, replenished 114.07, movement 1919.27, metabolism 1941.67, reproduction 0.00, discarded 362.05"
+          },
+          {
+            "wallMs": 10863.699999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996304.93, food 2568.83, consumed 546.00, replenished 114.83, movement 1927.51, metabolism 1950.00, reproduction 0.00, discarded 363.56"
+          },
+          {
+            "wallMs": 10966.39999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996274.60, food 2564.37, consumed 552.00, replenished 116.37, movement 1943.96, metabolism 1966.67, reproduction 0.00, discarded 366.77"
+          },
+          {
+            "wallMs": 11012.800000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996274.60, food 2564.37, consumed 552.00, replenished 116.37, movement 1943.96, metabolism 1966.67, reproduction 0.00, discarded 366.77"
+          },
+          {
+            "wallMs": 11172.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996197.52, food 2554.87, consumed 565.33, replenished 120.20, movement 1985.09, metabolism 2008.33, reproduction 0.00, discarded 374.39"
+          },
+          {
+            "wallMs": 11226.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996197.52, food 2554.87, consumed 565.33, replenished 120.20, movement 1985.09, metabolism 2008.33, reproduction 0.00, discarded 374.39"
+          },
+          {
+            "wallMs": 11330.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996197.52, food 2554.87, consumed 565.33, replenished 120.20, movement 1985.09, metabolism 2008.33, reproduction 0.00, discarded 374.39"
+          },
+          {
+            "wallMs": 11440.5,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996120.38, food 2545.37, consumed 578.67, replenished 124.03, movement 2026.26, metabolism 2050.00, reproduction 0.00, discarded 382.03"
+          },
+          {
+            "wallMs": 11517,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996120.38, food 2545.37, consumed 578.67, replenished 124.03, movement 2026.26, metabolism 2050.00, reproduction 0.00, discarded 382.03"
+          },
+          {
+            "wallMs": 11623.60000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996104.96, food 2543.47, consumed 581.33, replenished 124.80, movement 2034.49, metabolism 2058.33, reproduction 0.00, discarded 383.55"
+          },
+          {
+            "wallMs": 11720.300000000745,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996104.96, food 2543.47, consumed 581.33, replenished 124.80, movement 2034.49, metabolism 2058.33, reproduction 0.00, discarded 383.55"
+          },
+          {
+            "wallMs": 11856.10000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996073.29, food 2540.33, consumed 586.00, replenished 126.33, movement 2050.95, metabolism 2075.00, reproduction 0.00, discarded 386.76"
+          },
+          {
+            "wallMs": 11918.60000000149,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996073.29, food 2540.33, consumed 586.00, replenished 126.33, movement 2050.95, metabolism 2075.00, reproduction 0.00, discarded 386.76"
+          },
+          {
+            "wallMs": 12038.199999999255,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996040.50, food 2537.87, consumed 590.00, replenished 127.87, movement 2067.40, metabolism 2091.67, reproduction 0.00, discarded 390.44"
+          },
+          {
+            "wallMs": 12100.39999999851,
+            "text": "Living 500 · Deaths 0 · Births 0 · Energy (units): organisms 4996040.50, food 2537.87, consumed 590.00, replenished 127.87, movement 2067.40, metabolism 2091.67, reproduction 0.00, discarded 390.44"
+          }
+        ],
+        "tickSamples": [
+          {
+            "wallMs": 100.39999999850988,
+            "tick": 68
+          },
+          {
+            "wallMs": 200.30000000074506,
+            "tick": 68
+          },
+          {
+            "wallMs": 301.3999999985099,
+            "tick": 77
+          },
+          {
+            "wallMs": 400.3999999985099,
+            "tick": 77
+          },
+          {
+            "wallMs": 500.30000000074506,
+            "tick": 85
+          },
+          {
+            "wallMs": 600.3000000007451,
+            "tick": 85
+          },
+          {
+            "wallMs": 705.5,
+            "tick": 94
+          },
+          {
+            "wallMs": 800.3000000007451,
+            "tick": 94
+          },
+          {
+            "wallMs": 903.3999999985099,
+            "tick": 101
+          },
+          {
+            "wallMs": 1000.1999999992549,
+            "tick": 101
+          },
+          {
+            "wallMs": 1121.800000000745,
+            "tick": 109
+          },
+          {
+            "wallMs": 1200.199999999255,
+            "tick": 109
+          },
+          {
+            "wallMs": 1315.300000000745,
+            "tick": 118
+          },
+          {
+            "wallMs": 1400.800000000745,
+            "tick": 118
+          },
+          {
+            "wallMs": 1501.3999999985099,
+            "tick": 124
+          },
+          {
+            "wallMs": 1600.199999999255,
+            "tick": 124
+          },
+          {
+            "wallMs": 1713,
+            "tick": 132
+          },
+          {
+            "wallMs": 1804.1000000014901,
+            "tick": 132
+          },
+          {
+            "wallMs": 1989.8999999985099,
+            "tick": 139
+          },
+          {
+            "wallMs": 2000.199999999255,
+            "tick": 139
+          },
+          {
+            "wallMs": 2138.699999999255,
+            "tick": 142
+          },
+          {
+            "wallMs": 2218.5,
+            "tick": 142
+          },
+          {
+            "wallMs": 2359.5,
+            "tick": 147
+          },
+          {
+            "wallMs": 2467.300000000745,
+            "tick": 147
+          },
+          {
+            "wallMs": 2583.10000000149,
+            "tick": 148
+          },
+          {
+            "wallMs": 2638.5,
+            "tick": 148
+          },
+          {
+            "wallMs": 2756.800000000745,
+            "tick": 152
+          },
+          {
+            "wallMs": 2800.199999999255,
+            "tick": 152
+          },
+          {
+            "wallMs": 2900.300000000745,
+            "tick": 157
+          },
+          {
+            "wallMs": 3000.300000000745,
+            "tick": 157
+          },
+          {
+            "wallMs": 3100.39999999851,
+            "tick": 165
+          },
+          {
+            "wallMs": 3200.39999999851,
+            "tick": 165
+          },
+          {
+            "wallMs": 3343.10000000149,
+            "tick": 175
+          },
+          {
+            "wallMs": 3424.5,
+            "tick": 175
+          },
+          {
+            "wallMs": 3594.39999999851,
+            "tick": 181
+          },
+          {
+            "wallMs": 3607.199999999255,
+            "tick": 181
+          },
+          {
+            "wallMs": 3720.10000000149,
+            "tick": 181
+          },
+          {
+            "wallMs": 3864,
+            "tick": 184
+          },
+          {
+            "wallMs": 3915.60000000149,
+            "tick": 184
+          },
+          {
+            "wallMs": 4027.89999999851,
+            "tick": 185
+          },
+          {
+            "wallMs": 4101,
+            "tick": 185
+          },
+          {
+            "wallMs": 4253.5,
+            "tick": 187
+          },
+          {
+            "wallMs": 4307.10000000149,
+            "tick": 187
+          },
+          {
+            "wallMs": 4500.300000000745,
+            "tick": 188
+          },
+          {
+            "wallMs": 4668.300000000745,
+            "tick": 189
+          },
+          {
+            "wallMs": 4731.60000000149,
+            "tick": 189
+          },
+          {
+            "wallMs": 4808.800000000745,
+            "tick": 190
+          },
+          {
+            "wallMs": 4915.39999999851,
+            "tick": 190
+          },
+          {
+            "wallMs": 5028,
+            "tick": 191
+          },
+          {
+            "wallMs": 5156.699999999255,
+            "tick": 192
+          },
+          {
+            "wallMs": 5204.89999999851,
+            "tick": 192
+          },
+          {
+            "wallMs": 5332,
+            "tick": 192
+          },
+          {
+            "wallMs": 5411.89999999851,
+            "tick": 192
+          },
+          {
+            "wallMs": 5551.699999999255,
+            "tick": 196
+          },
+          {
+            "wallMs": 5609.89999999851,
+            "tick": 196
+          },
+          {
+            "wallMs": 5758.89999999851,
+            "tick": 197
+          },
+          {
+            "wallMs": 5810.199999999255,
+            "tick": 197
+          },
+          {
+            "wallMs": 5970.800000000745,
+            "tick": 198
+          },
+          {
+            "wallMs": 6002.89999999851,
+            "tick": 198
+          },
+          {
+            "wallMs": 6118.199999999255,
+            "tick": 198
+          },
+          {
+            "wallMs": 6252.39999999851,
+            "tick": 199
+          },
+          {
+            "wallMs": 6327.199999999255,
+            "tick": 199
+          },
+          {
+            "wallMs": 6505.39999999851,
+            "tick": 201
+          },
+          {
+            "wallMs": 6802.89999999851,
+            "tick": 202
+          },
+          {
+            "wallMs": 6937.800000000745,
+            "tick": 203
+          },
+          {
+            "wallMs": 7020.699999999255,
+            "tick": 203
+          },
+          {
+            "wallMs": 7135.5,
+            "tick": 204
+          },
+          {
+            "wallMs": 7208.199999999255,
+            "tick": 204
+          },
+          {
+            "wallMs": 7366.699999999255,
+            "tick": 205
+          },
+          {
+            "wallMs": 7469.39999999851,
+            "tick": 205
+          },
+          {
+            "wallMs": 7523.199999999255,
+            "tick": 205
+          },
+          {
+            "wallMs": 7689.199999999255,
+            "tick": 206
+          },
+          {
+            "wallMs": 7711.5,
+            "tick": 206
+          },
+          {
+            "wallMs": 7835.199999999255,
+            "tick": 207
+          },
+          {
+            "wallMs": 7903.10000000149,
+            "tick": 207
+          },
+          {
+            "wallMs": 8046.60000000149,
+            "tick": 209
+          },
+          {
+            "wallMs": 8119,
+            "tick": 209
+          },
+          {
+            "wallMs": 8206.60000000149,
+            "tick": 210
+          },
+          {
+            "wallMs": 8300.39999999851,
+            "tick": 210
+          },
+          {
+            "wallMs": 8462.699999999255,
+            "tick": 212
+          },
+          {
+            "wallMs": 8508,
+            "tick": 212
+          },
+          {
+            "wallMs": 8630.300000000745,
+            "tick": 213
+          },
+          {
+            "wallMs": 8720.60000000149,
+            "tick": 213
+          },
+          {
+            "wallMs": 8831.199999999255,
+            "tick": 214
+          },
+          {
+            "wallMs": 8900.199999999255,
+            "tick": 214
+          },
+          {
+            "wallMs": 9008.300000000745,
+            "tick": 216
+          },
+          {
+            "wallMs": 9100.39999999851,
+            "tick": 216
+          },
+          {
+            "wallMs": 9267,
+            "tick": 218
+          },
+          {
+            "wallMs": 9307.5,
+            "tick": 218
+          },
+          {
+            "wallMs": 9450.10000000149,
+            "tick": 220
+          },
+          {
+            "wallMs": 9520.89999999851,
+            "tick": 220
+          },
+          {
+            "wallMs": 9600.199999999255,
+            "tick": 221
+          },
+          {
+            "wallMs": 9736.300000000745,
+            "tick": 222
+          },
+          {
+            "wallMs": 9820.300000000745,
+            "tick": 222
+          },
+          {
+            "wallMs": 9905.10000000149,
+            "tick": 223
+          },
+          {
+            "wallMs": 10049.800000000745,
+            "tick": 224
+          },
+          {
+            "wallMs": 10145.199999999255,
+            "tick": 225
+          },
+          {
+            "wallMs": 10209.800000000745,
+            "tick": 225
+          },
+          {
+            "wallMs": 10388.5,
+            "tick": 230
+          },
+          {
+            "wallMs": 10410.300000000745,
+            "tick": 230
+          },
+          {
+            "wallMs": 10532.699999999255,
+            "tick": 230
+          },
+          {
+            "wallMs": 10671.60000000149,
+            "tick": 233
+          },
+          {
+            "wallMs": 10746.10000000149,
+            "tick": 233
+          },
+          {
+            "wallMs": 10863.699999999255,
+            "tick": 234
+          },
+          {
+            "wallMs": 10966.39999999851,
+            "tick": 236
+          },
+          {
+            "wallMs": 11012.800000000745,
+            "tick": 236
+          },
+          {
+            "wallMs": 11172.5,
+            "tick": 241
+          },
+          {
+            "wallMs": 11226.5,
+            "tick": 241
+          },
+          {
+            "wallMs": 11330.199999999255,
+            "tick": 241
+          },
+          {
+            "wallMs": 11440.5,
+            "tick": 246
+          },
+          {
+            "wallMs": 11517,
+            "tick": 246
+          },
+          {
+            "wallMs": 11623.60000000149,
+            "tick": 247
+          },
+          {
+            "wallMs": 11720.300000000745,
+            "tick": 247
+          },
+          {
+            "wallMs": 11856.10000000149,
+            "tick": 249
+          },
+          {
+            "wallMs": 11918.60000000149,
+            "tick": 249
+          },
+          {
+            "wallMs": 12038.199999999255,
+            "tick": 251
+          },
+          {
+            "wallMs": 12100.39999999851,
+            "tick": 251
+          }
+        ],
+        "mainThreadHeapUsedBytes": 10000000,
+        "driverWallMs": 13756.391443,
+        "selectionAckMs": [
+          319.7546230000007,
+          476.51578999999765,
+          528.593541000002,
+          391.85910299999523,
+          496.7589630000002
+        ],
+        "pauseAckMs": 689.8098419999951,
+        "environment": {
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.7632.6 Safari/537.36",
+          "hardwareConcurrency": 12,
+          "visibility": "visible",
+          "devicePixelRatio": 1
+        },
+        "errors": [],
+        "finalTick": 256,
+        "config": {
+          "trailLength": 120,
+          "deadTrailRetention": 64,
+          "sampleRetention": 64,
+          "width": 1000,
+          "height": 700,
+          "population": 500,
+          "tickSeconds": 0.016666666666666666,
+          "hiddenUnits": 6,
+          "initialParameterRange": 1,
+          "maxSpeed": 40,
+          "maxTurnRate": 3.141592653589793,
+          "foodPatchCount": 30,
+          "foodPatchCapacity": 100,
+          "foodReplenishmentRate": 2,
+          "consumptionRadius": 10,
+          "consumptionRate": 20,
+          "initialEnergy": 10000,
+          "maxEnergy": 10000,
+          "metabolismRate": 1,
+          "movementCost": 0.05,
+          "sensorRange": 80,
+          "foodSectorCount": 4,
+          "densityScale": 10,
+          "reproductionThreshold": 20000,
+          "reproductionCost": 10,
+          "offspringEnergyFraction": 0.5,
+          "offspringRadius": 5,
+          "mutationProbability": 0.1,
+          "mutationAmplitude": 0.1,
+          "populationCeiling": 10000,
+          "measurementIntervalTicks": 60
+        },
+        "simulationVersion": "0.5.0",
+        "finalPopulation": 500,
+        "outcome": "running"
+      }
+    }
+  ],
+  "memory": null
+}

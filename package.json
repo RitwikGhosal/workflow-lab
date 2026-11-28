@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "test": "tsc && node --test build/test/*.test.js",
     "test:browser": "playwright test",
-    "headless": "tsc && node build/src/headless.js"
+    "headless": "tsc && node build/src/headless.js",
+    "benchmark": "tsc && node --expose-gc scripts/benchmark.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2",

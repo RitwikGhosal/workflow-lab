@@ -1,0 +1,152 @@
+{
+  "instrument": "Node --cpu-prof (sampling; diagnostic, not throughput proof)",
+  "scenario": "benchmarks/sustained-500.json",
+  "seed": 42,
+  "warmupTicks": 60,
+  "measurementTicks": 180,
+  "sampleTicks": 60,
+  "totalSamples": 4865,
+  "sourceCommit": "5e5f36f28b9f5917c45cfd3eda04673ae3bb56b9",
+  "nodes": [
+    {
+      "name": "",
+      "url": "file://<repo>/build/src/experiment.js",
+      "compiledLine": 156,
+      "samples": 1560,
+      "percent": 32.06577595066803
+    },
+    {
+      "name": "sense",
+      "url": "file://<repo>/build/src/experiment.js",
+      "compiledLine": 119,
+      "samples": 1207,
+      "percent": 24.809866392600206
+    },
+    {
+      "name": "advance",
+      "url": "file://<repo>/build/src/experiment.js",
+      "compiledLine": 187,
+      "samples": 492,
+      "percent": 10.113052415210689
+    },
+    {
+      "name": "(garbage collector)",
+      "url": "",
+      "compiledLine": 0,
+      "samples": 310,
+      "percent": 6.3720452209660845
+    },
+    {
+      "name": "distance",
+      "url": "file://<repo>/build/src/experiment.js",
+      "compiledLine": 118,
+      "samples": 275,
+      "percent": 5.65262076053443
+    },
+    {
+      "name": "distance",
+      "url": "file://<repo>/build/src/experiment.js",
+      "compiledLine": 118,
+      "samples": 260,
+      "percent": 5.344295991778006
+    },
+    {
+      "name": "observeOrganisms",
+      "url": "file://<repo>/build/src/experiment.js",
+      "compiledLine": 138,
+      "samples": 136,
+      "percent": 2.7954779033915726
+    },
+    {
+      "name": "observe",
+      "url": "file://<repo>/build/src/experiment.js",
+      "compiledLine": 313,
+      "samples": 87,
+      "percent": 1.788283658787256
+    },
+    {
+      "name": "",
+      "url": "file://<repo>/build/src/controller.js",
+      "compiledLine": 6,
+      "samples": 83,
+      "percent": 1.7060637204522096
+    },
+    {
+      "name": "benchmark",
+      "url": "file://<repo>/build/src/benchmark.js",
+      "compiledLine": 3,
+      "samples": 74,
+      "percent": 1.5210688591983557
+    },
+    {
+      "name": "controllerInputs",
+      "url": "file://<repo>/build/src/experiment.js",
+      "compiledLine": 17,
+      "samples": 53,
+      "percent": 1.0894141829393629
+    },
+    {
+      "name": "",
+      "url": "file://<repo>/[eval1]",
+      "compiledLine": 1,
+      "samples": 45,
+      "percent": 0.9249743062692704
+    },
+    {
+      "name": "",
+      "url": "file://<repo>/build/src/experiment.js",
+      "compiledLine": 162,
+      "samples": 45,
+      "percent": 0.9249743062692704
+    },
+    {
+      "name": "evaluate",
+      "url": "file://<repo>/build/src/controller.js",
+      "compiledLine": 2,
+      "samples": 23,
+      "percent": 0.4727646454265159
+    },
+    {
+      "name": "sense",
+      "url": "file://<repo>/build/src/experiment.js",
+      "compiledLine": 119,
+      "samples": 18,
+      "percent": 0.3699897225077081
+    },
+    {
+      "name": "layer",
+      "url": "file://<repo>/build/src/controller.js",
+      "compiledLine": 6,
+      "samples": 14,
+      "percent": 0.28776978417266186
+    },
+    {
+      "name": "",
+      "url": "file://<repo>/build/src/experiment.js",
+      "compiledLine": 156,
+      "samples": 14,
+      "percent": 0.28776978417266186
+    },
+    {
+      "name": "",
+      "url": "file://<repo>/build/src/experiment.js",
+      "compiledLine": 18,
+      "samples": 10,
+      "percent": 0.20554984583761562
+    },
+    {
+      "name": "(idle)",
+      "url": "",
+      "compiledLine": 0,
+      "samples": 10,
+      "percent": 0.20554984583761562
+    },
+    {
+      "name": "displacement",
+      "url": "file://<repo>/build/src/experiment.js",
+      "compiledLine": 114,
+      "samples": 9,
+      "percent": 0.18499486125385406
+    }
+  ]
+}

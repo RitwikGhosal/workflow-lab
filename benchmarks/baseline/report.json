@@ -1,0 +1,1533 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-28T08:49:18.110Z",
+  "settings": {
+    "output": "benchmarks/baseline",
+    "config": "benchmarks/sustained-500.json",
+    "repetitions": 3,
+    "warmup-ticks": 120,
+    "ticks": 600,
+    "sample-ticks": 60,
+    "memory-ticks": 600,
+    "ui-warmup-ms": 3000,
+    "ui-ms": 10000,
+    "mode": "all",
+    "seed": 42
+  },
+  "source": {
+    "commit": "5e5f36f28b9f5917c45cfd3eda04673ae3bb56b9",
+    "dirty": true,
+    "experimentSha256": "cf9df13942dcaa579d1a5032b91eceada01f9158ab9fea3cee83b325bce8f5a1"
+  },
+  "environment": {
+    "platform": "linux",
+    "release": "6.8.0-149-generic",
+    "arch": "x64",
+    "node": "v20.20.2",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "logicalCPUs": 12,
+    "totalMemoryBytes": 7996334080,
+    "freeMemoryBytes": 2593034240,
+    "loadAverage": [
+      1.02,
+      0.9,
+      0.59
+    ],
+    "nodeFlags": [
+      "--expose-gc"
+    ],
+    "browser": {
+      "version": "145.0.7632.6",
+      "headless": true,
+      "viewport": [
+        1280,
+        720
+      ],
+      "server": "Vite development server on loopback; no production build",
+      "deviceScaleFactor": 1
+    }
+  },
+  "node": [
+    {
+      "options": {
+        "seed": 42,
+        "config": {
+          "population": 500,
+          "initialEnergy": 10000,
+          "maxEnergy": 10000,
+          "reproductionThreshold": 20000
+        },
+        "warmupTicks": 120,
+        "measurementTicks": 600,
+        "sampleTicks": 60
+      },
+      "config": {
+        "trailLength": 120,
+        "deadTrailRetention": 64,
+        "sampleRetention": 64,
+        "width": 1000,
+        "height": 700,
+        "population": 500,
+        "tickSeconds": 0.016666666666666666,
+        "hiddenUnits": 6,
+        "initialParameterRange": 1,
+        "maxSpeed": 40,
+        "maxTurnRate": 3.141592653589793,
+        "foodPatchCount": 30,
+        "foodPatchCapacity": 100,
+        "foodReplenishmentRate": 2,
+        "consumptionRadius": 10,
+        "consumptionRate": 20,
+        "initialEnergy": 10000,
+        "maxEnergy": 10000,
+        "metabolismRate": 1,
+        "movementCost": 0.05,
+        "sensorRange": 80,
+        "foodSectorCount": 4,
+        "densityScale": 10,
+        "reproductionThreshold": 20000,
+        "reproductionCost": 10,
+        "offspringEnergyFraction": 0.5,
+        "offspringRadius": 5,
+        "mutationProbability": 0.1,
+        "mutationAmplitude": 0.1,
+        "populationCeiling": 10000,
+        "measurementIntervalTicks": 60
+      },
+      "simulationVersion": "0.5.0",
+      "warmup": {
+        "requestedTicks": 120,
+        "actualTicks": 120,
+        "wallMs": 2643.258726
+      },
+      "measurement": {
+        "requestedTicks": 600,
+        "actualTicks": 600,
+        "advanceMs": 12303.940164,
+        "observationMs": 423.03167699999904,
+        "wallMs": 12727.845807000002,
+        "advanceTicksPerSecond": 48.7648665388942,
+        "windowTicksPerSecond": 47.14073450434282,
+        "simulatedSeconds": 10,
+        "simulatedToWallRatio": 0.7856789084057136
+      },
+      "samples": [
+        {
+          "tick": 120,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 3,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 180,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 4,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 240,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 5,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 300,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 6,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 360,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 7,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 420,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 8,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 480,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 9,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 540,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 10,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 600,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 11,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 660,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 12,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 720,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 13,
+          "savedControllers": 0,
+          "memory": null
+        }
+      ],
+      "finalStateSha256": "c4e935f4b30e0a3d9f2ce81786475b0fe8604ce11fd61715879544e4b75dfd56"
+    },
+    {
+      "options": {
+        "seed": 42,
+        "config": {
+          "population": 500,
+          "initialEnergy": 10000,
+          "maxEnergy": 10000,
+          "reproductionThreshold": 20000
+        },
+        "warmupTicks": 120,
+        "measurementTicks": 600,
+        "sampleTicks": 60
+      },
+      "config": {
+        "trailLength": 120,
+        "deadTrailRetention": 64,
+        "sampleRetention": 64,
+        "width": 1000,
+        "height": 700,
+        "population": 500,
+        "tickSeconds": 0.016666666666666666,
+        "hiddenUnits": 6,
+        "initialParameterRange": 1,
+        "maxSpeed": 40,
+        "maxTurnRate": 3.141592653589793,
+        "foodPatchCount": 30,
+        "foodPatchCapacity": 100,
+        "foodReplenishmentRate": 2,
+        "consumptionRadius": 10,
+        "consumptionRate": 20,
+        "initialEnergy": 10000,
+        "maxEnergy": 10000,
+        "metabolismRate": 1,
+        "movementCost": 0.05,
+        "sensorRange": 80,
+        "foodSectorCount": 4,
+        "densityScale": 10,
+        "reproductionThreshold": 20000,
+        "reproductionCost": 10,
+        "offspringEnergyFraction": 0.5,
+        "offspringRadius": 5,
+        "mutationProbability": 0.1,
+        "mutationAmplitude": 0.1,
+        "populationCeiling": 10000,
+        "measurementIntervalTicks": 60
+      },
+      "simulationVersion": "0.5.0",
+      "warmup": {
+        "requestedTicks": 120,
+        "actualTicks": 120,
+        "wallMs": 2548.680206000001
+      },
+      "measurement": {
+        "requestedTicks": 600,
+        "actualTicks": 600,
+        "advanceMs": 11395.527220999997,
+        "observationMs": 417.49198599999727,
+        "wallMs": 11813.518263000002,
+        "advanceTicksPerSecond": 52.65223700175128,
+        "windowTicksPerSecond": 50.789272648708135,
+        "simulatedSeconds": 10,
+        "simulatedToWallRatio": 0.8464878774784689
+      },
+      "samples": [
+        {
+          "tick": 120,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 3,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 180,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 4,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 240,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 5,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 300,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 6,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 360,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 7,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 420,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 8,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 480,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 9,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 540,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 10,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 600,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 11,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 660,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 12,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 720,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 13,
+          "savedControllers": 0,
+          "memory": null
+        }
+      ],
+      "finalStateSha256": "c4e935f4b30e0a3d9f2ce81786475b0fe8604ce11fd61715879544e4b75dfd56"
+    },
+    {
+      "options": {
+        "seed": 42,
+        "config": {
+          "population": 500,
+          "initialEnergy": 10000,
+          "maxEnergy": 10000,
+          "reproductionThreshold": 20000
+        },
+        "warmupTicks": 120,
+        "measurementTicks": 600,
+        "sampleTicks": 60
+      },
+      "config": {
+        "trailLength": 120,
+        "deadTrailRetention": 64,
+        "sampleRetention": 64,
+        "width": 1000,
+        "height": 700,
+        "population": 500,
+        "tickSeconds": 0.016666666666666666,
+        "hiddenUnits": 6,
+        "initialParameterRange": 1,
+        "maxSpeed": 40,
+        "maxTurnRate": 3.141592653589793,
+        "foodPatchCount": 30,
+        "foodPatchCapacity": 100,
+        "foodReplenishmentRate": 2,
+        "consumptionRadius": 10,
+        "consumptionRate": 20,
+        "initialEnergy": 10000,
+        "maxEnergy": 10000,
+        "metabolismRate": 1,
+        "movementCost": 0.05,
+        "sensorRange": 80,
+        "foodSectorCount": 4,
+        "densityScale": 10,
+        "reproductionThreshold": 20000,
+        "reproductionCost": 10,
+        "offspringEnergyFraction": 0.5,
+        "offspringRadius": 5,
+        "mutationProbability": 0.1,
+        "mutationAmplitude": 0.1,
+        "populationCeiling": 10000,
+        "measurementIntervalTicks": 60
+      },
+      "simulationVersion": "0.5.0",
+      "warmup": {
+        "requestedTicks": 120,
+        "actualTicks": 120,
+        "wallMs": 2355.3672530000003
+      },
+      "measurement": {
+        "requestedTicks": 600,
+        "actualTicks": 600,
+        "advanceMs": 12020.274012000005,
+        "observationMs": 404.8775379999861,
+        "wallMs": 12426.068831000004,
+        "advanceTicksPerSecond": 49.91566742996139,
+        "windowTicksPerSecond": 48.28558477828054,
+        "simulatedSeconds": 10,
+        "simulatedToWallRatio": 0.8047597463046756
+      },
+      "samples": [
+        {
+          "tick": 120,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 3,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 180,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 4,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 240,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 5,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 300,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 6,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 360,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 7,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 420,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 8,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 480,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 9,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 540,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 10,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 600,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 11,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 660,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 12,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 720,
+          "population": 500,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 500,
+          "individuals": 500,
+          "history": 13,
+          "savedControllers": 0,
+          "memory": null
+        }
+      ],
+      "finalStateSha256": "c4e935f4b30e0a3d9f2ce81786475b0fe8604ce11fd61715879544e4b75dfd56"
+    }
+  ],
+  "browser": [
+    {
+      "worker": {
+        "options": {
+          "seed": 42,
+          "config": {
+            "population": 500,
+            "initialEnergy": 10000,
+            "maxEnergy": 10000,
+            "reproductionThreshold": 20000
+          },
+          "warmupTicks": 120,
+          "measurementTicks": 600,
+          "sampleTicks": 60
+        },
+        "config": {
+          "trailLength": 120,
+          "deadTrailRetention": 64,
+          "sampleRetention": 64,
+          "width": 1000,
+          "height": 700,
+          "population": 500,
+          "tickSeconds": 0.016666666666666666,
+          "hiddenUnits": 6,
+          "initialParameterRange": 1,
+          "maxSpeed": 40,
+          "maxTurnRate": 3.141592653589793,
+          "foodPatchCount": 30,
+          "foodPatchCapacity": 100,
+          "foodReplenishmentRate": 2,
+          "consumptionRadius": 10,
+          "consumptionRate": 20,
+          "initialEnergy": 10000,
+          "maxEnergy": 10000,
+          "metabolismRate": 1,
+          "movementCost": 0.05,
+          "sensorRange": 80,
+          "foodSectorCount": 4,
+          "densityScale": 10,
+          "reproductionThreshold": 20000,
+          "reproductionCost": 10,
+          "offspringEnergyFraction": 0.5,
+          "offspringRadius": 5,
+          "mutationProbability": 0.1,
+          "mutationAmplitude": 0.1,
+          "populationCeiling": 10000,
+          "measurementIntervalTicks": 60
+        },
+        "simulationVersion": "0.5.0",
+        "warmup": {
+          "requestedTicks": 120,
+          "actualTicks": 120,
+          "wallMs": 1853.7999999970198
+        },
+        "measurement": {
+          "requestedTicks": 600,
+          "actualTicks": 600,
+          "advanceMs": 6786.999999988824,
+          "observationMs": 256,
+          "wallMs": 7044.099999997765,
+          "advanceTicksPerSecond": 88.40430234285958,
+          "windowTicksPerSecond": 85.17766641589279,
+          "simulatedSeconds": 10,
+          "simulatedToWallRatio": 1.4196277735982132
+        },
+        "samples": [
+          {
+            "tick": 120,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 3,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 180,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 4,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 240,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 5,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 300,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 6,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 360,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 7,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 420,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 8,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 480,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 9,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 540,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 10,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 600,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 11,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 660,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 12,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 720,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 13,
+            "savedControllers": 0,
+            "memory": null
+          }
+        ],
+        "finalStateSha256": "daf853b3dfb883354b6688d2698555428773029c30dce53e0e7ee7e0dc93984d"
+      },
+      "crossEngineReplay": {
+        "tolerance": 1e-09,
+        "maxAbsoluteDifference": 4.547473508864641e-13
+      }
+    },
+    {
+      "worker": {
+        "options": {
+          "seed": 42,
+          "config": {
+            "population": 500,
+            "initialEnergy": 10000,
+            "maxEnergy": 10000,
+            "reproductionThreshold": 20000
+          },
+          "warmupTicks": 120,
+          "measurementTicks": 600,
+          "sampleTicks": 60
+        },
+        "config": {
+          "trailLength": 120,
+          "deadTrailRetention": 64,
+          "sampleRetention": 64,
+          "width": 1000,
+          "height": 700,
+          "population": 500,
+          "tickSeconds": 0.016666666666666666,
+          "hiddenUnits": 6,
+          "initialParameterRange": 1,
+          "maxSpeed": 40,
+          "maxTurnRate": 3.141592653589793,
+          "foodPatchCount": 30,
+          "foodPatchCapacity": 100,
+          "foodReplenishmentRate": 2,
+          "consumptionRadius": 10,
+          "consumptionRate": 20,
+          "initialEnergy": 10000,
+          "maxEnergy": 10000,
+          "metabolismRate": 1,
+          "movementCost": 0.05,
+          "sensorRange": 80,
+          "foodSectorCount": 4,
+          "densityScale": 10,
+          "reproductionThreshold": 20000,
+          "reproductionCost": 10,
+          "offspringEnergyFraction": 0.5,
+          "offspringRadius": 5,
+          "mutationProbability": 0.1,
+          "mutationAmplitude": 0.1,
+          "populationCeiling": 10000,
+          "measurementIntervalTicks": 60
+        },
+        "simulationVersion": "0.5.0",
+        "warmup": {
+          "requestedTicks": 120,
+          "actualTicks": 120,
+          "wallMs": 1616.5999999977648
+        },
+        "measurement": {
+          "requestedTicks": 600,
+          "actualTicks": 600,
+          "advanceMs": 6928.100000005215,
+          "observationMs": 256.5999999977648,
+          "wallMs": 7185.39999999851,
+          "advanceTicksPerSecond": 86.60383077604946,
+          "windowTicksPerSecond": 83.502658167969,
+          "simulatedSeconds": 10,
+          "simulatedToWallRatio": 1.39171096946615
+        },
+        "samples": [
+          {
+            "tick": 120,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 3,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 180,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 4,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 240,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 5,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 300,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 6,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 360,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 7,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 420,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 8,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 480,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 9,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 540,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 10,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 600,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 11,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 660,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 12,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 720,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 13,
+            "savedControllers": 0,
+            "memory": null
+          }
+        ],
+        "finalStateSha256": "daf853b3dfb883354b6688d2698555428773029c30dce53e0e7ee7e0dc93984d"
+      },
+      "crossEngineReplay": {
+        "tolerance": 1e-09,
+        "maxAbsoluteDifference": 4.547473508864641e-13
+      }
+    },
+    {
+      "worker": {
+        "options": {
+          "seed": 42,
+          "config": {
+            "population": 500,
+            "initialEnergy": 10000,
+            "maxEnergy": 10000,
+            "reproductionThreshold": 20000
+          },
+          "warmupTicks": 120,
+          "measurementTicks": 600,
+          "sampleTicks": 60
+        },
+        "config": {
+          "trailLength": 120,
+          "deadTrailRetention": 64,
+          "sampleRetention": 64,
+          "width": 1000,
+          "height": 700,
+          "population": 500,
+          "tickSeconds": 0.016666666666666666,
+          "hiddenUnits": 6,
+          "initialParameterRange": 1,
+          "maxSpeed": 40,
+          "maxTurnRate": 3.141592653589793,
+          "foodPatchCount": 30,
+          "foodPatchCapacity": 100,
+          "foodReplenishmentRate": 2,
+          "consumptionRadius": 10,
+          "consumptionRate": 20,
+          "initialEnergy": 10000,
+          "maxEnergy": 10000,
+          "metabolismRate": 1,
+          "movementCost": 0.05,
+          "sensorRange": 80,
+          "foodSectorCount": 4,
+          "densityScale": 10,
+          "reproductionThreshold": 20000,
+          "reproductionCost": 10,
+          "offspringEnergyFraction": 0.5,
+          "offspringRadius": 5,
+          "mutationProbability": 0.1,
+          "mutationAmplitude": 0.1,
+          "populationCeiling": 10000,
+          "measurementIntervalTicks": 60
+        },
+        "simulationVersion": "0.5.0",
+        "warmup": {
+          "requestedTicks": 120,
+          "actualTicks": 120,
+          "wallMs": 1659.1000000014901
+        },
+        "measurement": {
+          "requestedTicks": 600,
+          "actualTicks": 600,
+          "advanceMs": 7402.199999999255,
+          "observationMs": 260.30000000819564,
+          "wallMs": 7663.300000000745,
+          "advanceTicksPerSecond": 81.0569830590987,
+          "windowTicksPerSecond": 78.2952513929954,
+          "simulatedSeconds": 10,
+          "simulatedToWallRatio": 1.3049208565499233
+        },
+        "samples": [
+          {
+            "tick": 120,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 3,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 180,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 4,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 240,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 5,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 300,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 6,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 360,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 7,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 420,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 8,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 480,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 9,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 540,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 10,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 600,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 11,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 660,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 12,
+            "savedControllers": 0,
+            "memory": null
+          },
+          {
+            "tick": 720,
+            "population": 500,
+            "births": 0,
+            "deaths": 0,
+            "outcome": "running",
+            "ancestry": 500,
+            "individuals": 500,
+            "history": 13,
+            "savedControllers": 0,
+            "memory": null
+          }
+        ],
+        "finalStateSha256": "daf853b3dfb883354b6688d2698555428773029c30dce53e0e7ee7e0dc93984d"
+      },
+      "crossEngineReplay": {
+        "tolerance": 1e-09,
+        "maxAbsoluteDifference": 4.547473508864641e-13
+      }
+    }
+  ],
+  "memory": {
+    "options": {
+      "seed": 42,
+      "config": {
+        "population": 500,
+        "initialEnergy": 10000,
+        "maxEnergy": 10000,
+        "reproductionThreshold": 20000
+      },
+      "warmupTicks": 120,
+      "measurementTicks": 600,
+      "sampleTicks": 60
+    },
+    "config": {
+      "trailLength": 120,
+      "deadTrailRetention": 64,
+      "sampleRetention": 64,
+      "width": 1000,
+      "height": 700,
+      "population": 500,
+      "tickSeconds": 0.016666666666666666,
+      "hiddenUnits": 6,
+      "initialParameterRange": 1,
+      "maxSpeed": 40,
+      "maxTurnRate": 3.141592653589793,
+      "foodPatchCount": 30,
+      "foodPatchCapacity": 100,
+      "foodReplenishmentRate": 2,
+      "consumptionRadius": 10,
+      "consumptionRate": 20,
+      "initialEnergy": 10000,
+      "maxEnergy": 10000,
+      "metabolismRate": 1,
+      "movementCost": 0.05,
+      "sensorRange": 80,
+      "foodSectorCount": 4,
+      "densityScale": 10,
+      "reproductionThreshold": 20000,
+      "reproductionCost": 10,
+      "offspringEnergyFraction": 0.5,
+      "offspringRadius": 5,
+      "mutationProbability": 0.1,
+      "mutationAmplitude": 0.1,
+      "populationCeiling": 10000,
+      "measurementIntervalTicks": 60
+    },
+    "simulationVersion": "0.5.0",
+    "warmup": {
+      "requestedTicks": 120,
+      "actualTicks": 120,
+      "wallMs": 2376.795385999998
+    },
+    "measurement": {
+      "requestedTicks": 600,
+      "actualTicks": 600,
+      "advanceMs": 12373.556218000005,
+      "observationMs": 471.9271480000025,
+      "wallMs": 13065.073297000003,
+      "advanceTicksPerSecond": 48.49050583591891,
+      "windowTicksPerSecond": 45.923967386985254,
+      "simulatedSeconds": 10,
+      "simulatedToWallRatio": 0.7653994564497542
+    },
+    "samples": [
+      {
+        "tick": 120,
+        "population": 500,
+        "births": 0,
+        "deaths": 0,
+        "outcome": "running",
+        "ancestry": 500,
+        "individuals": 500,
+        "history": 3,
+        "savedControllers": 0,
+        "memory": {
+          "rss": 182792192,
+          "heapTotal": 95133696,
+          "heapUsed": 14738776,
+          "external": 2020356,
+          "arrayBuffers": 37693
+        }
+      },
+      {
+        "tick": 180,
+        "population": 500,
+        "births": 0,
+        "deaths": 0,
+        "outcome": "running",
+        "ancestry": 500,
+        "individuals": 500,
+        "history": 4,
+        "savedControllers": 0,
+        "memory": {
+          "rss": 166760448,
+          "heapTotal": 67870720,
+          "heapUsed": 14806376,
+          "external": 2020396,
+          "arrayBuffers": 37693
+        }
+      },
+      {
+        "tick": 240,
+        "population": 500,
+        "births": 0,
+        "deaths": 0,
+        "outcome": "running",
+        "ancestry": 500,
+        "individuals": 500,
+        "history": 5,
+        "savedControllers": 0,
+        "memory": {
+          "rss": 141713408,
+          "heapTotal": 71278592,
+          "heapUsed": 14877992,
+          "external": 2020396,
+          "arrayBuffers": 37693
+        }
+      },
+      {
+        "tick": 300,
+        "population": 500,
+        "births": 0,
+        "deaths": 0,
+        "outcome": "running",
+        "ancestry": 500,
+        "individuals": 500,
+        "history": 6,
+        "savedControllers": 0,
+        "memory": {
+          "rss": 143155200,
+          "heapTotal": 71278592,
+          "heapUsed": 14640480,
+          "external": 2020396,
+          "arrayBuffers": 37693
+        }
+      },
+      {
+        "tick": 360,
+        "population": 500,
+        "births": 0,
+        "deaths": 0,
+        "outcome": "running",
+        "ancestry": 500,
+        "individuals": 500,
+        "history": 7,
+        "savedControllers": 0,
+        "memory": {
+          "rss": 143114240,
+          "heapTotal": 71278592,
+          "heapUsed": 14713280,
+          "external": 2020396,
+          "arrayBuffers": 37693
+        }
+      },
+      {
+        "tick": 420,
+        "population": 500,
+        "births": 0,
+        "deaths": 0,
+        "outcome": "running",
+        "ancestry": 500,
+        "individuals": 500,
+        "history": 8,
+        "savedControllers": 0,
+        "memory": {
+          "rss": 143073280,
+          "heapTotal": 70492160,
+          "heapUsed": 14786208,
+          "external": 2020396,
+          "arrayBuffers": 37693
+        }
+      },
+      {
+        "tick": 480,
+        "population": 500,
+        "births": 0,
+        "deaths": 0,
+        "outcome": "running",
+        "ancestry": 500,
+        "individuals": 500,
+        "history": 9,
+        "savedControllers": 0,
+        "memory": {
+          "rss": 142376960,
+          "heapTotal": 71278592,
+          "heapUsed": 14855800,
+          "external": 2020396,
+          "arrayBuffers": 37693
+        }
+      },
+      {
+        "tick": 540,
+        "population": 500,
+        "births": 0,
+        "deaths": 0,
+        "outcome": "running",
+        "ancestry": 500,
+        "individuals": 500,
+        "history": 10,
+        "savedControllers": 0,
+        "memory": {
+          "rss": 143163392,
+          "heapTotal": 70754304,
+          "heapUsed": 14928600,
+          "external": 2020396,
+          "arrayBuffers": 37693
+        }
+      },
+      {
+        "tick": 600,
+        "population": 500,
+        "births": 0,
+        "deaths": 0,
+        "outcome": "running",
+        "ancestry": 500,
+        "individuals": 500,
+        "history": 11,
+        "savedControllers": 0,
+        "memory": {
+          "rss": 142729216,
+          "heapTotal": 71278592,
+          "heapUsed": 14693688,
+          "external": 2020396,
+          "arrayBuffers": 37693
+        }
+      },
+      {
+        "tick": 660,
+        "population": 500,
+        "births": 0,
+        "deaths": 0,
+        "outcome": "running",
+        "ancestry": 500,
+        "individuals": 500,
+        "history": 12,
+        "savedControllers": 0,
+        "memory": {
+          "rss": 143212544,
+          "heapTotal": 71016448,
+          "heapUsed": 14863208,
+          "external": 2020396,
+          "arrayBuffers": 37693
+        }
+      },
+      {
+        "tick": 720,
+        "population": 500,
+        "births": 0,
+        "deaths": 0,
+        "outcome": "running",
+        "ancestry": 500,
+        "individuals": 500,
+        "history": 13,
+        "savedControllers": 0,
+        "memory": {
+          "rss": 142909440,
+          "heapTotal": 71016448,
+          "heapUsed": 14839240,
+          "external": 2020396,
+          "arrayBuffers": 37693
+        }
+      }
+    ],
+    "finalStateSha256": "c4e935f4b30e0a3d9f2ce81786475b0fe8604ce11fd61715879544e4b75dfd56"
+  },
+  "completed": false,
+  "collectionNote": "Node, short memory and all three unpaced browser-worker trials completed. UI attempt failed due to an overly strict Playwright label locator. Valid UI baselines were collected separately in ../baseline-ui/report.json; no failed UI timing is reported."
+}

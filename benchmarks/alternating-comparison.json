@@ -1,0 +1,280 @@
+{
+  "referenceCommit": "5e5f36f28b9f5917c45cfd3eda04673ae3bb56b9",
+  "referenceSourceSha256": "cf9df13942dcaa579d1a5032b91eceada01f9158ab9fea3cee83b325bce8f5a1",
+  "candidateSourceSha256": "2c86bb0b301aa9565e0ac6b956c7feb4f6f395b6e0b2f6bdd73b74fbf6ab6f6e",
+  "recordedAt": "2026-11-28T09:09:29.600Z",
+  "environment": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "logicalCPUs": 12,
+    "totalMemoryBytes": 7996334080,
+    "platform": "linux",
+    "release": "6.8.0-149-generic",
+    "node": "v20.20.2",
+    "nodeFlags": [
+      "--expose-gc"
+    ]
+  },
+  "seed": 42,
+  "config": {
+    "trailLength": 120,
+    "deadTrailRetention": 64,
+    "sampleRetention": 64,
+    "width": 1000,
+    "height": 700,
+    "population": 500,
+    "tickSeconds": 0.016666666666666666,
+    "hiddenUnits": 6,
+    "initialParameterRange": 1,
+    "maxSpeed": 40,
+    "maxTurnRate": 3.141592653589793,
+    "foodPatchCount": 30,
+    "foodPatchCapacity": 100,
+    "foodReplenishmentRate": 2,
+    "consumptionRadius": 10,
+    "consumptionRate": 20,
+    "initialEnergy": 10000,
+    "maxEnergy": 10000,
+    "metabolismRate": 1,
+    "movementCost": 0.05,
+    "sensorRange": 80,
+    "foodSectorCount": 4,
+    "densityScale": 10,
+    "reproductionThreshold": 20000,
+    "reproductionCost": 10,
+    "offspringEnergyFraction": 0.5,
+    "offspringRadius": 5,
+    "mutationProbability": 0.1,
+    "mutationAmplitude": 0.1,
+    "populationCeiling": 10000,
+    "measurementIntervalTicks": 60
+  },
+  "warmupTicks": 60,
+  "measurementTicks": 180,
+  "sampleTicks": 60,
+  "order": [
+    "reference",
+    "candidate",
+    "candidate",
+    "reference",
+    "reference",
+    "candidate"
+  ],
+  "runs": [
+    {
+      "label": "reference",
+      "warmupMs": 1333.5558740000001,
+      "loadAverage": [
+        2.39,
+        2.01,
+        1.91
+      ],
+      "advanceMs": 3910.269475000002,
+      "wallMs": 4146.586487,
+      "cpuUsage": {
+        "user": 4981054,
+        "system": 118730
+      },
+      "advanceTicksPerSecond": 46.03263308342705,
+      "windowTicksPerSecond": 43.40919948596746,
+      "simulatedToWallRatio": 0.7234866580994577,
+      "samples": [
+        {
+          "tick": 120,
+          "population": 500,
+          "outcome": "running"
+        },
+        {
+          "tick": 180,
+          "population": 500,
+          "outcome": "running"
+        },
+        {
+          "tick": 240,
+          "population": 500,
+          "outcome": "running"
+        }
+      ],
+      "stateSha256": "b61d24b1e3a08a969e3afbdb61b5599a2f1261fb5b4c0cea17ccd3c2040c88d3"
+    },
+    {
+      "label": "candidate",
+      "warmupMs": 995.6518819999992,
+      "loadAverage": [
+        2.52,
+        2.04,
+        1.92
+      ],
+      "advanceMs": 2794.7312409999986,
+      "wallMs": 2918.6438019999996,
+      "cpuUsage": {
+        "user": 3871009,
+        "system": 62891
+      },
+      "advanceTicksPerSecond": 64.40690874289335,
+      "windowTicksPerSecond": 61.672479484017565,
+      "simulatedToWallRatio": 1.0278746580669593,
+      "samples": [
+        {
+          "tick": 120,
+          "population": 500,
+          "outcome": "running"
+        },
+        {
+          "tick": 180,
+          "population": 500,
+          "outcome": "running"
+        },
+        {
+          "tick": 240,
+          "population": 500,
+          "outcome": "running"
+        }
+      ],
+      "stateSha256": "b61d24b1e3a08a969e3afbdb61b5599a2f1261fb5b4c0cea17ccd3c2040c88d3"
+    },
+    {
+      "label": "candidate",
+      "warmupMs": 942.8559769999993,
+      "loadAverage": [
+        2.52,
+        2.04,
+        1.92
+      ],
+      "advanceMs": 2712.6551820000004,
+      "wallMs": 2827.109013000001,
+      "cpuUsage": {
+        "user": 3223537,
+        "system": 96090
+      },
+      "advanceTicksPerSecond": 66.35565080088384,
+      "windowTicksPerSecond": 63.669281648602606,
+      "simulatedToWallRatio": 1.0611546941433767,
+      "samples": [
+        {
+          "tick": 120,
+          "population": 500,
+          "outcome": "running"
+        },
+        {
+          "tick": 180,
+          "population": 500,
+          "outcome": "running"
+        },
+        {
+          "tick": 240,
+          "population": 500,
+          "outcome": "running"
+        }
+      ],
+      "stateSha256": "b61d24b1e3a08a969e3afbdb61b5599a2f1261fb5b4c0cea17ccd3c2040c88d3"
+    },
+    {
+      "label": "reference",
+      "warmupMs": 1258.1274619999986,
+      "loadAverage": [
+        2.64,
+        2.08,
+        1.93
+      ],
+      "advanceMs": 3766.354916999997,
+      "wallMs": 3881.278979999999,
+      "cpuUsage": {
+        "user": 4155501,
+        "system": 96271
+      },
+      "advanceTicksPerSecond": 47.79156610746999,
+      "windowTicksPerSecond": 46.37646531659521,
+      "simulatedToWallRatio": 0.7729410886099202,
+      "samples": [
+        {
+          "tick": 120,
+          "population": 500,
+          "outcome": "running"
+        },
+        {
+          "tick": 180,
+          "population": 500,
+          "outcome": "running"
+        },
+        {
+          "tick": 240,
+          "population": 500,
+          "outcome": "running"
+        }
+      ],
+      "stateSha256": "b61d24b1e3a08a969e3afbdb61b5599a2f1261fb5b4c0cea17ccd3c2040c88d3"
+    },
+    {
+      "label": "reference",
+      "warmupMs": 1144.971926000002,
+      "loadAverage": [
+        2.58,
+        2.08,
+        1.93
+      ],
+      "advanceMs": 3604.067239,
+      "wallMs": 3718.2284819999986,
+      "cpuUsage": {
+        "user": 4098511,
+        "system": 68130
+      },
+      "advanceTicksPerSecond": 49.94357431853673,
+      "windowTicksPerSecond": 48.41015039053753,
+      "simulatedToWallRatio": 0.8068358398422921,
+      "samples": [
+        {
+          "tick": 120,
+          "population": 500,
+          "outcome": "running"
+        },
+        {
+          "tick": 180,
+          "population": 500,
+          "outcome": "running"
+        },
+        {
+          "tick": 240,
+          "population": 500,
+          "outcome": "running"
+        }
+      ],
+      "stateSha256": "b61d24b1e3a08a969e3afbdb61b5599a2f1261fb5b4c0cea17ccd3c2040c88d3"
+    },
+    {
+      "label": "candidate",
+      "warmupMs": 924.6593490000014,
+      "loadAverage": [
+        2.54,
+        2.07,
+        1.93
+      ],
+      "advanceMs": 2884.184949999999,
+      "wallMs": 2987.902590999998,
+      "cpuUsage": {
+        "user": 3382702,
+        "system": 94992
+      },
+      "advanceTicksPerSecond": 62.40931255119408,
+      "windowTicksPerSecond": 60.24292777889964,
+      "simulatedToWallRatio": 1.004048796314994,
+      "samples": [
+        {
+          "tick": 120,
+          "population": 500,
+          "outcome": "running"
+        },
+        {
+          "tick": 180,
+          "population": 500,
+          "outcome": "running"
+        },
+        {
+          "tick": 240,
+          "population": 500,
+          "outcome": "running"
+        }
+      ],
+      "stateSha256": "b61d24b1e3a08a969e3afbdb61b5599a2f1261fb5b4c0cea17ccd3c2040c88d3"
+    }
+  ]
+}

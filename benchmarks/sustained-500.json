@@ -1,0 +1,6 @@
+{
+  "population": 500,
+  "initialEnergy": 10000,
+  "maxEnergy": 10000,
+  "reproductionThreshold": 20000
+}

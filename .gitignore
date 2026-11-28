@@ -3,3 +3,4 @@ build/
 dist/
 playwright-report/
 test-results/
+benchmarks/local*/

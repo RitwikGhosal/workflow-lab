@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Laptop benchmark</title><style>body{font:16px system-ui;max-width:1000px;margin:2rem auto;padding:1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>Laptop benchmark</h1><p>Separate unpaced simulation, memory/retention, and paced browser UI measurements. See docs/benchmarks.md for definitions and limitations. No timing acceptance thresholds.</p><pre>{
+  "schemaVersion": 1,
+  "completed": true,
+  "recordedAt": "2026-11-28T09:09:57.784Z",
+  "settings": {
+    "output": "benchmarks/load-750",
+    "config": "benchmarks/load-750/config.json",
+    "repetitions": 1,
+    "warmup-ticks": 60,
+    "ticks": 180,
+    "sample-ticks": 60,
+    "memory-ticks": 3600,
+    "ui-warmup-ms": 3000,
+    "ui-ms": 15000,
+    "mode": "node",
+    "seed": 42
+  },
+  "source": {
+    "commit": "5e5f36f28b9f5917c45cfd3eda04673ae3bb56b9",
+    "dirty": true,
+    "instrumentSha256": "0c494211a040e4816b56b83bb3b5ecf009ac8ae659e665a1dcd6f2dc8cc86f56",
+    "experimentSha256": "2c86bb0b301aa9565e0ac6b956c7feb4f6f395b6e0b2f6bdd73b74fbf6ab6f6e"
+  },
+  "environment": {
+    "platform": "linux",
+    "release": "6.8.0-149-generic",
+    "arch": "x64",
+    "node": "v20.20.2",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "logicalCPUs": 12,
+    "totalMemoryBytes": 7996334080,
+    "freeMemoryBytes": 3442323456,
+    "loadAverage": [
+      2.57,
+      2.09,
+      1.93
+    ],
+    "nodeFlags": [
+      "--expose-gc"
+    ]
+  },
+  "node": [
+    {
+      "options": {
+        "seed": 42,
+        "config": {
+          "population": 750,
+          "initialEnergy": 10000,
+          "maxEnergy": 10000,
+          "reproductionThreshold": 20000
+        },
+        "warmupTicks": 60,
+        "measurementTicks": 180,
+        "sampleTicks": 60
+      },
+      "config": {
+        "trailLength": 120,
+        "deadTrailRetention": 64,
+        "sampleRetention": 64,
+        "width": 1000,
+        "height": 700,
+        "population": 750,
+        "tickSeconds": 0.016666666666666666,
+        "hiddenUnits": 6,
+        "initialParameterRange": 1,
+        "maxSpeed": 40,
+        "maxTurnRate": 3.141592653589793,
+        "foodPatchCount": 30,
+        "foodPatchCapacity": 100,
+        "foodReplenishmentRate": 2,
+        "consumptionRadius": 10,
+        "consumptionRate": 20,
+        "initialEnergy": 10000,
+        "maxEnergy": 10000,
+        "metabolismRate": 1,
+        "movementCost": 0.05,
+        "sensorRange": 80,
+        "foodSectorCount": 4,
+        "densityScale": 10,
+        "reproductionThreshold": 20000,
+        "reproductionCost": 10,
+        "offspringEnergyFraction": 0.5,
+        "offspringRadius": 5,
+        "mutationProbability": 0.1,
+        "mutationAmplitude": 0.1,
+        "populationCeiling": 10000,
+        "measurementIntervalTicks": 60
+      },
+      "simulationVersion": "0.5.0",
+      "warmup": {
+        "requestedTicks": 60,
+        "actualTicks": 60,
+        "wallMs": 1694.0250569999998
+      },
+      "measurement": {
+        "requestedTicks": 180,
+        "actualTicks": 180,
+        "advanceMs": 4624.194325,
+        "observationMs": 167.45334900000034,
+        "wallMs": 4791.897025,
+        "advanceTicksPerSecond": 38.925699775819865,
+        "windowTicksPerSecond": 37.56341153846059,
+        "simulatedSeconds": 3,
+        "simulatedToWallRatio": 0.6260568589743433
+      },
+      "samples": [
+        {
+          "tick": 60,
+          "population": 750,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 750,
+          "individuals": 750,
+          "history": 2,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 120,
+          "population": 750,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 750,
+          "individuals": 750,
+          "history": 3,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 180,
+          "population": 750,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 750,
+          "individuals": 750,
+          "history": 4,
+          "savedControllers": 0,
+          "memory": null
+        },
+        {
+          "tick": 240,
+          "population": 750,
+          "births": 0,
+          "deaths": 0,
+          "outcome": "running",
+          "ancestry": 750,
+          "individuals": 750,
+          "history": 5,
+          "savedControllers": 0,
+          "memory": null
+        }
+      ],
+      "finalStateSha256": "aa84301ddf330d84f02a7a46b5aa5b4c07aec66fe8461150f0d037f38a52a977"
+    }
+  ],
+  "browser": [],
+  "memory": null
+}</pre></html>

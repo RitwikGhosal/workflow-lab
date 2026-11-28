@@ -187,7 +187,12 @@ function createSimulation(options: ExperimentOptions, trialController?: Controll
       const keys = new Set<number>();
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++)
         keys.add(wrap(y + dy, rows) * columns + wrap(x + dx, columns));
-      const candidates = [...keys].flatMap(key => grid.get(key) ?? []);
+      // Avoid generic flatMap overhead while preserving candidate and counting order.
+      const candidates: typeof organisms = [];
+      for (const key of keys) {
+        const bucket = grid.get(key);
+        if (bucket) for (const other of bucket) candidates.push(other);
+      }
       return { ...o, observations: sense(o, candidates) };
     });
   };
