@@ -1,7 +1,8 @@
 import { activate, evaluate, wrap, type Controller } from './controller.js';
 import { measurementPoint, type Measurements, type IndividualMeasurements, type MeasurementPoint } from './measurements.js';
+import { compareControllers, type ComparisonOptions, type ComparisonReport } from './evaluation.js';
 
-export const SIMULATION_VERSION = '0.4.0';
+export const SIMULATION_VERSION = '0.5.0';
 export const DEFAULT_CONFIG = Object.freeze({
   trailLength: 120, deadTrailRetention: 64, sampleRetention: 64,
   width: 1000, height: 700, population: 500, tickSeconds: 1 / 60,
@@ -50,7 +51,19 @@ export interface State {
   interruption: { reason: 'population-ceiling'; pendingParentIds: number[] } | null;
 }
 
-export function createExperiment(options: { seed: number; config?: Partial<Config>; runId?: string }) {
+interface ExperimentOptions { seed: number; config?: Partial<Config>; runId?: string }
+export interface Experiment {
+  advance(ticks: number): State['outcome'];
+  observe(): State;
+  inspect(id: number): Inspection | null;
+  sampleController(id: number): ControllerSample;
+  compareControllers(options: ComparisonOptions): ComparisonReport;
+}
+export function createExperiment(options: ExperimentOptions): Experiment {
+  return createSimulation(options);
+}
+// Trial mode is private: callers cannot inject controllers or disable ecological reproduction.
+function createSimulation(options: ExperimentOptions, trialController?: Controller): Experiment {
   if (!Number.isInteger(options.seed) || options.seed < 0 || options.seed > 0xffffffff)
     throw new Error('seed must be an unsigned 32-bit integer');
   const seed = options.seed;
@@ -109,6 +122,7 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
       hiddenBiases: vector(config.hiddenUnits), outputWeights: [vector(config.hiddenUnits), vector(config.hiddenUnits)],
       outputBiases: vector(2) },
   }));
+  if (trialController) organisms[0]!.controller = structuredClone(trialController);
   const ancestry: Ancestry[] = organisms.map(({ id, parentId, depth, birthTick }) => ({ id, parentId, depth, birthTick }));
   const individual = (id: number): IndividualMeasurements => ({ id, observedTicks: 0, deathTick: null,
     foodAcquired: 0, foodRetained: 0, movement: 0, metabolism: 0, offspring: 0 });
@@ -193,6 +207,10 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
     births, deaths, ancestry, outcome: outcome() }, individuals);
   const history: MeasurementPoint[] = [currentMeasurements()];
   return {
+    compareControllers(options: ComparisonOptions): ComparisonReport {
+      return compareControllers(this.observe(), options,
+        (seed, config, controller) => createSimulation({ seed, config }, controller));
+    },
     advance(ticks: number): State['outcome'] {
       if (!Number.isSafeInteger(ticks) || ticks < 0 || !Number.isSafeInteger(tick + ticks))
         throw new Error('ticks must be a nonnegative safe integer with a safe total');
@@ -250,7 +268,7 @@ export function createExperiment(options: { seed: number; config?: Partial<Confi
         }
         tick++;
         // Reproduce once per eligible survivor, never recursively within a tick.
-        const parents = organisms.filter(o => o.energy >= config.reproductionThreshold);
+        const parents = trialController ? [] : organisms.filter(o => o.energy >= config.reproductionThreshold);
         if (organisms.length + parents.length > config.populationCeiling) {
           interruption = { reason: 'population-ceiling', pendingParentIds: parents.map(o => o.id) };
           history.push(currentMeasurements());

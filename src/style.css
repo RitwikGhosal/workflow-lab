@@ -14,3 +14,7 @@ select { font: inherit; max-width: 100%; }
 #trends { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; }
 #trends figure { margin: 0; min-width: 0; padding: 10px; border: 1px solid #385062; border-radius: 8px; }
 #trends figcaption { font-size: 14px; } #trends svg { display: block; width: 100%; height: auto; }
+.comparison-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.comparison-grid figure { margin: 0; min-width: 0; }
+#comparison-results { overflow-x: auto; } table { border-collapse: collapse; width: 100%; }
+th, td { padding: 6px; text-align: left; border-bottom: 1px solid #385062; }

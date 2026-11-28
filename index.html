@@ -38,9 +38,36 @@
     <label>Saved controller <select id="saved-selection" aria-label="Saved controller"></select></label>
     <details open><summary>Saved controller and provenance</summary><pre id="saved-controller"></pre></details>
   </section>
+  <section aria-label="Matched controller evaluation">
+    <h2>Matched controller evaluation</h2>
+    <p>Compare the selected saved descendant against one initial controller in isolated, reproduction-disabled trials. Each pair shares an unseen environment seed, starting conditions and horizon. Choose the baseline explicitly; each saved sample is an experimenter-selected individual. Results describe individual foraging, not competitive superiority or independent evolutionary runs.</p>
+    <form id="comparison-form">
+      <label>Initial controller <select id="baseline-selection"></select></label>
+      <label>Evaluation environment seeds <input id="evaluation-seeds" value="101,102" required></label>
+      <label>Evaluation duration (ticks) <input id="evaluation-duration" type="number" value="600" min="1" max="100000" required></label>
+      <label>Evaluation starting energy <input id="evaluation-energy" type="number" value="50" min="0" step="any" required></label>
+      <label>Playback sampling interval (ticks) <input id="evaluation-interval" type="number" value="10" min="1" max="100000" required></label>
+      <button id="compare" disabled>Run matched comparison</button>
+    </form>
+    <p id="comparison-status" aria-live="polite">Retain and select a descendant controller above.</p>
+    <p>Survival counts actual fixed ticks through death or the horizon. Food acquired includes discarded surplus; expenditure is movement plus metabolism, in energy units. Dead individuals remain in results. Playback samples positions at the configured interval; no interpolation adds scientific measurements.</p>
+    <div id="comparison-results"></div>
+    <div id="comparison-playback" hidden>
+      <label>Evaluation trial <select id="evaluation-trial"></select></label>
+      <label>Playback frame <input id="playback-frame" type="range" min="0" max="0" value="0" step="1"></label>
+      <button id="play-comparison" type="button">Play comparison</button>
+      <p id="playback-time"></p>
+      <div class="comparison-grid">
+        <figure><figcaption>Initial controller</figcaption><canvas id="baseline-playback" width="500" height="350" role="img" aria-label="Initial controller playback"></canvas><p id="baseline-frame"></p></figure>
+        <figure><figcaption>Descendant controller</figcaption><canvas id="descendant-playback" width="500" height="350" role="img" aria-label="Descendant controller playback"></canvas><p id="descendant-frame"></p></figure>
+      </div>
+      <details><summary>Comparison protocol and provenance</summary><pre id="comparison-provenance"></pre></details>
+      <p>The run record download includes this comparison and its sampled playback. Comparisons remain available until the next comparison or new experiment.</p>
+    </div>
+  </section>
   <p id="metrics"></p>
   <details><summary>Effective configuration and provenance</summary><pre id="provenance"></pre></details>
-  <p>Organisms forage, spend energy and die on exhaustion. Extinction ends the run. Energy-threshold reproduction transfers energy to mutated descendants. Generations overlap; depth follows ancestry. Population growth, evolutionary depth and weight drift alone do not establish behavioural improvement. Independent matched controller comparisons belong to later experiments.</p>
+  <p>Organisms forage, spend energy and die on exhaustion. Extinction ends the run. Energy-threshold reproduction transfers energy to mutated descendants. Generations overlap; depth follows ancestry. Population growth, evolutionary depth and weight drift alone do not establish behavioural improvement. Null comparison results are valid outcomes.</p>
 </main>
 <script type="module" src="/src/browser.ts"></script>
 </body></html>

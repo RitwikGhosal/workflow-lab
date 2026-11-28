@@ -74,7 +74,7 @@ test('configuration errors are visible and the world fits a narrow screen', asyn
   await page.getByRole('button', { name: 'Start new experiment' }).click();
   await expect(page.getByRole('status')).toContainText('Running');
   await expect(page.getByRole('alert')).toBeEmpty();
-  const box = await page.locator('canvas').boundingBox();
+  const box = await page.getByLabel('Organisms in a wrapping world').boundingBox();
   expect(box!.x + box!.width).toBeLessThanOrEqual(390);
   const trends = await page.getByRole('region', { name: 'Ecological and foraging trends' }).boundingBox();
   expect(trends!.x + trends!.width).toBeLessThanOrEqual(390);

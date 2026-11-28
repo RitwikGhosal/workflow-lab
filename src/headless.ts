@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { cpus, platform, arch, release } from 'node:os';
 import { createExperiment, SIMULATION_VERSION, type Config, type State } from './experiment.js';
+import type { ComparisonOptions, ComparisonReport } from './evaluation.js';
 let lastValidState: State | undefined;
 let requestedSeed = 42;
 let requestedConfig: Partial<Config> = {};
@@ -9,8 +10,8 @@ try {
   const flags: Record<string, string> = {};
   for (let i = 0; i < args.length; i += 2) {
     const key = args[i]!;
-    if (!['--seed', '--ticks', '--config', '--output'].includes(key) || args[i + 1] === undefined || key in flags)
-      throw new Error('Usage: npm run headless -- [--seed UINT32] [--ticks INTEGER] [--config file.json] [--output run.json]');
+    if (!['--seed', '--ticks', '--config', '--output', '--evaluation'].includes(key) || args[i + 1] === undefined || key in flags)
+      throw new Error('Usage: npm run headless -- [--seed UINT32] [--ticks INTEGER] [--config file.json] [--evaluation protocol.json] [--output run.json]');
     flags[key] = args[i + 1]!;
   }
   const ticks = Number(flags['--ticks'] ?? 600);
@@ -22,9 +23,18 @@ try {
   const started = performance.now();
   run.advance(ticks);
   const elapsedMs = performance.now() - started;
+  lastValidState = run.observe();
+  let comparison: ComparisonReport | undefined;
+  if (flags['--evaluation']) {
+    const { organismId, ...protocol } = JSON.parse(readFileSync(flags['--evaluation'], 'utf8')) as
+      Omit<ComparisonOptions, 'sampleId'> & { organismId: number };
+    const sample = run.sampleController(organismId);
+    lastValidState = run.observe();
+    comparison = run.compareControllers({ ...protocol, sampleId: sample.sampleId });
+  }
   const state = run.observe();
   lastValidState = state;
-  const report = { outcome: state.outcome, state, measurements: { requestedTicks: ticks, ticks: state.tick, elapsedMs, ticksPerSecond: state.tick / (elapsedMs / 1000),
+  const report = { outcome: state.outcome, state, comparison, measurements: { requestedTicks: ticks, ticks: state.tick, elapsedMs, ticksPerSecond: state.tick / (elapsedMs / 1000),
     heapUsedBytes: process.memoryUsage().heapUsed }, environment: { runtime: process.version, platform: platform(),
     release: release(), arch: arch(), cpu: cpus()[0]?.model, logicalCpus: cpus().length } };
   const json = JSON.stringify(report, null, 2) + '\n';

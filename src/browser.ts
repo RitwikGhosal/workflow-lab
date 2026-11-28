@@ -2,6 +2,8 @@ import './style.css';
 import type { Request, Reply } from './protocol.js';
 import type { Inspection, State } from './experiment.js';
 import { showTrends } from './trends.js';
+import { setupComparison } from './comparison-view.js';
+import { drawFood, drawOrganism } from './world-drawing.js';
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const canvas = element<HTMLCanvasElement>('world');
 const context = canvas.getContext('2d')!;
@@ -70,6 +72,7 @@ let lastFrame = performance.now();
 let maxTimerDelayMs = 0;
 let timerExpected = performance.now() + 100;
 const send = (request: Request) => worker.postMessage(request);
+const comparison = setupComparison((options, requestId) => send({ type: 'compare', options, requestId }));
 const memory = () => (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory?.usedJSHeapSize;
 function metrics() {
   const sorted = [...frameTimes].sort((a, b) => a - b);
@@ -77,17 +80,20 @@ function metrics() {
     maxTimerDelayMs, mainThreadHeapUsedBytes: memory() ?? null, frameSampleCount: frameTimes.length };
 }
 worker.onmessage = ({ data }: MessageEvent<Reply>) => {
+  if (data.type === 'comparison') { comparison.receive(data.requestId, data.report); return; }
+  if (data.type === 'comparison-error') { comparison.receive(data.requestId, data.message); return; }
   if (data.type === 'sample-error') { element('sample-status').textContent = data.message; return; }
   if (data.type === 'error') {
     failure = data.message;
     element('status').textContent = 'Software failure';
     element('error').textContent = `Experiment failure: ${data.message}`;
-    toggle.disabled = true; showInspection(); return;
+    toggle.disabled = true; if (state) comparison.update(state, false); showInspection(); return;
   }
   const previousSamples = state?.samples.length ?? 0;
   const previousSampleId = state?.samples.at(-1)?.sampleId;
   const previousSaved = savedSelection.value;
   state = data.state; paused = data.paused; tps = data.ticksPerSecond;
+  comparison.update(state);
   inspection = data.inspection?.ancestry.id === selectedId ? data.inspection : null;
   savedSelection.replaceChildren(...state.samples.map(s => new Option(`Sample ${s.sampleId} · Organism ${s.source.id} · Depth ${s.source.depth} · Tick ${s.tick}`, String(s.sampleId))));
   const addedSample = state.samples.at(-1)?.sampleId !== previousSampleId;
@@ -120,13 +126,14 @@ element<HTMLFormElement>('setup').onsubmit = event => {
     element('error').textContent = '';
     frameTimes = []; maxTimerDelayMs = 0; selectedId = 0; inspection = null; showInspection(); element('sample-status').textContent = '';
     attemptedRun = { seed: Number(element<HTMLInputElement>('seed').value), config };
+    comparison.clear();
     send({ type: 'create', ...attemptedRun });
   } catch (error) { element('error').textContent = String(error); }
 };
 toggle.onclick = () => { toggle.disabled = true; send({ type: paused ? 'resume' : 'pause' }); };
 download.onclick = () => {
   if (!state) return;
-  const blob = new Blob([JSON.stringify({ outcome: failure ? 'software-failure' : state.outcome, failure, attemptedRun, state, measurements: metrics(), environment: { userAgent: navigator.userAgent,
+  const blob = new Blob([JSON.stringify({ outcome: failure ? 'software-failure' : state.outcome, failure, attemptedRun, state, comparison: comparison.getReport(), measurements: metrics(), environment: { userAgent: navigator.userAgent,
     hardwareConcurrency: navigator.hardwareConcurrency, viewport: [innerWidth, innerHeight], devicePixelRatio } }, null, 2)], { type: 'application/json' });
   const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `run-${state.seed}-tick-${state.tick}.json`;
   link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
@@ -141,11 +148,7 @@ function draw(now: number) {
   context.fillStyle = '#101d29'; context.fillRect(0, 0, canvas.width, canvas.height);
   if (state) {
     const sx = canvas.width / state.config.width, sy = canvas.height / state.config.height;
-    for (const patch of state.food) {
-      context.fillStyle = `rgba(255, 197, 80, ${0.15 + 0.85 * patch.energy / state.config.foodPatchCapacity})`;
-      context.beginPath(); context.ellipse(patch.x * sx, patch.y * sy,
-        state.config.consumptionRadius * sx, state.config.consumptionRadius * sy, 0, 0, 2 * Math.PI); context.fill();
-    }
+    drawFood(context, state.config, state.food);
     if (inspection?.ancestry.id === selectedId) {
       context.strokeStyle = '#ffffff'; context.beginPath();
       let previous: { x: number; y: number } | undefined;
@@ -158,16 +161,11 @@ function draw(now: number) {
       }
       context.stroke();
     }
-    context.fillStyle = '#8be3be';
     for (const o of state.organisms) {
-      const fraction = o.energy / state.config.maxEnergy;
-      context.fillStyle = `rgb(${Math.round(240 * (1 - fraction))}, ${Math.round(80 + 150 * fraction)}, 150)`;
       if (o.id === selectedId) {
         context.strokeStyle = '#ffffff'; context.beginPath(); context.arc(o.x * sx, o.y * sy, 6, 0, 2 * Math.PI); context.stroke();
       }
-      context.beginPath(); context.arc(o.x * sx, o.y * sy, 2.5, 0, Math.PI * 2); context.fill();
-      context.strokeStyle = '#8be3be'; context.beginPath(); context.moveTo(o.x * sx, o.y * sy);
-      context.lineTo(o.x * sx + Math.cos(o.heading) * 7, o.y * sy + Math.sin(o.heading) * 7); context.stroke();
+      drawOrganism(context, state.config, o);
     }
   }
   requestAnimationFrame(draw);

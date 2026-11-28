@@ -35,6 +35,13 @@ scope.onmessage = ({ data }) => {
   try {
     if (data.type === 'create') {
       stop(); selectedId = 0; experiment = createExperiment({ seed: data.seed, config: data.config }); start();
+    } else if (data.type === 'compare') {
+      try {
+        if (!experiment) throw new Error('Start an experiment first');
+        scope.postMessage({ type: 'comparison', report: experiment.compareControllers(data.options), requestId: data.requestId });
+      } catch (error) {
+        scope.postMessage({ type: 'comparison-error', message: error instanceof Error ? error.message : String(error), requestId: data.requestId });
+      }
     } else if (data.type === 'select') selectedId = data.id;
     else if (data.type === 'sample') {
       try { experiment?.sampleController(data.id); }

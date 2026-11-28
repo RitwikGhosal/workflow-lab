@@ -67,3 +67,31 @@ test('headless retains running trend history, individual measurements and effect
     assert.equal(report.state.simulationVersion, replay.observe().simulationVersion);
   } finally { rmSync(directory, { recursive: true }); }
 });
+
+test('headless executes the shared matched comparison protocol and reports reproducible trials with source state', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'evaluation-'));
+  try {
+    const configPath = join(directory, 'config.json');
+    const evaluationPath = join(directory, 'evaluation.json');
+    writeFileSync(configPath, JSON.stringify({ population: 1, initialEnergy: 80, reproductionThreshold: 80,
+      metabolismRate: 0, movementCost: 0, consumptionRate: 0 }));
+    const evaluation = { organismId: 1, baselineId: 0, environmentSeeds: [101, 102],
+      durationTicks: 3, initialEnergy: 50, playbackIntervalTicks: 2 };
+    writeFileSync(evaluationPath, JSON.stringify(evaluation));
+    const args = [fileURLToPath(new URL('../src/headless.js', import.meta.url)),
+      '--seed', '42', '--config', configPath, '--ticks', '1', '--evaluation', evaluationPath];
+    const result = spawnSync(process.execPath, args, { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    const report = JSON.parse(result.stdout);
+    const replay = createExperiment({ seed: 42, config: report.state.config }); replay.advance(1);
+    const sample = replay.sampleController(1);
+    const { organismId: _, ...protocol } = evaluation;
+    assert.deepEqual(report.comparison, replay.compareControllers({ ...protocol, sampleId: sample.sampleId }));
+    assert.deepEqual(report.state, replay.observe());
+    writeFileSync(evaluationPath, JSON.stringify({ ...evaluation, environmentSeeds: [42] }));
+    const failure = spawnSync(process.execPath, args, { encoding: 'utf8' });
+    assert.equal(failure.status, 1);
+    assert.equal(JSON.parse(failure.stderr).outcome, 'software-failure');
+    assert.match(JSON.parse(failure.stderr).message, /unseen/);
+  } finally { rmSync(directory, { recursive: true }); }
+});
