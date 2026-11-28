@@ -26,18 +26,22 @@ type TrialFactory = (seed: number, config: Config, controller: Controller) => {
   advance(ticks: number): State['outcome']; observe(): State;
 };
 
-export function compareControllers(source: State, options: ComparisonOptions, makeTrial: TrialFactory): ComparisonReport {
+export function validateEvaluation(options: Omit<ComparisonOptions, 'sampleId' | 'baselineId'>, config: Config, seenSeeds: number[]): void {
   for (const key of ['durationTicks', 'playbackIntervalTicks'] as const)
     if (!Number.isInteger(options[key]) || options[key] < 1 || options[key] > 100000)
       throw new Error(`${key} must be an integer from 1 to 100000`);
-  if (!Number.isFinite(options.initialEnergy) || options.initialEnergy <= 0 || options.initialEnergy > source.config.maxEnergy)
+  if (!Number.isFinite(options.initialEnergy) || options.initialEnergy <= 0 || options.initialEnergy > config.maxEnergy)
     throw new Error('initialEnergy must be positive and no greater than maxEnergy');
   if (!Array.isArray(options.environmentSeeds) || options.environmentSeeds.length < 1 || options.environmentSeeds.length > 100 ||
     new Set(options.environmentSeeds).size !== options.environmentSeeds.length ||
-    options.environmentSeeds.some(seed => !Number.isInteger(seed) || seed < 0 || seed > 0xffffffff || seed === source.seed))
+    options.environmentSeeds.some(seed => !Number.isInteger(seed) || seed < 0 || seed > 0xffffffff || seenSeeds.includes(seed)))
     throw new Error('environmentSeeds must contain 1–100 distinct unsigned 32-bit seeds unseen by this evolutionary run');
   if ((1 + Math.ceil(options.durationTicks / options.playbackIntervalTicks)) * options.environmentSeeds.length > 10000)
     throw new Error('Protocol exceeds 10000 paired playback frames; increase playbackIntervalTicks or reduce trial count/horizon');
+}
+
+export function compareControllers(source: State, options: ComparisonOptions, makeTrial: TrialFactory): ComparisonReport {
+  validateEvaluation(options, source.config, [source.seed]);
   const descendant = source.samples.find(s => s.sampleId === options.sampleId);
   const baseline = source.initialControllers.find(c => c.id === options.baselineId);
   if (!descendant) throw new Error('Select a retained descendant sample');

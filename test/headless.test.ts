@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { createExperiment } from '../src/experiment.js';
+import { createExperiment, runBatch, type BatchOptions } from '../src/experiment.js';
 
 test('headless reports extinction, computational interruption and software failure distinctly', () => {
   const directory = mkdtempSync(join(tmpdir(), 'inheritance-'));
@@ -93,5 +93,38 @@ test('headless executes the shared matched comparison protocol and reports repro
     assert.equal(failure.status, 1);
     assert.equal(JSON.parse(failure.stderr).outcome, 'software-failure');
     assert.match(JSON.parse(failure.stderr).message, /unseen/);
+  } finally { rmSync(directory, { recursive: true }); }
+});
+
+test('headless saves deterministic batch data and a standalone browser report including failures', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'batch-'));
+  try {
+    const protocol = { batchId: '<held-out>', seeds: [42, 43], ticks: 3, sampleTicks: [1, 3],
+      samplingPolicy: 'lowest-id-descendant', baselineId: 0,
+      config: { population: 1, hiddenUnits: 0 },
+      evaluation: { environmentSeeds: [101, 102], durationTicks: 4, initialEnergy: 50, playbackIntervalTicks: 4 } };
+    const input = join(directory, 'protocol.json'), output = join(directory, 'batch.json'), html = join(directory, 'batch.html');
+    writeFileSync(input, JSON.stringify(protocol));
+    const result = spawnSync(process.execPath, [fileURLToPath(new URL('../src/headless.js', import.meta.url)),
+      '--batch', input, '--output', output, '--report', html], { encoding: 'utf8' });
+    assert.equal(result.status, 1);
+    const report = JSON.parse(readFileSync(output, 'utf8'));
+    assert.equal(report.runs.length, 2);
+    assert.ok(report.runs.every((r: { status: string }) => r.status === 'software-failure'));
+    const page = readFileSync(html, 'utf8');
+    assert.match(page, /&lt;held-out&gt;/);
+    assert.match(page, /software-failure/);
+    assert.match(page, /Independent evolutionary runs/);
+    assert.match(page, /No evaluated runs/);
+    const valid: BatchOptions = { ...protocol, samplingPolicy: 'lowest-id-descendant',
+      config: { population: 1, initialEnergy: 80, reproductionThreshold: 80,
+        consumptionRate: 0, movementCost: 0, metabolismRate: 0 } };
+    writeFileSync(input, JSON.stringify(valid));
+    for (let i = 0; i < 2; i++) {
+      const replay = spawnSync(process.execPath, [fileURLToPath(new URL('../src/headless.js', import.meta.url)),
+        '--batch', input, '--output', output, '--report', html], { encoding: 'utf8' });
+      assert.equal(replay.status, 0, replay.stderr);
+      assert.deepEqual(JSON.parse(readFileSync(output, 'utf8')), runBatch(valid));
+    }
   } finally { rmSync(directory, { recursive: true }); }
 });

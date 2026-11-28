@@ -1,6 +1,7 @@
 import { activate, evaluate, wrap, type Controller } from './controller.js';
 import { measurementPoint, type Measurements, type IndividualMeasurements, type MeasurementPoint } from './measurements.js';
 import { compareControllers, type ComparisonOptions, type ComparisonReport } from './evaluation.js';
+export { runBatch, type BatchOptions, type BatchReport } from './batch.js';
 
 export const SIMULATION_VERSION = '0.5.0';
 export const DEFAULT_CONFIG = Object.freeze({
