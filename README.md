@@ -1,6 +1,8 @@
 # Neural Civilization
 
 For development task selection, see the [read-only agent scheduler](docs/agent-scheduler.md).
+To preview or run one issue in an isolated Codex worktree, see the
+[development runner](docs/agent-runner.md).
 
 A reproducible local neural foraging experiment with organism inspection, ecological measurements and independent matched controller evaluations (issue #7). Organisms sense local food and neighbors, consume shared food patches, spend energy on movement and metabolism, and die on exhaustion in a continuous wrapping rectangle. Fixed-lifetime feedforward controllers govern movement. Energy-successful organisms reproduce through seeded mutation, conserving energy and retaining ancestry and initial controllers. Extinction and computational population interruptions are distinct outcomes. Select an organism to inspect its neural computation, bounded movement trail and ancestry, and retain descendant controllers with run provenance.
 
