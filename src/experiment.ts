@@ -1,3 +1,4 @@
+import { checkpointDataEqual, validateCheckpoint } from './checkpoint.js';
 import { activate, evaluate, wrap, type Controller } from './controller.js';
 import { measurementPoint, type Measurements, type IndividualMeasurements, type MeasurementPoint } from './measurements.js';
 import { compareControllers, evaluationMetrics, validateEvaluation, type ComparisonOptions, type ComparisonReport, type EvaluationResult } from './evaluation.js';
@@ -53,7 +54,14 @@ export interface State {
 }
 
 interface ExperimentOptions { seed: number; config?: Partial<Config>; runId?: string }
+export interface ExperimentCheckpoint {
+  formatVersion: 1;
+  state: State;
+  nextId: number; nextSampleId: number;
+  trails: [number, TrailPoint[]][]; deadTrailIds: number[];
+}
 export interface Experiment {
+  checkpoint(): ExperimentCheckpoint;
   advance(ticks: number): State['outcome'];
   observe(): State;
   inspect(id: number): Inspection | null;
@@ -62,6 +70,20 @@ export interface Experiment {
 }
 export function createExperiment(options: ExperimentOptions): Experiment {
   return createSimulation(options);
+}
+
+export function restoreExperiment(checkpoint: unknown): Experiment {
+  validateCheckpoint(checkpoint, SIMULATION_VERSION, Object.keys(DEFAULT_CONFIG));
+  const saved = structuredClone(checkpoint);
+  try {
+    const run = createSimulation({ seed: saved.state.seed, config: saved.state.config, runId: saved.state.runId }, undefined, saved);
+    // Derived observations and current totals must agree with the retained scientific state.
+    if (!checkpointDataEqual(run.observe(), saved.state))
+      throw new Error('derived state or measurements disagree');
+    return run;
+  } catch (error) {
+    throw new Error(`Invalid checkpoint: ${error instanceof Error ? error.message : String(error)}`);
+  }
 }
 
 /** Independent diagnostic worlds only; never injects parameters into a live ecosystem. */
@@ -81,7 +103,7 @@ export function evaluateRecordedController(options: { controller: Controller; co
   return evaluationMetrics(trial.observe());
 }
 // Trial mode is private: callers cannot inject controllers or disable ecological reproduction.
-function createSimulation(options: ExperimentOptions, trialController?: Controller): Experiment {
+function createSimulation(options: ExperimentOptions, trialController?: Controller, saved?: ExperimentCheckpoint): Experiment {
   if (!Number.isInteger(options.seed) || options.seed < 0 || options.seed > 0xffffffff)
     throw new Error('seed must be an unsigned 32-bit integer');
   const seed = options.seed;
@@ -120,8 +142,8 @@ function createSimulation(options: ExperimentOptions, trialController?: Controll
     throw new Error('runId must be a nonempty string of at most 4096 characters');
   // A deterministic default identifies the replay recipe; callers may name independent executions.
   const runId = options.runId ?? `${SIMULATION_VERSION}:${seed}:${JSON.stringify(config)}`;
-  const samples: ControllerSample[] = [];
-  let nextSampleId = 0;
+  const samples: ControllerSample[] = saved?.state.samples ?? [];
+  let nextSampleId = saved?.nextSampleId ?? 0;
   if (!Number.isInteger(config.measurementIntervalTicks)) throw new Error('measurementIntervalTicks must be a positive integer');
   let randomState = seed;
   const random = () => {
@@ -141,13 +163,14 @@ function createSimulation(options: ExperimentOptions, trialController?: Controll
       outputBiases: vector(2) },
   }));
   if (trialController) organisms[0]!.controller = structuredClone(trialController);
-  const ancestry: Ancestry[] = organisms.map(({ id, parentId, depth, birthTick }) => ({ id, parentId, depth, birthTick }));
+  if (saved) organisms = saved.state.organisms.map(({ observations: _observations, ...organism }) => organism);
+  const ancestry: Ancestry[] = saved?.state.ancestry ?? organisms.map(({ id, parentId, depth, birthTick }) => ({ id, parentId, depth, birthTick }));
   const individual = (id: number): IndividualMeasurements => ({ id, observedTicks: 0, deathTick: null,
     foodAcquired: 0, foodRetained: 0, movement: 0, metabolism: 0, offspring: 0 });
-  const individuals = organisms.map(o => individual(o.id));
-  const initialControllers = structuredClone(organisms.map(({ id, controller }) => ({ id, controller })));
-  let nextId = organisms.length;
-  let births = 0;
+  const individuals = saved?.state.measurements.individuals ?? organisms.map(o => individual(o.id));
+  const initialControllers = saved?.state.initialControllers ?? structuredClone(organisms.map(({ id, controller }) => ({ id, controller })));
+  let nextId = saved?.nextId ?? organisms.length;
+  let births = saved?.state.births ?? 0;
   const mutate = (controller: Controller): Controller => {
     const parameter = (value: number) => random() < config.mutationProbability ?
       value + (random() * 2 - 1) * config.mutationAmplitude : value;
@@ -156,10 +179,10 @@ function createSimulation(options: ExperimentOptions, trialController?: Controll
       outputWeights: controller.outputWeights.map(row => row.map(parameter)),
       outputBiases: controller.outputBiases.map(parameter) };
   };
-  const food: FoodPatch[] = Array.from({ length: config.foodPatchCount }, (_, id) => ({
+  const food: FoodPatch[] = saved?.state.food ?? Array.from({ length: config.foodPatchCount }, (_, id) => ({
     id, x: random() * config.width, y: random() * config.height, energy: config.foodPatchCapacity,
   }));
-  const energy: EnergyTotals = { initialOrganisms: config.population * config.initialEnergy,
+  const energy: EnergyTotals = saved?.state.energy ?? { initialOrganisms: config.population * config.initialEnergy,
     initialFood: config.foodPatchCount * config.foodPatchCapacity, replenished: 0, foodConsumed: 0,
     movement: 0, metabolism: 0, reproduction: 0, discarded: 0, living: 0, food: 0 };
   const displacement = (a: { x: number; y: number }, b: { x: number; y: number }): [number, number] => [
@@ -213,23 +236,28 @@ function createSimulation(options: ExperimentOptions, trialController?: Controll
       return { ...o, observations: sense(o, candidates) };
     });
   };
-  const trails = new Map<number, TrailPoint[]>(organisms.map(o => [o.id, [{ tick: 0, x: o.x, y: o.y }]]));
-  const deadTrailIds: number[] = [];
+  const trails = new Map<number, TrailPoint[]>(saved?.trails ?? organisms.map(o => [o.id, [{ tick: 0, x: o.x, y: o.y }]]));
+  const deadTrailIds: number[] = saved?.deadTrailIds ?? [];
   const recordTrail = (o: { id: number; x: number; y: number }, at: number) => {
     const trail = trails.get(o.id) ?? [];
     trail.push({ tick: at, x: o.x, y: o.y });
     if (trail.length > config.trailLength) trail.shift();
     trails.set(o.id, trail);
   };
-  let tick = 0;
-  let deaths = 0;
-  let interruption: State['interruption'] = organisms.length === config.populationCeiling ?
+  let tick = saved?.state.tick ?? 0;
+  let deaths = saved?.state.deaths ?? 0;
+  let interruption: State['interruption'] = saved ? saved.state.interruption : organisms.length === config.populationCeiling ?
     { reason: 'population-ceiling', pendingParentIds: [] } : null;
+  if (saved) randomState = saved.state.randomState;
   const outcome = (): State['outcome'] => interruption ? 'population-limit' : organisms.length ? 'running' : 'extinct';
   const currentMeasurements = () => measurementPoint({ tick, config, organisms,
     births, deaths, ancestry, outcome: outcome() }, individuals);
-  const history: MeasurementPoint[] = [currentMeasurements()];
+  const history: MeasurementPoint[] = saved?.state.measurements.history ?? [currentMeasurements()];
   return {
+    checkpoint(): ExperimentCheckpoint {
+      return structuredClone({ formatVersion: 1, state: this.observe(), nextId, nextSampleId,
+        trails: [...trails], deadTrailIds });
+    },
     compareControllers(options: ComparisonOptions): ComparisonReport {
       return compareControllers(this.observe(), options,
         (seed, config, controller) => createSimulation({ seed, config }, controller));

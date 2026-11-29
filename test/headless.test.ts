@@ -128,3 +128,34 @@ test('headless saves deterministic batch data and a standalone browser report in
     }
   } finally { rmSync(directory, { recursive: true }); }
 });
+
+test('headless checkpoint files continue the original experiment and reject conflicting conditions', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'checkpoint-'));
+  try {
+    const input = join(directory, 'config.json'), saved = join(directory, 'saved.json'), next = join(directory, 'next.json');
+    const config = { population: 2, initialEnergy: 80, reproductionThreshold: 80, metabolismRate: 0,
+      movementCost: 0, consumptionRate: 0 };
+    writeFileSync(input, JSON.stringify(config));
+    const cli = (...args: string[]) => spawnSync(process.execPath,
+      [fileURLToPath(new URL('../src/headless.js', import.meta.url)), ...args], { encoding: 'utf8' });
+    const first = cli('--seed', '8', '--config', input, '--ticks', '1', '--save-checkpoint', saved);
+    assert.equal(first.status, 0, first.stderr);
+    const before = readFileSync(saved, 'utf8');
+    const resumed = cli('--load-checkpoint', saved, '--ticks', '7', '--save-checkpoint', next);
+    assert.equal(resumed.status, 0, resumed.stderr);
+    const run = createExperiment({ seed: 8, config }); run.advance(8);
+    assert.deepEqual(JSON.parse(resumed.stdout).state, run.observe());
+    assert.equal(readFileSync(saved, 'utf8'), before);
+    assert.equal(JSON.parse(readFileSync(next, 'utf8')).state.tick, 8);
+    assert.equal(JSON.parse(resumed.stdout).measurements.advancedTicks, 7);
+    for (const args of [['--seed', '8'], ['--config', input], ['--batch', input], ['--output', saved], ['--save-checkpoint', saved]]) {
+      const failed = cli('--load-checkpoint', saved, ...args);
+      assert.equal(failed.status, 1, failed.stdout);
+      assert.match(JSON.parse(failed.stderr).message, /checkpoint/);
+    }
+    writeFileSync(next, '{"formatVersion":999}');
+    const failed = cli('--load-checkpoint', next);
+    assert.equal(failed.status, 1);
+    assert.match(JSON.parse(failed.stderr).message, /checkpoint/);
+  } finally { rmSync(directory, { recursive: true }); }
+});

@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { cpus, platform, arch, release } from 'node:os';
 import { resolve } from 'node:path';
-import { createExperiment, runBatch, SIMULATION_VERSION, type Config, type State } from './experiment.js';
+import { createExperiment, restoreExperiment, runBatch, SIMULATION_VERSION, type Config, type State } from './experiment.js';
 import { renderBatchReport } from './batch-report.js';
 import type { ComparisonOptions, ComparisonReport } from './evaluation.js';
 let lastValidState: State | undefined;
@@ -12,10 +12,16 @@ try {
   const flags: Record<string, string> = {};
   for (let i = 0; i < args.length; i += 2) {
     const key = args[i]!;
-    if (!['--seed', '--ticks', '--config', '--output', '--evaluation', '--batch', '--report'].includes(key) || args[i + 1] === undefined || key in flags)
-      throw new Error('Usage: npm run headless -- [--seed UINT32 --ticks INTEGER --config file.json --evaluation protocol.json | --batch protocol.json --report batch.html] [--output record.json]');
+    if (!['--seed', '--ticks', '--config', '--output', '--evaluation', '--batch', '--report', '--save-checkpoint', '--load-checkpoint'].includes(key) || args[i + 1] === undefined || key in flags)
+      throw new Error('Usage: npm run headless -- [--seed UINT32 --ticks INTEGER --config file.json --evaluation protocol.json | --batch protocol.json --report batch.html] [--load-checkpoint checkpoint.json | --seed UINT32 --config file.json] [--save-checkpoint checkpoint.json] [--output record.json]');
     flags[key] = args[i + 1]!;
   }
+  if (flags['--load-checkpoint'] && ['--seed', '--config', '--batch'].some(key => flags[key]))
+    throw new Error('--load-checkpoint cannot be combined with --seed, --config or --batch');
+  if (flags['--batch'] && flags['--save-checkpoint']) throw new Error('--save-checkpoint requires a single experiment');
+  const paths = ['--load-checkpoint', '--save-checkpoint', '--output', '--config', '--evaluation', '--batch', '--report']
+    .filter(key => flags[key]).map(key => resolve(flags[key]!));
+  if (new Set(paths).size !== paths.length) throw new Error('checkpoint, input and output paths must differ');
   if (flags['--batch']) {
     if (['--seed', '--ticks', '--config', '--evaluation'].some(key => flags[key]))
       throw new Error('--batch uses its own protocol; single-run flags cannot be combined with it');
@@ -32,8 +38,11 @@ try {
     requestedSeed = Number(flags['--seed'] ?? 42);
     const config: Partial<Config> = flags['--config'] ? JSON.parse(readFileSync(flags['--config'], 'utf8')) : {};
     requestedConfig = config;
-    const run = createExperiment({ seed: requestedSeed, config });
+    const run = flags['--load-checkpoint'] ? restoreExperiment(JSON.parse(readFileSync(flags['--load-checkpoint'], 'utf8'))) :
+      createExperiment({ seed: requestedSeed, config });
+    requestedSeed = run.observe().seed; requestedConfig = run.observe().config;
     lastValidState = run.observe();
+    const startTick = lastValidState.tick;
     const started = performance.now();
     run.advance(ticks);
     const elapsedMs = performance.now() - started;
@@ -48,7 +57,8 @@ try {
     }
     const state = run.observe();
     lastValidState = state;
-    const report = { outcome: state.outcome, state, comparison, measurements: { requestedTicks: ticks, ticks: state.tick, elapsedMs, ticksPerSecond: state.tick / (elapsedMs / 1000),
+    if (flags['--save-checkpoint']) writeFileSync(flags['--save-checkpoint'], JSON.stringify(run.checkpoint(), null, 2) + '\n');
+    const report = { outcome: state.outcome, state, comparison, measurements: { requestedTicks: ticks, ticks: state.tick, advancedTicks: state.tick - startTick, elapsedMs, ticksPerSecond: (state.tick - startTick) / (elapsedMs / 1000),
       heapUsedBytes: process.memoryUsage().heapUsed }, environment: { runtime: process.version, platform: platform(),
       release: release(), arch: arch(), cpu: cpus()[0]?.model, logicalCpus: cpus().length } };
     const json = JSON.stringify(report, null, 2) + '\n';

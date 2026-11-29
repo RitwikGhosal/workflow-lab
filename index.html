@@ -11,6 +11,10 @@
     <button>Start new experiment</button>
   </form>
   <p><button id="toggle" disabled>Pause</button> <button id="download" disabled>Download run record</button> <span id="status" role="status">Starting…</span></p>
+  <p><button id="save-checkpoint" disabled>Save checkpoint</button>
+    <label>Load checkpoint <input id="load-checkpoint" type="file" accept="application/json,.json"></label></p>
+  <p id="checkpoint-status" aria-live="polite"></p>
+  <p>Save a local checkpoint to preserve the complete experiment. Loading restores it paused; Resume continues its recorded conditions. Exact replay requires the same supported simulation version and JavaScript engine/platform.</p>
   <p id="error" role="alert"></p>
   <canvas id="world" width="1000" height="700" aria-label="Organisms in a wrapping world"></canvas>
   <p>Gold patches show available food; organisms shift from pink to green with energy. Click an organism or choose its ID to inspect its brain, movement and ancestry. White trails show retained movement; edge crossings are drawn as separate segments.</p>

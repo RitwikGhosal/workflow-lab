@@ -8,11 +8,14 @@ const element = <T extends HTMLElement>(id: string) => document.getElementById(i
 const canvas = element<HTMLCanvasElement>('world');
 const context = canvas.getContext('2d')!;
 const toggle = element<HTMLButtonElement>('toggle');
+const saveCheckpoint = element<HTMLButtonElement>('save-checkpoint');
+const loadCheckpoint = element<HTMLInputElement>('load-checkpoint');
 const download = element<HTMLButtonElement>('download');
 const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
 let state: State | undefined;
 let paused = false;
 let failure: string | undefined;
+let restoredRun = false;
 let attemptedRun = { seed: 42, config: {} };
 let selectedId = 0;
 let inspection: Inspection | null = null;
@@ -79,7 +82,35 @@ function metrics() {
   return { ticksPerSecond: tps, frameP95Ms: sorted[Math.floor(sorted.length * .95)] ?? 0,
     maxTimerDelayMs, mainThreadHeapUsedBytes: memory() ?? null, frameSampleCount: frameTimes.length };
 }
+function downloadJSON(value: unknown, filename: string) {
+  const blob = new Blob([JSON.stringify(value, null, 2)], { type: 'application/json' });
+  const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = filename;
+  link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+saveCheckpoint.onclick = () => send({ type: 'save-checkpoint' });
+loadCheckpoint.onchange = async () => {
+  const file = loadCheckpoint.files?.[0];
+  if (!file) return;
+  try {
+    const checkpoint: unknown = JSON.parse(await file.text());
+    element('checkpoint-status').textContent = 'Loading checkpoint…';
+    send({ type: 'load-checkpoint', checkpoint });
+  } catch (error) { element('checkpoint-status').textContent = `Checkpoint error: ${String(error)}`; }
+  finally { loadCheckpoint.value = ''; }
+};
 worker.onmessage = ({ data }: MessageEvent<Reply>) => {
+  if (data.type === 'checkpoint') {
+    downloadJSON(data.checkpoint, `checkpoint-${data.checkpoint.state.seed}-tick-${data.checkpoint.state.tick}.json`);
+    return;
+  }
+  if (data.type === 'checkpoint-error') { element('checkpoint-status').textContent = `Checkpoint error: ${data.message}`; return; }
+  if (data.type === 'checkpoint-loaded') {
+    comparison.clear(); selectedId = 0; inspection = null; restoredRun = true;
+    frameTimes = []; maxTimerDelayMs = 0;
+    element('error').textContent = ''; element('sample-status').textContent = '';
+    element('checkpoint-status').textContent = 'Restored checkpoint. Experiment is paused.';
+    return;
+  }
   if (data.type === 'comparison') { comparison.receive(data.requestId, data.report); return; }
   if (data.type === 'comparison-error') { comparison.receive(data.requestId, data.message); return; }
   if (data.type === 'sample-error') { element('sample-status').textContent = data.message; return; }
@@ -87,12 +118,14 @@ worker.onmessage = ({ data }: MessageEvent<Reply>) => {
     failure = data.message;
     element('status').textContent = 'Software failure';
     element('error').textContent = `Experiment failure: ${data.message}`;
-    toggle.disabled = true; if (state) comparison.update(state, false); showInspection(); return;
+    toggle.disabled = true; saveCheckpoint.disabled = true; if (state) comparison.update(state, false); showInspection(); return;
   }
   const previousSamples = state?.samples.length ?? 0;
   const previousSampleId = state?.samples.at(-1)?.sampleId;
   const previousSaved = savedSelection.value;
   state = data.state; paused = data.paused; tps = data.ticksPerSecond;
+  if (restoredRun) { attemptedRun = { seed: state.seed, config: state.config }; restoredRun = false; }
+  saveCheckpoint.disabled = false;
   comparison.update(state);
   inspection = data.inspection?.ancestry.id === selectedId ? data.inspection : null;
   savedSelection.replaceChildren(...state.samples.map(s => new Option(`Sample ${s.sampleId} · Organism ${s.source.id} · Depth ${s.source.depth} · Tick ${s.tick}`, String(s.sampleId))));
@@ -117,7 +150,7 @@ worker.onmessage = ({ data }: MessageEvent<Reply>) => {
   element('provenance').textContent = JSON.stringify({ simulationVersion: state.simulationVersion, seed: state.seed, config: state.config,
     environment: { userAgent: navigator.userAgent, hardwareConcurrency: navigator.hardwareConcurrency } }, null, 2);
 };
-worker.onerror = event => { failure = event.message; element('status').textContent = 'Software failure'; element('error').textContent = `Worker failure: ${event.message}`; toggle.disabled = true; showInspection(); };
+worker.onerror = event => { failure = event.message; element('status').textContent = 'Software failure'; element('error').textContent = `Worker failure: ${event.message}`; toggle.disabled = true; saveCheckpoint.disabled = true; showInspection(); };
 element<HTMLFormElement>('setup').onsubmit = event => {
   event.preventDefault();
   try {
@@ -133,10 +166,10 @@ element<HTMLFormElement>('setup').onsubmit = event => {
 toggle.onclick = () => { toggle.disabled = true; send({ type: paused ? 'resume' : 'pause' }); };
 download.onclick = () => {
   if (!state) return;
-  const blob = new Blob([JSON.stringify({ outcome: failure ? 'software-failure' : state.outcome, failure, attemptedRun, state, comparison: comparison.getReport(), measurements: metrics(), environment: { userAgent: navigator.userAgent,
-    hardwareConcurrency: navigator.hardwareConcurrency, viewport: [innerWidth, innerHeight], devicePixelRatio } }, null, 2)], { type: 'application/json' });
-  const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `run-${state.seed}-tick-${state.tick}.json`;
-  link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  downloadJSON({ outcome: failure ? 'software-failure' : state.outcome, failure, attemptedRun, state,
+    comparison: comparison.getReport(), measurements: metrics(), environment: { userAgent: navigator.userAgent,
+      hardwareConcurrency: navigator.hardwareConcurrency, viewport: [innerWidth, innerHeight], devicePixelRatio } },
+    `run-${state.seed}-tick-${state.tick}.json`);
 };
 setInterval(() => {
   const now = performance.now(); maxTimerDelayMs = Math.max(maxTimerDelayMs, now - timerExpected); timerExpected = now + 100;
