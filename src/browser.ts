@@ -1,6 +1,6 @@
 import './style.css';
 import type { Request, Reply } from './protocol.js';
-import type { Inspection, State } from './experiment.js';
+import type { BranchOptions, Inspection, State } from './experiment.js';
 import { showTrends } from './trends.js';
 import { setupComparison } from './comparison-view.js';
 import { drawFood, drawOrganism } from './world-drawing.js';
@@ -88,6 +88,15 @@ function downloadJSON(value: unknown, filename: string) {
   link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 saveCheckpoint.onclick = () => send({ type: 'save-checkpoint' });
+element('preserve-branch-point').onclick = () => send({ type: 'preserve-branch-point' });
+element('create-branch').onclick = () => {
+  try {
+    const options: BranchOptions = { runId: element<HTMLInputElement>('branch-name').value,
+      changes: JSON.parse(element<HTMLTextAreaElement>('branch-changes').value) };
+    send({ type: 'branch', options });
+  } catch (error) { element('branch-status').textContent = String(error); }
+};
+element<HTMLSelectElement>('histories').onchange = () => send({ type: 'activate-history', runId: element<HTMLSelectElement>('histories').value });
 loadCheckpoint.onchange = async () => {
   const file = loadCheckpoint.files?.[0];
   if (!file) return;
@@ -99,6 +108,7 @@ loadCheckpoint.onchange = async () => {
   finally { loadCheckpoint.value = ''; }
 };
 worker.onmessage = ({ data }: MessageEvent<Reply>) => {
+  if (data.type === 'branch-status') { element('branch-status').textContent = data.message; return; }
   if (data.type === 'checkpoint') {
     downloadJSON(data.checkpoint, `checkpoint-${data.checkpoint.state.seed}-tick-${data.checkpoint.state.tick}.json`);
     return;
@@ -126,6 +136,12 @@ worker.onmessage = ({ data }: MessageEvent<Reply>) => {
   state = data.state; paused = data.paused; tps = data.ticksPerSecond;
   if (restoredRun) { attemptedRun = { seed: state.seed, config: state.config }; restoredRun = false; }
   saveCheckpoint.disabled = false;
+  const histories = element<HTMLSelectElement>('histories');
+  histories.replaceChildren(...data.histories.map(h => new Option(`${h.runId} · Tick ${h.tick} · ${h.outcome}`, h.runId)));
+  histories.value = state.runId;
+  element('branch-identity').textContent = state.branch ?
+    `Branch ${state.runId} · Parent ${state.branch.parentCheckpoint.state.runId} · Intervention tick ${state.branch.tick} · ${state.outcome} · Changes ${JSON.stringify(state.branch.changes)} · Shared evolutionary history` :
+    `Original ${state.runId} · ${state.outcome}`;
   comparison.update(state);
   inspection = data.inspection?.ancestry.id === selectedId ? data.inspection : null;
   savedSelection.replaceChildren(...state.samples.map(s => new Option(`Sample ${s.sampleId} · Organism ${s.source.id} · Depth ${s.source.depth} · Tick ${s.tick}`, String(s.sampleId))));
@@ -147,7 +163,7 @@ worker.onmessage = ({ data }: MessageEvent<Reply>) => {
   toggle.textContent = paused ? 'Resume' : 'Pause';
   element('status').textContent = `${state.outcome === 'population-limit' ? `Population ceiling · Computational interruption · Pending births ${state.interruption!.pendingParentIds.length}` : state.outcome === 'extinct' ? 'Extinct' : paused ? 'Paused' : 'Running'} · Tick ${state.tick}`;
   element('status').dataset.tick = String(state.tick);
-  element('provenance').textContent = JSON.stringify({ simulationVersion: state.simulationVersion, seed: state.seed, config: state.config,
+  element('provenance').textContent = JSON.stringify({ runId: state.runId, branch: state.branch ? { parentRunId: state.branch.parentCheckpoint.state.runId, tick: state.branch.tick, changes: state.branch.changes, randomStateAtBranch: state.branch.parentCheckpoint.state.randomState } : undefined, simulationVersion: state.simulationVersion, seed: state.seed, config: state.config,
     environment: { userAgent: navigator.userAgent, hardwareConcurrency: navigator.hardwareConcurrency } }, null, 2);
 };
 worker.onerror = event => { failure = event.message; element('status').textContent = 'Software failure'; element('error').textContent = `Worker failure: ${event.message}`; toggle.disabled = true; saveCheckpoint.disabled = true; showInspection(); };

@@ -47,6 +47,7 @@ export interface ControllerSample {
 }
 export interface State {
   runId: string; samples: ControllerSample[];
+  branch?: BranchRecord;
   measurements: Measurements;
   simulationVersion: string; seed: number; config: Config; tick: number; randomState: number; organisms: Organism[]; food: FoodPatch[]; energy: EnergyTotals; deaths: number; births: number; ancestry: Ancestry[]; initialControllers: { id: number; controller: Controller }[];
   outcome: 'running' | 'extinct' | 'population-limit';
@@ -60,6 +61,38 @@ export interface ExperimentCheckpoint {
   nextId: number; nextSampleId: number;
   trails: [number, TrailPoint[]][]; deadTrailIds: number[];
 }
+/** Conditions that can change without rewriting saved organisms or historical accounting. */
+export const INTERVENTION_PARAMETERS = [
+  'foodReplenishmentRate', 'consumptionRadius', 'consumptionRate', 'metabolismRate',
+  'movementCost', 'sensorRange', 'densityScale', 'reproductionThreshold', 'reproductionCost',
+  'offspringEnergyFraction', 'offspringRadius', 'mutationProbability', 'mutationAmplitude',
+] as const;
+export interface BranchOptions { runId: string; changes: Partial<Pick<Config, typeof INTERVENTION_PARAMETERS[number]>> }
+export interface BranchRecord {
+  tick: number;
+  changes: BranchOptions['changes'];
+  parentCheckpoint: ExperimentCheckpoint;
+}
+
+export function branchExperiment(checkpoint: unknown, options: BranchOptions): Experiment {
+  const parent = restoreExperiment(checkpoint).checkpoint();
+  if (!options || typeof options.runId !== 'string' || !options.runId.trim() || options.runId.length > 4096)
+    throw new Error('Branch runId must be a nonempty string of at most 4096 characters');
+  for (let source: ExperimentCheckpoint | undefined = parent; source; source = source.state.branch?.parentCheckpoint)
+    if (source.state.runId === options.runId) throw new Error('Branch identity must differ from its ancestors');
+  if (!options.changes || typeof options.changes !== 'object' || Array.isArray(options.changes))
+    throw new Error('Intervention changes must be an object');
+  for (const key of Object.keys(options.changes))
+    if (!(INTERVENTION_PARAMETERS as readonly string[]).includes(key))
+      throw new Error(`Unsupported intervention parameter: ${key}`);
+  const saved = structuredClone(parent);
+  saved.state.runId = options.runId;
+  saved.state.config = { ...saved.state.config, ...options.changes };
+  saved.state.branch = { tick: parent.state.tick, changes: structuredClone(options.changes), parentCheckpoint: parent };
+  // The normal constructor validates effective configuration and recomputes current sensing.
+  return createSimulation({ seed: saved.state.seed, config: saved.state.config, runId: options.runId }, undefined, saved);
+}
+
 export interface Experiment {
   checkpoint(): ExperimentCheckpoint;
   advance(ticks: number): State['outcome'];
@@ -73,6 +106,20 @@ export function createExperiment(options: ExperimentOptions): Experiment {
 }
 
 export function restoreExperiment(checkpoint: unknown): Experiment {
+  const record = (checkpoint as ExperimentCheckpoint | null)?.state?.branch;
+  if (record !== undefined) {
+    try {
+      if (!record || Object.keys(record).sort().join(',') !== 'changes,parentCheckpoint,tick')
+        throw new Error('invalid branch fields');
+      const initial = branchExperiment(record.parentCheckpoint, {
+        runId: (checkpoint as ExperimentCheckpoint).state.runId, changes: record.changes,
+      }).observe();
+      const state = (checkpoint as ExperimentCheckpoint).state;
+      if (record.tick !== initial.tick || state.tick < record.tick ||
+          !checkpointDataEqual(state.config, initial.config) || state.seed !== initial.seed)
+        throw new Error('branch provenance disagrees');
+    } catch (error) { throw new Error(`Invalid checkpoint: branch provenance: ${String(error)}`); }
+  }
   validateCheckpoint(checkpoint, SIMULATION_VERSION, Object.keys(DEFAULT_CONFIG));
   const saved = structuredClone(checkpoint);
   try {
@@ -374,7 +421,7 @@ function createSimulation(options: ExperimentOptions, trialController?: Controll
       return structuredClone(sample);
     },
     observe(): State {
-      return structuredClone({ runId, samples, simulationVersion: SIMULATION_VERSION, seed, config, tick, randomState,
+      return structuredClone({ runId, samples, ...(saved?.state.branch ? { branch: saved.state.branch } : {}), simulationVersion: SIMULATION_VERSION, seed, config, tick, randomState,
         measurements: { schemaVersion: 1, individuals, history, current: currentMeasurements() },
         organisms: observeOrganisms(), food, energy: { ...energy,
           living: organisms.reduce((sum, o) => sum + o.energy, 0), food: food.reduce((sum, p) => sum + p.energy, 0) }, deaths, births, ancestry, initialControllers, interruption, outcome: outcome() });

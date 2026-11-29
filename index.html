@@ -13,6 +13,16 @@
   <p><button id="toggle" disabled>Pause</button> <button id="download" disabled>Download run record</button> <span id="status" role="status">Starting…</span></p>
   <p><button id="save-checkpoint" disabled>Save checkpoint</button>
     <label>Load checkpoint <input id="load-checkpoint" type="file" accept="application/json,.json"></label></p>
+  <fieldset><legend>Recorded intervention branches</legend>
+    <button id="preserve-branch-point">Preserve branch point</button>
+    <p id="branch-status" aria-live="polite">Preserve a point before branching. Empty changes create a control.</p>
+    <label>Branch identity <input id="branch-name" value="branch-1"></label>
+    <label for="branch-changes">Intervention changes</label><textarea id="branch-changes">{}</textarea>
+    <button id="create-branch">Create branch</button>
+    <label for="histories">Experiment history</label><select id="histories"></select>
+    <p id="branch-identity"></p>
+    <p>Branches share evolutionary history. Switching restores that history paused; Resume advances it independently. Save each history as a checkpoint for later use.</p>
+  </fieldset>
   <p id="checkpoint-status" aria-live="polite"></p>
   <p>Save a local checkpoint to preserve the complete experiment. Loading restores it paused; Resume continues its recorded conditions. Exact replay requires the same supported simulation version and JavaScript engine/platform.</p>
   <p id="error" role="alert"></p>

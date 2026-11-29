@@ -18,3 +18,6 @@ select { font: inherit; max-width: 100%; }
 .comparison-grid figure { margin: 0; min-width: 0; }
 #comparison-results { overflow-x: auto; } table { border-collapse: collapse; width: 100%; }
 th, td { padding: 6px; text-align: left; border-bottom: 1px solid #385062; }
+fieldset { min-width: 0; }
+#branch-status, #branch-identity { overflow-wrap: anywhere; }
+#histories { width: 100%; }
