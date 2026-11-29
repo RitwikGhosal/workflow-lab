@@ -1,0 +1,32 @@
+import { test, expect } from '@playwright/test';
+
+test('browser preserves a branch point, creates control and treatment, and resumes each history', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('status')).toContainText('Running');
+  await page.getByRole('button', { name: 'Pause', exact: true }).click();
+  await expect(page.getByRole('status')).toContainText('Paused');
+  const tick = await page.getByRole('status').getAttribute('data-tick');
+  await page.getByRole('button', { name: 'Preserve branch point', exact: true }).click();
+  await expect(page.locator('#branch-status')).toContainText(`tick ${tick}`);
+  await page.getByLabel('Branch identity', { exact: true }).fill('control');
+  await page.getByLabel('Intervention changes', { exact: true }).fill('{}');
+  await page.getByRole('button', { name: 'Create branch', exact: true }).click();
+  await expect(page.locator('#branch-identity')).toContainText('control');
+  await page.getByLabel('Branch identity', { exact: true }).fill('treated');
+  await page.getByLabel('Intervention changes', { exact: true }).fill('{"metabolismRate":3}');
+  await page.getByRole('button', { name: 'Create branch', exact: true }).click();
+  await expect(page.locator('#branch-identity')).toContainText('treated');
+  await expect(page.locator('#branch-identity')).toContainText(`tick ${tick}`);
+  await page.getByLabel('Experiment history', { exact: true }).selectOption('control');
+  await expect(page.getByRole('status')).toHaveAttribute('data-tick', tick!);
+  await page.getByRole('button', { name: 'Resume', exact: true }).click();
+  await expect.poll(() => page.getByRole('status').getAttribute('data-tick')).not.toBe(tick);
+  await page.getByLabel('Experiment history', { exact: true }).selectOption({ index: 0 });
+  await expect(page.getByRole('status')).toContainText('Paused');
+  await expect(page.getByRole('status')).toHaveAttribute('data-tick', tick!);
+  await page.getByLabel('Intervention changes', { exact: true }).fill('{"hiddenUnits":9}');
+  await page.getByLabel('Branch identity', { exact: true }).fill('bad');
+  await page.getByRole('button', { name: 'Create branch', exact: true }).click();
+  await expect(page.locator('#branch-status')).toContainText('Unsupported intervention');
+  await expect(page.getByRole('status')).toHaveAttribute('data-tick', tick!);
+});

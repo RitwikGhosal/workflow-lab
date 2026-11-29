@@ -189,7 +189,8 @@ test('selected brain, tick trails and retained descendant provenance are inspect
   await expect(page.locator('#trail-summary')).toHaveAttribute('data-points', /[2-9]|\d{2,}/);
   await page.getByText('Experiment configuration (JSON overrides)', { exact: true }).click();
   const config = { population: 1, initialEnergy: 80, reproductionThreshold: 80, metabolismRate: 0,
-    movementCost: 0, consumptionRate: 0, populationCeiling: 2, trailLength: 3, sampleRetention: 2 };
+    movementCost: 0, // Keep the click targets spatially distinct even on a 390px viewport.
+    consumptionRate: 0, populationCeiling: 2, trailLength: 3, sampleRetention: 2, offspringRadius: 80 };
   await page.getByLabel('Configuration', { exact: true }).fill(JSON.stringify(config));
   await page.getByRole('button', { name: 'Start new experiment' }).click();
   await expect(page.getByRole('status')).toContainText('Population ceiling');

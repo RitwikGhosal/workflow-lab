@@ -167,3 +167,28 @@ npm run headless -- --load-checkpoint checkpoint-600.json --ticks 400 --save-che
 ```
 
 `--ticks` is additional advancement after loading (default 600); report `measurements.ticks` is the total scientific tick, `advancedTicks` counts actual ticks advanced by this invocation, and throughput uses only those additional ticks. `--load-checkpoint` cannot be combined with `--seed`, `--config` or `--batch`; saving is single-run only. Use distinct paths for inputs and outputs to preserve the original checkpoint. Failures use the existing nonzero software-failure diagnostic, retaining the last valid state when available. The public API is the shared source of checkpoint behavior for both adapters.
+
+## Recorded intervention branches
+
+`branchExperiment(checkpoint, { runId, changes })` validates and clones a complete checkpoint using the same restoration infrastructure. It returns a paused-by-caller independent experiment without modifying the source file, checkpoint or live experiment. Use distinct, stable `runId` values for control and treatment branches; an empty `changes` object creates a control from exactly the same saved state and random stream. Branch IDs must differ from ancestor IDs; callers organizing sibling branches must also use distinct IDs (the browser enforces this for its current histories).
+
+`state.branch` records the intervention tick, explicit requested values and the complete preserved `parentCheckpoint`. The parent checkpoint is the exact reference and replay source, including its identity, effective configuration, simulation version, seed, random state, controllers, measurements and any earlier branch records. The branch's `state.runId` and `state.config` retain its stable identity and effective conditions. Reproduce by passing that parent checkpoint, recorded changes and branch ID to `branchExperiment`, then advancing the same number of additional ticks. Branch checkpoints retain this provenance across JSON save/restore. This uses format 1 with an optional branch record; existing unbranched format-1 files remain supported. Scientific tick equations and simulation version 0.5.0 are unchanged. Exact replay has the same engine/platform constraints as ordinary checkpoints.
+
+Supported changes use the existing units, ranges and cross-parameter validation documented above: `foodReplenishmentRate`, `consumptionRadius`, `consumptionRate`, `metabolismRate`, `movementCost`, `sensorRange`, `densityScale`, `reproductionThreshold`, `reproductionCost`, `offspringEnergyFraction`, `offspringRadius`, `mutationProbability`, and `mutationAmplitude`. They apply starting with the next tick; current sensing reflects the new conditions immediately. Mutation settings affect future inherited offspring only. Existing lifetime controllers, founder controllers, retained samples and historical measurements are preserved. New samples record branch conditions; inherited samples retain their original identity and configuration. Matched comparisons continue to use the active experiment's effective trial conditions, with original sample provenance retained.
+
+Other changes are rejected explicitly. In particular architecture, world dimensions, tick duration, initial population/resources, physical capabilities, retention, measurement cadence, and computational ceilings cannot be rewritten through this interface. There is no neural weight editing, ablation or lifetime learning. Terminal extinction and population-limit outcomes remain terminal, including on control branches. Branches share evolutionary history and must not be counted as independently seeded evolutionary runs in scientific analysis. Learning Dynamics research APIs and their archive requirements are unchanged.
+
+In the browser, pause at the desired point and choose **Preserve branch point**. Enter a unique **Branch identity** and JSON **Intervention changes**, then **Create branch**. Both empty control changes and treatment changes use that same preserved point until it is replaced. **Experiment history** shows identities, ticks and outcomes; switching pauses execution and **Resume** advances the selected history alone. Source and branches remain in worker memory until a new experiment or checkpoint is loaded or the page closes. Save each history as a checkpoint to retain it beyond that session. The identity panel records the parent, intervention tick, changes and shared history. Invalid interventions leave the active history intact.
+
+Headless commands use the same API:
+
+```sh
+# intervention.json: {"runId":"treatment-A","changes":{"metabolismRate":2}}
+npm run headless -- --load-checkpoint source.json --intervention intervention.json --ticks 400 --save-checkpoint treatment.json --output treatment-record.json
+# control.json: {"runId":"control-A","changes":{}}
+npm run headless -- --load-checkpoint source.json --intervention control.json --ticks 400 --save-checkpoint control-checkpoint.json
+npm run headless -- --load-checkpoint source.json --ticks 400 --output original-record.json
+npm run headless -- --load-checkpoint treatment.json --ticks 100 --output treatment-resumed.json
+```
+
+`--intervention` requires `--load-checkpoint` and a JSON branch-options file. Input and output paths must differ. Observation JSON includes outcome, identity, branch record and effective conditions. The preserved full parent states make artifacts self-contained but increase file size with each nested branch; checkpoint loading/validation remains synchronous in the worker/core. They are scientific records, not cryptographic authenticity proofs.

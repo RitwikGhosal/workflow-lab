@@ -40,6 +40,7 @@ export function validateCheckpoint(input: unknown, version: string, configKeys: 
   object({ formatVersion: literal(1), nextId: integer, nextSampleId: integer,
     trails: array((v, p) => { requireCheckpoint(Array.isArray(v) && v.length === 2, p); integer(v[0], p); array(point)(v[1], p); }),
     deadTrailIds: array(integer), state: object({
+      ...(Object.hasOwn((input as ExperimentCheckpoint)?.state ?? {}, 'branch') ? { branch: (() => {}) as Check } : {}),
       runId: text, simulationVersion: literal(version), seed: uint32, config, tick: integer, randomState: uint32,
       births: integer, deaths: integer, ancestry: array(ancestry),
       organisms: array(object({ ...ancestryFields, x: nonnegative, y: nonnegative, heading: nonnegative,
@@ -100,8 +101,9 @@ export function validateCheckpoint(input: unknown, version: string, configKeys: 
   const sampledControllers = new Map<number, typeof s.organisms[number]['controller']>();
   s.samples.forEach((r, i) => {
     valid(r.sampleId === c.nextSampleId - s.samples.length + i && r.tick <= s.tick && r.tick >= r.source.birthTick &&
-      r.source.parentId !== null && equal(r.source, s.ancestry[r.source.id]) && r.runId === s.runId &&
-      r.seed === s.seed && equal(r.config, cfg), 'sample provenance');
+      r.source.parentId !== null && equal(r.source, s.ancestry[r.source.id]) &&
+      r.seed === s.seed && (r.runId === s.runId && equal(r.config, cfg) ||
+        !!s.branch?.parentCheckpoint.state.samples.some(inherited => equal(inherited, r))), 'sample provenance');
     const sourceController = living.get(r.source.id)?.controller ?? sampledControllers.get(r.source.id);
     valid(!sourceController || equal(sourceController, r.controller), 'sample controller fidelity');
     sampledControllers.set(r.source.id, r.controller);
@@ -117,8 +119,9 @@ export function validateCheckpoint(input: unknown, version: string, configKeys: 
   valid(s.outcome === (s.interruption ? 'population-limit' : living.size ? 'running' : 'extinct'), 'outcome');
   if (s.interruption) {
     const pending = s.interruption.pendingParentIds;
-    valid(living.size > 0 && (pending.length ? living.size + pending.length > cfg.populationCeiling &&
-      equal(pending, s.organisms.filter(o => o.energy >= cfg.reproductionThreshold).map(o => o.id)) : living.size === cfg.populationCeiling), 'interruption');
+    const inherited = s.branch && s.tick === s.branch.tick ? s.branch.parentCheckpoint.state.interruption : null;
+    valid(living.size > 0 && (inherited ? equal(s.interruption, inherited) : (pending.length ? living.size + pending.length > cfg.populationCeiling &&
+      equal(pending, s.organisms.filter(o => o.energy >= cfg.reproductionThreshold).map(o => o.id)) : living.size === cfg.populationCeiling)), 'interruption');
   } else valid(living.size < cfg.populationCeiling, 'missing interruption');
   const e = s.energy;
   // Tolerance is only for validation of accumulated IEEE-754 sums, never for replay.

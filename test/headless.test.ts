@@ -159,3 +159,23 @@ test('headless checkpoint files continue the original experiment and reject conf
     assert.match(JSON.parse(failed.stderr).message, /checkpoint/);
   } finally { rmSync(directory, { recursive: true }); }
 });
+
+test('headless creates a recorded intervention from a preserved checkpoint and resumes it', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'branch-'));
+  try {
+    const source = createExperiment({ seed: 9, runId: 'source', config: { population: 1 } }); source.advance(3);
+    const input = join(directory, 'source.json'), protocol = join(directory, 'intervention.json'), output = join(directory, 'branch.json');
+    const json = JSON.stringify(source.checkpoint()); writeFileSync(input, json);
+    writeFileSync(protocol, JSON.stringify({ runId: 'treated', changes: { metabolismRate: 3 } }));
+    const result = spawnSync(process.execPath, [fileURLToPath(new URL('../src/headless.js', import.meta.url)),
+      '--load-checkpoint', input, '--intervention', protocol, '--ticks', '7', '--save-checkpoint', output], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    const report = JSON.parse(result.stdout);
+    assert.equal(report.state.runId, 'treated'); assert.equal(report.state.branch.tick, 3);
+    assert.equal(report.state.tick, 10); assert.equal(readFileSync(input, 'utf8'), json);
+    const resumed = spawnSync(process.execPath, [fileURLToPath(new URL('../src/headless.js', import.meta.url)),
+      '--load-checkpoint', output, '--ticks', '2'], { encoding: 'utf8' });
+    assert.equal(resumed.status, 0, resumed.stderr);
+    assert.equal(JSON.parse(resumed.stdout).state.tick, 12);
+  } finally { rmSync(directory, { recursive: true }); }
+});
