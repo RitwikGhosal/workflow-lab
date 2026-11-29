@@ -1,4 +1,4 @@
-import { createExperiment } from './experiment.js';
+import { createExperiment, restoreExperiment } from './experiment.js';
 import type { Request, Reply } from './protocol.js';
 const scope = globalThis as unknown as { onmessage: (event: MessageEvent<Request>) => void; postMessage: (message: Reply) => void };
 let experiment: ReturnType<typeof createExperiment> | undefined;
@@ -33,7 +33,21 @@ function fail(error: unknown) {
 }
 scope.onmessage = ({ data }) => {
   try {
-    if (data.type === 'create') {
+    if (data.type === 'save-checkpoint' || data.type === 'load-checkpoint') {
+      try {
+        if (data.type === 'save-checkpoint') {
+          if (!experiment) throw new Error('No valid experiment to save');
+          scope.postMessage({ type: 'checkpoint', checkpoint: experiment.checkpoint() });
+        } else {
+          // Validate and construct before replacing the existing run or stopping its timer.
+          const restored = restoreExperiment(data.checkpoint);
+          stop(); experiment = restored; selectedId = 0; ticksPerSecond = 0;
+          scope.postMessage({ type: 'checkpoint-loaded' });
+        }
+      } catch (error) {
+        scope.postMessage({ type: 'checkpoint-error', message: error instanceof Error ? error.message : String(error) });
+      }
+    } else if (data.type === 'create') {
       stop(); selectedId = 0; experiment = createExperiment({ seed: data.seed, config: data.config }); start();
     } else if (data.type === 'compare') {
       try {

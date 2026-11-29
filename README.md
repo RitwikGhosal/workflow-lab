@@ -43,3 +43,5 @@ npm run research -- --protocol experiments/learning-dynamics-pilot/protocol.json
 ```
 
 The static HTML works offline and includes curves, numerical tables, limitations and full records. JSON/HTML are saved after each processed history, including failures. This is a diagnostic research tool, not a new learning algorithm.
+
+Save or continue a complete local experiment with browser **Save checkpoint** / **Load checkpoint**, or headless `--save-checkpoint file.json` / `--load-checkpoint file.json`. Restored browser experiments start paused. See [checkpoint format, replay conditions and CLI examples](docs/experiment.md#complete-experiment-checkpoints-format-1).
