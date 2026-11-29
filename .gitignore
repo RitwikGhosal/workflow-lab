@@ -1,6 +1,25 @@
+# Generated files
 node_modules/
 build/
 dist/
 playwright-report/
 test-results/
 benchmarks/local*/
+
+# Local agent and cloud configuration
+.aws/
+.codex/
+.agents/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Temporary files
+*.swp
+*~
+__pycache__/
+*.pyc
