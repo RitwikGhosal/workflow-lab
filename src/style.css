@@ -21,3 +21,11 @@ th, td { padding: 6px; text-align: left; border-bottom: 1px solid #385062; }
 fieldset { min-width: 0; }
 #branch-status, #branch-identity { overflow-wrap: anywhere; }
 #histories { width: 100%; }
+.saved-scroll { max-width: 100%; overflow-x: auto; }
+.saved-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 18px; }
+.saved-history { min-width: 0; border-top: 1px solid #597384; }
+#saved-results h3, #saved-results h4, #saved-results p { overflow-wrap: anywhere; }
+#saved-results [data-saved-trends] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+#saved-results figure { margin: 8px; min-width: 0; }
+#saved-results svg { width: 100%; height: auto; }
+#saved-experiments { max-width: 90%; width: auto; }

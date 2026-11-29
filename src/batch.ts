@@ -23,7 +23,7 @@ export interface BatchReport {
 interface Range { mean: number; min: number; max: number }
 const metrics = ['survivalSeconds', 'foodAcquired', 'energySpent'] as const;
 
-export function runBatch(options: BatchOptions): BatchReport {
+export function validateBatchProtocol(options: BatchOptions): BatchOptions {
   const protocol = structuredClone(options);
   if (!protocol || typeof protocol.batchId !== 'string' || !protocol.batchId.trim() || protocol.batchId.length > 4000)
     throw new Error('batchId must be a nonempty string of at most 4000 characters (reserving run ID suffix space)');
@@ -44,6 +44,11 @@ export function runBatch(options: BatchOptions): BatchReport {
   if (!protocol.evaluation || !Array.isArray(protocol.evaluation.environmentSeeds) || protocol.evaluation.environmentSeeds.length < 2)
     throw new Error('Batches require at least two matched evaluation trials');
   validateEvaluation(protocol.evaluation, config, protocol.seeds);
+  return protocol;
+}
+
+export function runBatch(options: BatchOptions): BatchReport {
+  const protocol = validateBatchProtocol(options);
   const runs: BatchRun[] = protocol.seeds.map((seed, index) => {
     const record: BatchRun = { runId: `${protocol.batchId}:run-${index}:seed-${seed}`, seed, status: 'completed', samples: [] };
     try {

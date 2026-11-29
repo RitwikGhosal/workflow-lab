@@ -179,3 +179,21 @@ test('headless creates a recorded intervention from a preserved checkpoint and r
     assert.equal(JSON.parse(resumed.stdout).state.tick, 12);
   } finally { rmSync(directory, { recursive: true }); }
 });
+
+test('headless compares saved artifacts without advancing experiments and protects input files', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'saved-comparison-'));
+  try {
+    const artifact = join(directory, 'batch.json'), manifest = join(directory, 'manifest.json'), html = join(directory, 'comparison.html');
+    const batch = runBatch({ batchId: 'cli-saved', seeds: [42], ticks: 1, sampleTicks: [1], samplingPolicy: 'lowest-id-descendant', baselineId: 0,
+      config: { population: 1 }, evaluation: { environmentSeeds: [101, 102], durationTicks: 1, initialEnergy: 50, playbackIntervalTicks: 1 } });
+    writeFileSync(artifact, JSON.stringify(batch)); writeFileSync(manifest, JSON.stringify(['batch.json']));
+    const cli = fileURLToPath(new URL('../src/headless.js', import.meta.url));
+    const result = spawnSync(process.execPath, [cli, '--compare', manifest, '--report', html], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(JSON.parse(result.stdout).histories[0].runId, batch.runs[0]!.runId);
+    assert.match(readFileSync(html, 'utf8'), /Saved experiment comparison/);
+    const overwrite = spawnSync(process.execPath, [cli, '--compare', manifest, '--output', artifact], { encoding: 'utf8' });
+    assert.equal(overwrite.status, 1);
+    assert.deepEqual(JSON.parse(readFileSync(artifact, 'utf8')), batch);
+  } finally { rmSync(directory, { recursive: true }); }
+});

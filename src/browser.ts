@@ -1,3 +1,4 @@
+import { setupSavedComparison } from './saved-view.js';
 import './style.css';
 import type { Request, Reply } from './protocol.js';
 import type { BranchOptions, Inspection, State } from './experiment.js';
@@ -221,3 +222,5 @@ function draw(now: number) {
 }
 requestAnimationFrame(draw);
 send({ type: 'create', seed: 42, config: {} });
+
+setupSavedComparison();
