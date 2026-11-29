@@ -5,6 +5,12 @@
 <main>
   <h1>Neural Civilization</h1>
   <p>Seeded neural foraging · fixed ticks · wrapping world</p>
+  <section aria-label="Saved experiments">
+    <h2>Compare saved experiments and branches</h2>
+    <label>Load saved experiments <input id="saved-experiments" type="file" accept="application/json,.json" multiple></label>
+    <p id="saved-load-status" aria-live="polite">Select batch reports, run records or original/branch checkpoints together. Loading replaces this comparison.</p>
+    <div id="saved-results"></div>
+  </section>
   <form id="setup">
     <label>Seed <input id="seed" type="number" min="0" max="4294967295" step="1" value="42" required></label>
     <details><summary>Experiment configuration (JSON overrides)</summary><textarea id="config" aria-label="Configuration" rows="5">{}</textarea></details>

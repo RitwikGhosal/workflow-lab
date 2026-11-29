@@ -1,7 +1,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { cpus, platform, arch, release } from 'node:os';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { branchExperiment, createExperiment, restoreExperiment, runBatch, SIMULATION_VERSION, type Config, type State } from './experiment.js';
+import { compareSavedExperiments } from './experiment.js';
+import { renderSavedComparison } from './saved-report.js';
 import { renderBatchReport } from './batch-report.js';
 import type { ComparisonOptions, ComparisonReport } from './evaluation.js';
 let lastValidState: State | undefined;
@@ -12,7 +14,7 @@ try {
   const flags: Record<string, string> = {};
   for (let i = 0; i < args.length; i += 2) {
     const key = args[i]!;
-    if (!['--seed', '--ticks', '--config', '--output', '--evaluation', '--batch', '--report', '--save-checkpoint', '--load-checkpoint', '--intervention'].includes(key) || args[i + 1] === undefined || key in flags)
+    if (!['--seed', '--ticks', '--config', '--output', '--evaluation', '--batch', '--report', '--save-checkpoint', '--load-checkpoint', '--intervention', '--compare'].includes(key) || args[i + 1] === undefined || key in flags)
       throw new Error('Usage: npm run headless -- [--seed UINT32 --ticks INTEGER --config file.json --evaluation protocol.json | --batch protocol.json --report batch.html] [--load-checkpoint checkpoint.json [--intervention intervention.json] | --seed UINT32 --config file.json] [--save-checkpoint checkpoint.json] [--output record.json]');
     flags[key] = args[i + 1]!;
   }
@@ -20,10 +22,22 @@ try {
     throw new Error('--load-checkpoint cannot be combined with --seed, --config or --batch');
   if (flags['--intervention'] && !flags['--load-checkpoint']) throw new Error('--intervention requires --load-checkpoint');
   if (flags['--batch'] && flags['--save-checkpoint']) throw new Error('--save-checkpoint requires a single experiment');
-  const paths = ['--load-checkpoint', '--save-checkpoint', '--output', '--config', '--evaluation', '--batch', '--report', '--intervention']
+  const paths = ['--load-checkpoint', '--save-checkpoint', '--output', '--config', '--evaluation', '--batch', '--report', '--intervention', '--compare']
     .filter(key => flags[key]).map(key => resolve(flags[key]!));
   if (new Set(paths).size !== paths.length) throw new Error('checkpoint, input and output paths must differ');
-  if (flags['--batch']) {
+  if (flags['--compare']) {
+    if (Object.keys(flags).some(key => !['--compare', '--output', '--report'].includes(key)))
+      throw new Error('--compare accepts only --output and --report');
+    const manifest: unknown = JSON.parse(readFileSync(flags['--compare'], 'utf8'));
+    if (!Array.isArray(manifest) || !manifest.length || !manifest.every(path => typeof path === 'string'))
+      throw new Error('--compare requires a JSON array of artifact paths relative to the manifest');
+    const inputs = manifest.map(path => resolve(dirname(flags['--compare']!), path));
+    if (inputs.some(path => paths.includes(path))) throw new Error('comparison inputs and output paths must differ');
+    const report = compareSavedExperiments(inputs.map(path => JSON.parse(readFileSync(path, 'utf8'))));
+    const json = JSON.stringify(report, null, 2) + '\n';
+    if (flags['--output']) writeFileSync(flags['--output'], json); else process.stdout.write(json);
+    if (flags['--report']) writeFileSync(flags['--report'], renderSavedComparison(report));
+  } else if (flags['--batch']) {
     if (['--seed', '--ticks', '--config', '--evaluation'].some(key => flags[key]))
       throw new Error('--batch uses its own protocol; single-run flags cannot be combined with it');
     if (flags['--output'] && flags['--report'] && resolve(flags['--output']) === resolve(flags['--report']))

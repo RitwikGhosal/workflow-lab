@@ -34,7 +34,17 @@ const measurement = object({ tick: integer, seconds: nonnegative, outcome: liter
   ecosystem: object({ population: integer, deaths: integer, births: integer, birthsPerOrganism: nonnegative,
     reproducingFraction: nonnegative, meanLivingDepth: nullable(nonnegative), maxDepthEver: integer }) });
 
+export function validateRecordedState(input: unknown, version: string, configKeys: string[]): void {
+  const state = input as ExperimentCheckpoint['state'];
+  validateRecord({ formatVersion: 1, state, nextId: state?.ancestry?.length,
+    nextSampleId: (state?.samples?.at(-1)?.sampleId ?? -1) + 1, trails: [], deadTrailIds: [] }, version, configKeys, true);
+}
+
 export function validateCheckpoint(input: unknown, version: string, configKeys: string[]): asserts input is ExperimentCheckpoint {
+  validateRecord(input, version, configKeys, false);
+}
+
+function validateRecord(input: unknown, version: string, configKeys: string[], stateOnly: boolean): void {
   const config = object(Object.fromEntries(configKeys.map(key => [key, finite])));
   const point = object({ tick: integer, x: nonnegative, y: nonnegative });
   object({ formatVersion: literal(1), nextId: integer, nextSampleId: integer,
@@ -161,6 +171,7 @@ export function validateCheckpoint(input: unknown, version: string, configKeys: 
     }
     valid(p.foraging.meanFoodRetained <= p.foraging.meanFoodAcquired, 'historical food retention');
   }
+  if (stateOnly) return;
   const expectedDeadTrails = s.measurements.individuals.filter(m => m.deathTick !== null)
     .sort((a, b) => a.deathTick! - b.deathTick! || a.id - b.id).slice(-cfg.deadTrailRetention).map(m => m.id);
   valid(equal(c.deadTrailIds, expectedDeadTrails), 'dead trail eviction order');
