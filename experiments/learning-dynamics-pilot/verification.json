@@ -1,0 +1,32 @@
+{
+  "resultsSha256": "5008790c0b9fb44075b6938a0e6d973ad782560409f657a34a3d85b8ceaabda8",
+  "runs": [
+    {
+      "seed": 42,
+      "baselineStateExactlyEqual": true,
+      "temporalHoldoutValid": true,
+      "neutralExposureMatched": true,
+      "tick": 1200,
+      "births": 11,
+      "randomState": 122722227
+    },
+    {
+      "seed": 43,
+      "baselineStateExactlyEqual": true,
+      "temporalHoldoutValid": true,
+      "neutralExposureMatched": true,
+      "tick": 1200,
+      "births": 15,
+      "randomState": 1604276856
+    },
+    {
+      "seed": 44,
+      "baselineStateExactlyEqual": true,
+      "temporalHoldoutValid": true,
+      "neutralExposureMatched": true,
+      "tick": 1200,
+      "births": 5,
+      "randomState": 3207052285
+    }
+  ]
+}

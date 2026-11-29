@@ -26,6 +26,14 @@ type TrialFactory = (seed: number, config: Config, controller: Controller) => {
   advance(ticks: number): State['outcome']; observe(): State;
 };
 
+export function evaluationMetrics(state: State): EvaluationResult['metrics'] {
+  const measured = state.measurements.individuals[0]!;
+  return { survivalSeconds: measured.observedTicks * state.config.tickSeconds,
+    survivedHorizon: measured.deathTick === null, deathTick: measured.deathTick,
+    foodAcquired: measured.foodAcquired, foodRetained: measured.foodRetained,
+    movement: measured.movement, metabolism: measured.metabolism, energySpent: measured.movement + measured.metabolism };
+}
+
 export function validateEvaluation(options: Omit<ComparisonOptions, 'sampleId' | 'baselineId'>, config: Config, seenSeeds: number[]): void {
   for (const key of ['durationTicks', 'playbackIntervalTicks'] as const)
     if (!Number.isInteger(options[key]) || options[key] < 1 || options[key] > 100000)
@@ -57,12 +65,8 @@ export function compareControllers(source: State, options: ComparisonOptions, ma
       const ticks = Math.min(options.playbackIntervalTicks, options.durationTicks - elapsed);
       trial.advance(ticks); elapsed += ticks; state = trial.observe(); frame(elapsed);
     }
-    const measured = state.measurements.individuals[0]!;
     return { controller: structuredClone(controller), births: state.births, frames,
-      metrics: { survivalSeconds: measured.observedTicks * config.tickSeconds,
-        survivedHorizon: measured.deathTick === null, deathTick: measured.deathTick,
-        foodAcquired: measured.foodAcquired, foodRetained: measured.foodRetained,
-        movement: measured.movement, metabolism: measured.metabolism, energySpent: measured.movement + measured.metabolism } };
+      metrics: evaluationMetrics(state) };
   };
   return structuredClone({ schemaVersion: 1, source: { runId: source.runId, tick: source.tick, seed: source.seed,
     simulationVersion: source.simulationVersion },

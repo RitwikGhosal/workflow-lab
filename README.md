@@ -35,3 +35,11 @@ Retain a living descendant, choose a saved initial controller and configure matc
 Run independent evolutionary histories with `runBatch(protocol)` or `npm run headless -- --batch batch-protocol.json --output batch.json --report batch.html`. The standalone browser report retains per-run outcomes, variation, null results and explicit exclusions. See [batch protocols and interpretation](docs/batches.md) for a complete example and sampling policy.
 
 Formal laptop throughput, memory/retention and browser responsiveness benchmarks are documented in [the benchmark protocol and measured results](docs/benchmarks.md). Run `npm run benchmark -- --output benchmarks/local` to retain JSON and a standalone inspectable HTML report. The sustained 500-organism stress scenario explicitly differs from default ecological energy settings.
+
+The separate [Learning Dynamics research protocol](docs/learning-dynamics-plan.md) records parent–child mutations, representative population evaluations, neutral drift, ecological/performance directions and chronological prediction tests. It leaves ecological mutation and reproduction unchanged. Run the bounded pilot with:
+
+```sh
+npm run research -- --protocol experiments/learning-dynamics-pilot/protocol.json --output experiments/learning-dynamics-pilot/results.json --report experiments/learning-dynamics-pilot/report.html
+```
+
+The static HTML works offline and includes curves, numerical tables, limitations and full records. JSON/HTML are saved after each processed history, including failures. This is a diagnostic research tool, not a new learning algorithm.

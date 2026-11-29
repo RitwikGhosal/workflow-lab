@@ -1,6 +1,6 @@
 import { activate, evaluate, wrap, type Controller } from './controller.js';
 import { measurementPoint, type Measurements, type IndividualMeasurements, type MeasurementPoint } from './measurements.js';
-import { compareControllers, type ComparisonOptions, type ComparisonReport } from './evaluation.js';
+import { compareControllers, evaluationMetrics, validateEvaluation, type ComparisonOptions, type ComparisonReport, type EvaluationResult } from './evaluation.js';
 export { runBatch, type BatchOptions, type BatchReport } from './batch.js';
 
 export const SIMULATION_VERSION = '0.5.0';
@@ -62,6 +62,23 @@ export interface Experiment {
 }
 export function createExperiment(options: ExperimentOptions): Experiment {
   return createSimulation(options);
+}
+
+/** Independent diagnostic worlds only; never injects parameters into a live ecosystem. */
+export function evaluateRecordedController(options: { controller: Controller; config: Config;
+  environmentSeed: number; durationTicks: number; initialEnergy: number }): EvaluationResult['metrics'] {
+  const { controller, config, environmentSeed, durationTicks, initialEnergy } = options;
+  validateEvaluation({ environmentSeeds: [environmentSeed], durationTicks, initialEnergy,
+    playbackIntervalTicks: durationTicks }, config, []);
+  const rows = [...controller.inputWeights, controller.hiddenBiases, ...controller.outputWeights, controller.outputBiases];
+  if (controller.inputWeights.length !== config.hiddenUnits || controller.hiddenBiases.length !== config.hiddenUnits ||
+      controller.outputWeights.length !== 2 || controller.outputBiases.length !== 2 ||
+      controller.inputWeights.some(row => row.length !== config.foodSectorCount + 4) ||
+      controller.outputWeights.some(row => row.length !== config.hiddenUnits) || rows.some(row => row.some(value => !Number.isFinite(value))))
+    throw new Error('Controller parameters must be finite and match the configured architecture');
+  const trial = createSimulation({ seed: environmentSeed, config: { ...config, population: 1, populationCeiling: 2, initialEnergy } }, controller);
+  trial.advance(durationTicks);
+  return evaluationMetrics(trial.observe());
 }
 // Trial mode is private: callers cannot inject controllers or disable ecological reproduction.
 function createSimulation(options: ExperimentOptions, trialController?: Controller): Experiment {
